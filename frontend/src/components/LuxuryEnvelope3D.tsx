@@ -406,7 +406,10 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
             style={{
               position: 'absolute',
               inset: '0 50% 0 0',
-              backgroundImage: `url('/assets/envelope/sidi-bou-door.jpg')`,
+              backgroundImage:
+                isLightEnvelope || envelopeColor.toLowerCase() === '#14284b'
+                  ? `url('/assets/envelope/sidi-bou-door.jpg')`
+                  : `linear-gradient(160deg, ${envelopeColor}88, ${envelopeColor}66), url('/assets/envelope/sidi-bou-door.jpg')`,
               backgroundSize: '200% 100%',
               backgroundPosition: 'left center',
               borderRadius: '189px 0 0 16px',
@@ -431,7 +434,10 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
             style={{
               position: 'absolute',
               inset: '0 0 0 50%',
-              backgroundImage: `url('/assets/envelope/sidi-bou-door.jpg')`,
+              backgroundImage:
+                isLightEnvelope || envelopeColor.toLowerCase() === '#14284b'
+                  ? `url('/assets/envelope/sidi-bou-door.jpg')`
+                  : `linear-gradient(160deg, ${envelopeColor}88, ${envelopeColor}66), url('/assets/envelope/sidi-bou-door.jpg')`,
               backgroundSize: '200% 100%',
               backgroundPosition: 'right center',
               borderRadius: '0 189px 16px 0',
@@ -600,7 +606,9 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
             style={{
               position: 'absolute',
               inset: '0 50% 0 0',
-              backgroundImage: `url('/assets/envelope/brocade-gold-damask.jpg')`,
+              backgroundImage: isLightEnvelope
+                ? `url('/assets/envelope/brocade-gold-damask.jpg')`
+                : `linear-gradient(155deg, ${envelopeColor}8C, ${envelopeColor}6E), url('/assets/envelope/brocade-gold-damask.jpg')`,
               backgroundSize: '200% 100%',
               backgroundPosition: 'left center',
               borderRadius: '10px 0 0 10px',
@@ -625,7 +633,9 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
             style={{
               position: 'absolute',
               inset: '0 0 0 50%',
-              backgroundImage: `url('/assets/envelope/brocade-gold-damask.jpg')`,
+              backgroundImage: isLightEnvelope
+                ? `url('/assets/envelope/brocade-gold-damask.jpg')`
+                : `linear-gradient(155deg, ${envelopeColor}8C, ${envelopeColor}6E), url('/assets/envelope/brocade-gold-damask.jpg')`,
               backgroundSize: '200% 100%',
               backgroundPosition: 'right center',
               borderRadius: '0 10px 10px 0',
@@ -814,8 +824,9 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               position: 'absolute',
               inset: 0,
               borderRadius: '180px 180px 16px 16px',
-              background:
-                'linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(242, 246, 252, 0.74) 55%, rgba(232, 224, 212, 0.82) 100%)',
+              background: isLightEnvelope
+                ? 'linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(242, 246, 252, 0.74) 55%, rgba(232, 224, 212, 0.82) 100%)'
+                : `linear-gradient(145deg, ${envelopeColor}CC 0%, ${envelopeColor}A6 55%, ${envelopeColor}D9 100%)`,
               border: '1.5px solid rgba(194, 162, 110, 0.58)',
               boxShadow: 'inset 0 0 18px rgba(255, 255, 255, 0.6), 0 10px 22px rgba(20, 40, 75, 0.1)',
               transformOrigin: 'left center',

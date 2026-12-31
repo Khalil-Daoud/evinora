@@ -38,6 +38,7 @@ import { useAuth } from '../context/AuthContext';
 import { InvitationRenderer } from '../components/InvitationRenderer';
 import { LuxuryPhoneMockup } from '../components/LuxuryPhoneMockup';
 import { buildProjectForTemplateCategory } from '../utils/categoryDemoPresets';
+import { COUTURE_PALETTES } from '../utils/couturePalettes';
 
 export const HybridStudio: React.FC = () => {
   const { slug = 'yasmine-et-mehdi' } = useParams();
@@ -51,6 +52,7 @@ export const HybridStudio: React.FC = () => {
   const [allTemplates, setAllTemplates] = useState<TemplateManifest[]>([]);
 
   const [editorMode, setEditorMode] = useState<'quick' | 'visual'>('quick');
+  const [syncEnvelopeWithPalette, setSyncEnvelopeWithPalette] = useState<boolean>(true);
   const [mobileTab, setMobileTab] = useState<'edit' | 'preview'>('edit');
   const [openQuickStep, setOpenQuickStep] = useState<number>(1);
   const [savedFeedback, setSavedFeedback] = useState<boolean>(false);
@@ -1419,9 +1421,9 @@ export const HybridStudio: React.FC = () => {
               </div>
             </>
           ) : (
-            /* MODE 2: GUARDRAILED VISUAL STUDIO */
+            /* MODE 2: GUARDRAILED VISUAL STUDIO — FREE MIX & MATCH 3D + 10 COUTURE PALETTES */
             <>
-              {/* 1. Designer Color Palettes */}
+              {/* 1. Universal 3D Envelope Selector FIRST so user has full control immediately */}
               <div
                 style={{
                   background: 'var(--surface-white)',
@@ -1430,74 +1432,20 @@ export const HybridStudio: React.FC = () => {
                   padding: '1.1rem',
                 }}
               >
-                <h3 style={{ fontSize: '0.94rem', fontWeight: 700, marginBottom: '0.75rem' }}>
-                  1. Palettes de Couleurs Haute-Couture
-                </h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                  {template.colorPalettes.map((pal) => (
-                    <button
-                      key={pal.id}
-                      type="button"
-                      onClick={() =>
-                        updateProject((d) => {
-                          d.designOverrides.selectedPaletteId = pal.id;
-                        })
-                      }
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.75rem',
-                        padding: '0.65rem 0.85rem',
-                        borderRadius: '10px',
-                        border:
-                          project.designOverrides.selectedPaletteId === pal.id
-                            ? '2px solid var(--brand-gold-primary)'
-                            : '1px solid var(--surface-champagne)',
-                        background:
-                          project.designOverrides.selectedPaletteId === pal.id
-                            ? 'var(--surface-white)'
-                            : 'var(--surface-ivory)',
-                        cursor: 'pointer',
-                        fontWeight: 600,
-                        fontSize: '0.85rem',
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: '24px',
-                          height: '24px',
-                          borderRadius: '50%',
-                          background: pal.tokens['--tpl-bg-primary'],
-                          border: `3px solid ${pal.tokens['--tpl-accent-gold']}`,
-                        }}
-                      />
-                      <span>{t(pal.nameI18n)}</span>
-                    </button>
-                  ))}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.45rem' }}>
+                  <h3 style={{ fontSize: '0.94rem', fontWeight: 700, margin: 0 }}>
+                    1. Modèle d’Enveloppe 3D (Libre sur tous les modèles)
+                  </h3>
                 </div>
-              </div>
+                <p style={{ fontSize: '0.74rem', color: 'var(--ink-taupe)', marginBottom: '0.75rem' }}>
+                  Associez n’importe quelle ouverture 3D avec la palette de couleurs de votre choix.
+                </p>
 
-              {/* 2. Envelope & Wax Seal Customizer */}
-              <div
-                style={{
-                  background: 'var(--surface-white)',
-                  border: '1px solid var(--surface-champagne)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '1.1rem',
-                }}
-              >
-                <h3 style={{ fontSize: '0.94rem', fontWeight: 700, marginBottom: '0.75rem' }}>
-                  2. Style d’Enveloppe 3D &amp; Sceau de Cire
-                </h3>
-
-                {/* 5-Style Visual 3D Unboxing Selector */}
-                <label className="form-label">Modèle d’ouverture 3D (5 créations)</label>
                 <div
                   style={{
                     display: 'grid',
                     gridTemplateColumns: '1fr 1fr',
                     gap: '0.5rem',
-                    marginBottom: '0.9rem',
                   }}
                 >
                   {(
@@ -1543,7 +1491,7 @@ export const HybridStudio: React.FC = () => {
                         }
                         style={{
                           textAlign: 'start',
-                          padding: '0.6rem 0.72rem',
+                          padding: '0.62rem 0.72rem',
                           borderRadius: '10px',
                           border: isSelected
                             ? '2px solid var(--brand-gold-primary)'
@@ -1563,17 +1511,217 @@ export const HybridStudio: React.FC = () => {
                     );
                   })}
                 </div>
+              </div>
+
+              {/* 2. Enriched Universal Couture Color Palettes (10 Presets + Native Template Palettes) */}
+              <div
+                style={{
+                  background: 'var(--surface-white)',
+                  border: '1px solid var(--surface-champagne)',
+                  borderRadius: 'var(--radius-md)',
+                  padding: '1.1rem',
+                }}
+              >
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '0.4rem',
+                    marginBottom: '0.65rem',
+                  }}
+                >
+                  <h3 style={{ fontSize: '0.94rem', fontWeight: 700, margin: 0 }}>
+                    2. Palettes de Couleurs Enrichies ({COUTURE_PALETTES.length} thèmes)
+                  </h3>
+                  <label
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
+                      fontSize: '0.72rem',
+                      color: 'var(--ink-taupe)',
+                      cursor: 'pointer',
+                      fontWeight: 600,
+                    }}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={syncEnvelopeWithPalette}
+                      onChange={(e) => setSyncEnvelopeWithPalette(e.target.checked)}
+                    />
+                    Assortir l’enveloppe 3D
+                  </label>
+                </div>
+
+                {/* Native Template Palettes (quick reset to original template look) */}
+                {template.colorPalettes.length > 0 && (
+                  <div style={{ marginBottom: '0.75rem' }}>
+                    <div
+                      style={{
+                        fontSize: '0.7rem',
+                        fontWeight: 700,
+                        color: 'var(--ink-muted)',
+                        marginBottom: '0.35rem',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.06em',
+                      }}
+                    >
+                      Origine du modèle
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                      {template.colorPalettes.map((pal) => {
+                        const isActive = project.designOverrides.selectedPaletteId === pal.id;
+                        return (
+                          <button
+                            key={pal.id}
+                            type="button"
+                            onClick={() =>
+                              updateProject((d) => {
+                                d.designOverrides.selectedPaletteId = pal.id;
+                                d.designOverrides.customThemeTokens = { ...pal.tokens };
+                                if (syncEnvelopeWithPalette) {
+                                  d.designOverrides.envelopeColor = template.envelope.envelopeColor;
+                                  d.designOverrides.waxSealColor = template.envelope.waxSealColor;
+                                }
+                              })
+                            }
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '0.45rem',
+                              padding: '0.42rem 0.72rem',
+                              borderRadius: '999px',
+                              border: isActive
+                                ? '2px solid var(--brand-gold-primary)'
+                                : '1px solid var(--surface-champagne)',
+                              background: isActive ? 'var(--surface-alabaster)' : 'var(--surface-ivory)',
+                              cursor: 'pointer',
+                              fontWeight: 600,
+                              fontSize: '0.75rem',
+                            }}
+                          >
+                            <span
+                              style={{
+                                width: '16px',
+                                height: '16px',
+                                borderRadius: '50%',
+                                background: pal.tokens['--tpl-bg-primary'],
+                                border: `2.5px solid ${pal.tokens['--tpl-accent-gold']}`,
+                              }}
+                            />
+                            <span>{t(pal.nameI18n)}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* 10 Universal Haute-Couture Palettes */}
+                <div
+                  style={{
+                    fontSize: '0.7rem',
+                    fontWeight: 700,
+                    color: 'var(--ink-muted)',
+                    marginBottom: '0.4rem',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.06em',
+                  }}
+                >
+                  Collection Universelle EVINORA
+                </div>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr',
+                    gap: '0.48rem',
+                  }}
+                >
+                  {COUTURE_PALETTES.map((pal) => {
+                    const isActive = project.designOverrides.selectedPaletteId === pal.id;
+                    return (
+                      <button
+                        key={pal.id}
+                        type="button"
+                        onClick={() =>
+                          updateProject((d) => {
+                            d.designOverrides.selectedPaletteId = pal.id;
+                            d.designOverrides.customThemeTokens = { ...pal.tokens };
+                            if (syncEnvelopeWithPalette) {
+                              d.designOverrides.envelopeColor = pal.envelopeColor;
+                              d.designOverrides.waxSealColor = pal.waxSealColor;
+                            }
+                          })
+                        }
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '0.52rem',
+                          padding: '0.52rem 0.65rem',
+                          borderRadius: '10px',
+                          border: isActive
+                            ? '2px solid var(--brand-gold-primary)'
+                            : '1px solid var(--surface-champagne)',
+                          background: isActive ? 'var(--surface-alabaster)' : 'var(--surface-white)',
+                          cursor: 'pointer',
+                          textAlign: 'start',
+                        }}
+                      >
+                        <span
+                          style={{
+                            width: '22px',
+                            height: '22px',
+                            borderRadius: '50%',
+                            flexShrink: 0,
+                            background: pal.swatchPrimary,
+                            border: `2.5px solid ${pal.swatchAccent}`,
+                            boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.08)',
+                          }}
+                        />
+                        <span
+                          style={{
+                            fontSize: '0.74rem',
+                            fontWeight: 700,
+                            color: 'var(--ink-charcoal)',
+                            lineHeight: 1.2,
+                          }}
+                        >
+                          {t(pal.nameI18n)}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 3. Envelope, Wax Seal & Free Custom Color Mix */}
+              <div
+                style={{
+                  background: 'var(--surface-white)',
+                  border: '1px solid var(--surface-champagne)',
+                  borderRadius: 'var(--radius-md)',
+                  padding: '1.1rem',
+                }}
+              >
+                <h3 style={{ fontSize: '0.94rem', fontWeight: 700, marginBottom: '0.65rem' }}>
+                  3. Teintes Sur-Mesure (Enveloppe, Cire &amp; Fond)
+                </h3>
 
                 {/* Quick Luxury Envelope Color Swatches */}
-                <label className="form-label">Teintes Papier / Velours Haute-Couture</label>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '0.85rem' }}>
+                <label className="form-label">Teintes Papier / Velours / Porte 3D</label>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.42rem', marginBottom: '0.85rem' }}>
                   {[
                     { name: 'Ivoire Coton', hex: '#F5EFE4' },
                     { name: 'Bleu Royal', hex: '#14284B' },
                     { name: 'Émeraude', hex: '#1B3A2B' },
+                    { name: 'Rose Poudré', hex: '#E8CFD4' },
                     { name: 'Grenat', hex: '#5A1822' },
-                    { name: 'Obsidienne', hex: '#1E1B18' },
+                    { name: 'Terracotta', hex: '#9E4F37' },
                     { name: 'Sauge', hex: '#3A4D39' },
+                    { name: 'Lavande', hex: '#5C4D7D' },
+                    { name: 'Obsidienne', hex: '#1E1B18' },
                   ].map((sw) => {
                     const curColor =
                       project.designOverrides.envelopeColor || template.envelope.envelopeColor;
@@ -1620,10 +1768,10 @@ export const HybridStudio: React.FC = () => {
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem' }}>
                   <div>
-                    <label className="form-label">Couleur Enveloppe / Porte</label>
+                    <label className="form-label">Enveloppe / Porte 3D</label>
                     <input
                       type="color"
-                      style={{ width: '100%', height: '40px', borderRadius: '8px', cursor: 'pointer' }}
+                      style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
                       value={project.designOverrides.envelopeColor || template.envelope.envelopeColor}
                       onChange={(e) =>
                         updateProject((d) => {
@@ -1633,14 +1781,52 @@ export const HybridStudio: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="form-label">Couleur Cire / Or</label>
+                    <label className="form-label">Sceau de Cire / Or</label>
                     <input
                       type="color"
-                      style={{ width: '100%', height: '40px', borderRadius: '8px', cursor: 'pointer' }}
+                      style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
                       value={project.designOverrides.waxSealColor || template.envelope.waxSealColor}
                       onChange={(e) =>
                         updateProject((d) => {
                           d.designOverrides.waxSealColor = e.target.value;
+                        })
+                      }
+                    />
+                  </div>
+                  <div>
+                    <label className="form-label">Fond de l’Invitation</label>
+                    <input
+                      type="color"
+                      style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
+                      value={
+                        project.designOverrides.customThemeTokens?.['--tpl-bg-primary'] ||
+                        template.themeTokens['--tpl-bg-primary']
+                      }
+                      onChange={(e) =>
+                        updateProject((d) => {
+                          d.designOverrides.customThemeTokens = {
+                            ...(d.designOverrides.customThemeTokens || {}),
+                            '--tpl-bg-primary': e.target.value,
+                          };
+                        })
+                      }
+                    />
+                  </div>
+                  <div>
+                    <label className="form-label">Couleur Accent / Or</label>
+                    <input
+                      type="color"
+                      style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
+                      value={
+                        project.designOverrides.customThemeTokens?.['--tpl-accent-gold'] ||
+                        template.themeTokens['--tpl-accent-gold']
+                      }
+                      onChange={(e) =>
+                        updateProject((d) => {
+                          d.designOverrides.customThemeTokens = {
+                            ...(d.designOverrides.customThemeTokens || {}),
+                            '--tpl-accent-gold': e.target.value,
+                          };
                         })
                       }
                     />
@@ -1666,7 +1852,7 @@ export const HybridStudio: React.FC = () => {
                 </div>
               </div>
 
-              {/* 3. Typography Scale */}
+              {/* 4. Typography Scale */}
               <div
                 style={{
                   background: 'var(--surface-white)',
@@ -1676,7 +1862,7 @@ export const HybridStudio: React.FC = () => {
                 }}
               >
                 <h3 style={{ fontSize: '0.94rem', fontWeight: 700, marginBottom: '0.5rem' }}>
-                  3. Échelle Typographique ({project.designOverrides.headingScalePercent || 100}%)
+                  4. Échelle Typographique ({project.designOverrides.headingScalePercent || 100}%)
                 </h3>
                 <input
                   type="range"
