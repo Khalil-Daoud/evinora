@@ -50,10 +50,11 @@ export interface ProjectBundleResponse {
   recentWishes: RsvpWishItem[];
 }
 
-// Env-aware API URL (defaults to 127.0.0.1 in dev to avoid Windows 2s IPv6 DNS fallback delay)
-const API_BASE = (
+// Env-aware API URL (auto-appends /api if omitted in VITE_API_URL)
+const rawApiUrl = (
   import.meta.env.VITE_API_URL || 'http://127.0.0.1:3000/api'
 ).replace(/\/+$/, '');
+const API_BASE = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`;
 
 async function fetchWithTimeout(
   url: string,

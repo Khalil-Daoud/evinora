@@ -23,9 +23,10 @@ interface AuthContextValue {
   refreshMe: () => Promise<void>;
 }
 
-const API_BASE = (
+const rawApiUrl = (
   import.meta.env.VITE_API_URL || 'http://127.0.0.1:3000/api'
 ).replace(/\/+$/, '');
+const API_BASE = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`;
 const TOKEN_KEY = 'evinora_auth_token';
 
 // Persist Context reference across Vite HMR reloads to prevent "useAuth must be used inside AuthProvider" during Fast Refresh

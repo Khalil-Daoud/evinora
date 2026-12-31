@@ -19,13 +19,15 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/invitini';
 
-const ALLOWED_ORIGINS = (
-  process.env.FRONTEND_URL ||
-  'http://localhost:4200,http://127.0.0.1:4200'
-)
-  .split(',')
-  .map((o) => o.trim())
-  .filter(Boolean);
+const ALLOWED_ORIGINS = [
+  'https://evinora.vercel.app',
+  'http://localhost:4200',
+  'http://127.0.0.1:4200',
+  ...(process.env.FRONTEND_URL || '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean),
+];
 
 app.disable('x-powered-by');
 app.use((_req, res, next) => {
@@ -38,7 +40,12 @@ app.use((_req, res, next) => {
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || ALLOWED_ORIGINS.includes(origin) || ALLOWED_ORIGINS.includes('*')) {
+      if (
+        !origin ||
+        ALLOWED_ORIGINS.includes(origin) ||
+        ALLOWED_ORIGINS.includes('*') ||
+        /^https:\/\/evinora[a-z0-9-]*\.vercel\.app$/i.test(origin)
+      ) {
         callback(null, true);
       } else {
         callback(new Error('Origine CORS non autorisée'));
