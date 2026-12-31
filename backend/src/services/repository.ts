@@ -39,12 +39,20 @@ class DataRepository {
   private memOrders: OrderRecord[] = [];
   private memUsers: UserRecord[] = [];
 
+  private retryTimer: ReturnType<typeof setTimeout> | null = null;
+  private retryCount = 0;
+
   async init(mongoUri?: string): Promise<void> {
     if (mongoUri) {
       try {
         await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 12000 });
         this.isMongoConnected = true;
         this.lastMongoError = null;
+        this.retryCount = 0;
+        if (this.retryTimer) {
+          clearTimeout(this.retryTimer);
+          this.retryTimer = null;
+        }
         console.log('[EVINORA DB] Connected to MongoDB Atlas!');
         await this.seedMongoIfNeeded();
         return;
@@ -54,6 +62,14 @@ class DataRepository {
           '[EVINORA DB] MongoDB not reachable — error:',
           this.lastMongoError
         );
+        // Auto-retry in background in case Atlas IP whitelist or cluster is still waking up
+        if (this.retryCount < 10 && !this.retryTimer) {
+          this.retryCount += 1;
+          this.retryTimer = setTimeout(() => {
+            this.retryTimer = null;
+            this.init(mongoUri);
+          }, 25000);
+        }
       }
     }
     this.isMongoConnected = false;
