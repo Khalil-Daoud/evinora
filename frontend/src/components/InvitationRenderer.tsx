@@ -279,12 +279,11 @@ export const InvitationRenderer: React.FC<InvitationRendererProps> = React.memo(
           style={{
             display: 'inline-flex',
             gap: '0.3rem',
-            background: 'rgba(250, 248, 244, 0.92)',
-            backdropFilter: 'blur(12px)',
+            background: 'rgba(250, 248, 244, 0.96)',
             padding: '0.26rem',
             borderRadius: '999px',
             border: '1px solid rgba(182, 154, 114, 0.4)',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.1)',
+            boxShadow: '0 6px 18px rgba(0,0,0,0.08)',
             pointerEvents: 'auto',
           }}
         >
@@ -317,12 +316,11 @@ export const InvitationRenderer: React.FC<InvitationRendererProps> = React.memo(
           style={{
             display: 'inline-flex',
             gap: '0.35rem',
-            background: 'rgba(250, 248, 244, 0.92)',
-            backdropFilter: 'blur(12px)',
+            background: 'rgba(250, 248, 244, 0.96)',
             padding: '0.26rem',
             borderRadius: '999px',
             border: '1px solid rgba(182, 154, 114, 0.4)',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.1)',
+            boxShadow: '0 6px 18px rgba(0,0,0,0.08)',
             pointerEvents: 'auto',
           }}
         >

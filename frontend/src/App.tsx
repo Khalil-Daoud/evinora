@@ -189,6 +189,45 @@ export const App: React.FC = () => {
                 </>
               )}
 
+              {/* Visible Mobile Login / Account Button */}
+              {user ? (
+                <Link
+                  to="/app/dashboard"
+                  className="mobile-menu-btn"
+                  aria-label="Mon espace"
+                  style={{
+                    width: 'auto',
+                    paddingInline: '0.68rem',
+                    gap: '0.35rem',
+                    fontSize: '0.75rem',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                    color: 'var(--ink-charcoal)',
+                  }}
+                >
+                  <User size={14} />
+                  <span>{user.fullName.split(' ')[0]}</span>
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  className="mobile-menu-btn"
+                  onClick={() => openAuthModal()}
+                  aria-label="Connexion"
+                  style={{
+                    width: 'auto',
+                    paddingInline: '0.72rem',
+                    gap: '0.35rem',
+                    fontSize: '0.75rem',
+                    fontWeight: 700,
+                    borderColor: 'var(--brand-gold-primary)',
+                  }}
+                >
+                  <User size={14} />
+                  <span>{locale === 'ar' ? 'دخول' : 'Connexion'}</span>
+                </button>
+              )}
+
               <button
                 type="button"
                 className="mobile-menu-btn"
@@ -282,15 +321,45 @@ export const App: React.FC = () => {
                 ))}
               </nav>
 
-              <Link
-                to="/studio/yasmine-et-mehdi?template=andalusia-royal-gold"
-                className="btn btn-gold"
-                style={{ width: '100%' }}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <Sparkles size={15} />
-                {ui('cta_try_studio')}
-              </Link>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+                {user ? (
+                  <button
+                    type="button"
+                    className="btn btn-outline"
+                    style={{ width: '100%' }}
+                    onClick={() => {
+                      logout();
+                      setMobileMenuOpen(false);
+                    }}
+                  >
+                    <LogOut size={15} />
+                    Se déconnecter ({user.fullName.split(' ')[0]})
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn btn-outline"
+                    style={{ width: '100%' }}
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      openAuthModal();
+                    }}
+                  >
+                    <User size={15} />
+                    {locale === 'ar' ? 'تسجيل الدخول / حساب جديد' : 'Connexion / Créer un compte'}
+                  </button>
+                )}
+
+                <Link
+                  to="/studio/yasmine-et-mehdi?template=emeraude-velours-royal"
+                  className="btn btn-gold"
+                  style={{ width: '100%' }}
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  <Sparkles size={15} />
+                  {ui('cta_try_studio')}
+                </Link>
+              </div>
             </motion.aside>
           </>
         )}

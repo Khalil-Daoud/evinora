@@ -289,15 +289,8 @@ export const CustomerDashboard: React.FC = () => {
         </div>
       </div>
 
-      {/* KPI STATISTICS */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(225px, 1fr))',
-          gap: '1.25rem',
-          marginBottom: '2.25rem',
-        }}
-      >
+      {/* KPI STATISTICS (4-col Desktop / 2x2 Smooth Grid Mobile) */}
+      <div className="dashboard-kpi-grid">
         <div className="dashboard-kpi-card">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.55rem' }}>
             <span style={{ fontSize: '0.79rem', fontWeight: 600, color: 'var(--ink-taupe)' }}>
@@ -436,16 +429,7 @@ export const CustomerDashboard: React.FC = () => {
       </div>
 
       {/* 1. MULTI-EVENT AUDIENCE GROUP LINKS */}
-      <section
-        style={{
-          background: 'var(--surface-white)',
-          border: '1px solid var(--surface-champagne)',
-          borderRadius: 'var(--radius-lg)',
-          padding: '1.75rem',
-          marginBottom: '2rem',
-          boxShadow: 'var(--shadow-soft)',
-        }}
-      >
+      <section className="dashboard-section-card">
         <h2 className="serif-title" style={{ fontSize: '1.45rem', marginBottom: '0.35rem' }}>
           1. Liens de Diffusion WhatsApp par Groupe d’Invités
         </h2>
@@ -529,16 +513,7 @@ export const CustomerDashboard: React.FC = () => {
       </section>
 
       {/* 2. GUEST LIST & PERSONALIZED WHATSAPP SENDER */}
-      <section
-        style={{
-          background: 'var(--surface-white)',
-          border: '1px solid var(--surface-champagne)',
-          borderRadius: 'var(--radius-lg)',
-          padding: '1.75rem',
-          marginBottom: '2rem',
-          boxShadow: 'var(--shadow-soft)',
-        }}
-      >
+      <section className="dashboard-section-card">
         <div
           style={{
             display: 'flex',
@@ -615,8 +590,82 @@ export const CustomerDashboard: React.FC = () => {
           </button>
         </form>
 
-        {/* Guests Table */}
-        <div style={{ overflowX: 'auto' }}>
+        {/* Mobile Smooth Guest Cards (<= 820px — Zero awkward horizontal table scroll!) */}
+        <div className="dashboard-guest-cards-mobile">
+          {guests.map((g) => (
+            <div
+              key={`mob-${g.uniqueToken}`}
+              style={{
+                padding: '1rem',
+                borderRadius: '14px',
+                background: 'var(--surface-ivory)',
+                border: '1px solid var(--surface-champagne)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.6rem',
+              }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                <div>
+                  <strong style={{ fontSize: '0.94rem', display: 'block' }}>{g.fullName}</strong>
+                  {g.phone && (
+                    <span style={{ fontSize: '0.76rem', color: 'var(--ink-taupe)' }}>{g.phone}</span>
+                  )}
+                </div>
+                <span
+                  style={{
+                    padding: '0.22rem 0.6rem',
+                    borderRadius: '999px',
+                    fontSize: '0.7rem',
+                    fontWeight: 700,
+                    background:
+                      g.rsvpStatus === 'confirmed'
+                        ? 'var(--status-confirmed-bg)'
+                        : g.rsvpStatus === 'declined'
+                          ? 'var(--status-declined-bg)'
+                          : 'var(--status-pending-bg)',
+                    color:
+                      g.rsvpStatus === 'confirmed'
+                        ? 'var(--status-confirmed-ink)'
+                        : g.rsvpStatus === 'declined'
+                          ? 'var(--status-declined-ink)'
+                          : 'var(--status-pending-ink)',
+                  }}
+                >
+                  {g.rsvpStatus === 'confirmed'
+                    ? 'Confirmé'
+                    : g.rsvpStatus === 'declined'
+                      ? 'Décliné'
+                      : 'En attente'}
+                </span>
+              </div>
+              <div style={{ fontSize: '0.76rem', color: 'var(--ink-taupe)' }}>
+                Groupe : <strong>{g.audienceGroupCode}</strong> • Max {g.maxAllowedPlusOnes} pers.
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => handleCopy(getGuestPersonalizedUrl(g), g.uniqueToken)}
+                >
+                  {copiedCode === g.uniqueToken ? <Check size={13} /> : <Copy size={13} />}
+                  {copiedCode === g.uniqueToken ? 'Copié !' : 'Copier lien'}
+                </button>
+                <a
+                  href={getWhatsAppDeepLink(g)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-gold btn-sm"
+                >
+                  <Send size={13} /> WhatsApp
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Guests Table (Desktop > 820px) */}
+        <div className="dashboard-table-desktop">
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
             <thead>
               <tr style={{ background: 'var(--surface-alabaster)', textAlign: 'left' }}>

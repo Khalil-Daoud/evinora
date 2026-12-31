@@ -63,7 +63,8 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
   );
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (stage !== 'sealed') return;
+    // Only run interactive 3D tilt on mouse pointer — never compete with mobile touch tap!
+    if (stage !== 'sealed' || e.pointerType !== 'mouse') return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -99,7 +100,7 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
         height: '92px',
         zIndex: 11,
         pointerEvents: 'none',
-        filter: 'drop-shadow(0 8px 14px rgba(15, 23, 42, 0.34))',
+        willChange: 'transform, opacity',
       }}
     >
       <svg viewBox="0 0 180 96" style={{ width: '100%', height: '100%' }} aria-hidden="true">
@@ -791,12 +792,11 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               inset: 0,
               borderRadius: '180px 180px 16px 16px',
               background:
-                'linear-gradient(145deg, rgba(255, 255, 255, 0.74) 0%, rgba(242, 246, 252, 0.56) 55%, rgba(232, 224, 212, 0.66) 100%)',
-              backdropFilter: 'blur(7px)',
-              WebkitBackdropFilter: 'blur(7px)',
+                'linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(242, 246, 252, 0.74) 55%, rgba(232, 224, 212, 0.82) 100%)',
               border: '1.5px solid rgba(194, 162, 110, 0.58)',
-              boxShadow: 'inset 0 0 26px rgba(255, 255, 255, 0.7), 0 12px 28px rgba(20, 40, 75, 0.1)',
+              boxShadow: 'inset 0 0 22px rgba(255, 255, 255, 0.65), 0 12px 28px rgba(20, 40, 75, 0.1)',
               transformOrigin: 'left center',
+              willChange: 'transform, opacity',
               zIndex: 6,
               overflow: 'hidden',
               pointerEvents: 'none',
@@ -1304,7 +1304,6 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
                 : `linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(0,0,0,0.18) 100%)`,
               backgroundSize: 'cover',
               clipPath: 'polygon(0 100%, 50% 45%, 100% 100%)',
-              filter: 'drop-shadow(0 -5px 10px rgba(15, 23, 42, 0.18))',
             }}
           />
 
@@ -1355,6 +1354,7 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
             height: '64%',
             transformOrigin: 'top center',
             transformStyle: 'preserve-3d',
+            willChange: 'transform',
             zIndex: stage === 'opening' ? 2 : 8,
             pointerEvents: 'none',
           }}
@@ -1371,7 +1371,6 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               backgroundSize: 'cover',
               clipPath: 'polygon(0 0, 100% 0, 56% 96%, 50% 100%, 44% 96%)',
               backfaceVisibility: 'hidden',
-              filter: 'drop-shadow(0 10px 18px rgba(15, 23, 42, 0.24))',
             }}
           />
           {/* Subtle Gold Foil V-Trim on Euro-Flap */}
@@ -1402,7 +1401,6 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               clipPath: 'polygon(44% 4%, 50% 0%, 56% 4%, 100% 100%, 0% 100%)',
               transform: 'rotateX(180deg)',
               backfaceVisibility: 'hidden',
-              filter: 'drop-shadow(0 -6px 14px rgba(15, 23, 42, 0.16))',
             }}
           >
             <div
