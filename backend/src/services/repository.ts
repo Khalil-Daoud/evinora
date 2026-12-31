@@ -54,7 +54,11 @@ class DataRepository {
           this.retryTimer = null;
         }
         console.log('[EVINORA DB] Connected to MongoDB Atlas!');
-        await this.seedMongoIfNeeded();
+        try {
+          await this.seedMongoIfNeeded();
+        } catch (seedErr: any) {
+          console.warn('[EVINORA DB] Non-fatal seed warning:', seedErr?.message || seedErr);
+        }
         return;
       } catch (err: any) {
         this.lastMongoError = err?.message || 'Unknown MongoDB connection error';
@@ -76,35 +80,26 @@ class DataRepository {
   }
 
   private async seedMongoIfNeeded(): Promise<void> {
-    try {
-      const existingSlugs = new Set(
-        (await TemplateModel.find({}, { slug: 1 }).lean()).map((d) => d.slug)
+    const existingSlugs = new Set(
+      (await TemplateModel.find({}, { slug: 1 }).lean()).map((d) => d.slug)
+    );
+    const missingTemplates = SEED_TEMPLATES.filter((t) => !existingSlugs.has(t.slug));
+    if (missingTemplates.length > 0) {
+      await TemplateModel.insertMany(missingTemplates.map(({ _id, ...rest }) => rest));
+      console.log(`[EVINORA DB] Seeded ${missingTemplates.length} new templates into MongoDB.`);
+    }
+    const projCount = await InvitationProjectModel.countDocuments();
+    if (projCount === 0) {
+      const { _id, ...projRest } = SEED_DEMO_PROJECT;
+      const createdProj = await InvitationProjectModel.create(projRest);
+      const projId = String(createdProj._id);
+      await GuestModel.insertMany(
+        SEED_GUESTS.map(({ _id: gId, ...g }) => ({ ...g, projectId: projId }))
       );
-      const missingTemplates = SEED_TEMPLATES.filter((t) => !existingSlugs.has(t.slug));
-      if (missingTemplates.length > 0) {
-        await TemplateModel.insertMany(
-          missingTemplates.map(({ _id, ...rest }) => rest),
-          { ordered: false }
-        );
-        console.log(`[EVINORA DB] Seeded ${missingTemplates.length} new templates into MongoDB.`);
-      }
-      const projCount = await InvitationProjectModel.countDocuments();
-      if (projCount === 0) {
-        const { _id, ...projRest } = SEED_DEMO_PROJECT;
-        const createdProj = await InvitationProjectModel.create(projRest);
-        const projId = String(createdProj._id);
-        await GuestModel.insertMany(
-          SEED_GUESTS.map(({ _id: gId, ...g }) => ({ ...g, projectId: projId })),
-          { ordered: false }
-        );
-        await RsvpResponseModel.insertMany(
-          SEED_RSVPS.map(({ _id: rId, ...r }) => ({ ...r, projectId: projId })),
-          { ordered: false }
-        );
-        console.log('[EVINORA DB] Seeded MongoDB with initial demo project.');
-      }
-    } catch (seedErr: any) {
-      console.warn('[EVINORA DB] Seed warning (non-fatal):', seedErr?.message || seedErr);
+      await RsvpResponseModel.insertMany(
+        SEED_RSVPS.map(({ _id: rId, ...r }) => ({ ...r, projectId: projId }))
+      );
+      console.log('[EVINORA DB] Seeded MongoDB with initial demo project.');
     }
   }
 
