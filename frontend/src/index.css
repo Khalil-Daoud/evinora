@@ -908,7 +908,8 @@ body {
     flex-direction: column;
     gap: 0.8rem;
   }
-  .locale-switcher {
+  .locale-switcher,
+  .currency-select-nav {
     display: none;
   }
 }

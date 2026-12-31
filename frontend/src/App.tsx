@@ -126,7 +126,7 @@ export const App: React.FC = () => {
               </div>
 
               <select
-                className="currency-select"
+                className="currency-select currency-select-nav"
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value as SupportedCurrency)}
                 aria-label="Devise"
@@ -320,6 +320,45 @@ export const App: React.FC = () => {
                   </NavLink>
                 ))}
               </nav>
+
+              {/* Mobile Language & Currency Settings (Discreet inside Drawer, not crowding top bar) */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '0.6rem',
+                  padding: '0.7rem 0.85rem',
+                  borderRadius: '12px',
+                  background: 'var(--surface-alabaster)',
+                  border: '1px solid var(--surface-champagne)',
+                }}
+              >
+                <div style={{ display: 'inline-flex', gap: '0.25rem' }}>
+                  {locales.map((l) => (
+                    <button
+                      key={`mob-loc-${l}`}
+                      type="button"
+                      className={`loc-btn ${locale === l ? 'active' : ''}`}
+                      onClick={() => setLocale(l)}
+                    >
+                      {l === 'ar' ? 'عربي' : l.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
+                <select
+                  className="currency-select"
+                  value={currency}
+                  onChange={(e) => setCurrency(e.target.value as SupportedCurrency)}
+                  aria-label="Devise mobile"
+                >
+                  {currencies.map((c) => (
+                    <option key={`mob-cur-${c}`} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
                 {user ? (
