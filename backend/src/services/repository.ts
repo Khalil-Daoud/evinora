@@ -30,6 +30,7 @@ import {
  */
 class DataRepository {
   public isMongoConnected = false;
+  public lastMongoError: string | null = null;
 
   private memTemplates: TemplateManifest[] = structuredClone(SEED_TEMPLATES);
   private memProjects: InvitationProject[] = [structuredClone(SEED_DEMO_PROJECT)];
@@ -41,16 +42,17 @@ class DataRepository {
   async init(mongoUri?: string): Promise<void> {
     if (mongoUri) {
       try {
-        await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 2500 });
+        await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 12000 });
         this.isMongoConnected = true;
-        console.log('[Invitini DB] Connected to MongoDB:', mongoUri);
+        this.lastMongoError = null;
+        console.log('[EVINORA DB] Connected to MongoDB Atlas!');
         await this.seedMongoIfNeeded();
         return;
-      } catch (err) {
+      } catch (err: any) {
+        this.lastMongoError = err?.message || 'Unknown MongoDB connection error';
         console.warn(
-          '[Invitini DB] MongoDB not reachable at',
-          mongoUri,
-          '— running with zero-config In-Memory Repository seeded with 6 luxury templates & Yasmine+Mehdi project.'
+          '[EVINORA DB] MongoDB not reachable — error:',
+          this.lastMongoError
         );
       }
     }

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { X, Sparkles, Lock, Mail, User as UserIcon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -30,43 +29,35 @@ export const AuthModal: React.FC = () => {
     }
   };
 
+  if (!authModalOpen) return null;
+
   return (
-    <AnimatePresence>
-      {authModalOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={closeAuthModal}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 160,
-            background: 'rgba(15, 31, 61, 0.72)',
-            backdropFilter: 'blur(8px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '1rem',
-          }}
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 10 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              width: '100%',
-              maxWidth: '430px',
-              background: 'var(--surface-white)',
-              borderRadius: '22px',
-              border: '1px solid var(--surface-champagne)',
-              boxShadow: '0 32px 72px rgba(15, 31, 61, 0.34)',
-              padding: '2rem 1.85rem',
-              position: 'relative',
-            }}
-          >
+    <div
+      onClick={closeAuthModal}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 160,
+        background: 'rgba(15, 31, 61, 0.62)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '1rem',
+      }}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          width: '100%',
+          maxWidth: '430px',
+          background: 'var(--surface-white)',
+          borderRadius: '22px',
+          border: '1px solid var(--surface-champagne)',
+          boxShadow: '0 24px 60px rgba(15, 31, 61, 0.28)',
+          padding: '2rem 1.85rem',
+          position: 'relative',
+        }}
+      >
             <button
               type="button"
               onClick={closeAuthModal}
@@ -251,9 +242,7 @@ export const AuthModal: React.FC = () => {
                     : 'Se connecter'}
               </button>
             </form>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+      </div>
+    </div>
   );
 };

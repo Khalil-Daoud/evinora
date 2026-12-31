@@ -76,6 +76,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   useEffect(() => {
+    // Pre-warm Render backend silently on initial load so login/register feels instant
+    fetch(`${API_BASE}/health`).catch(() => {});
     refreshMe();
   }, [refreshMe]);
 

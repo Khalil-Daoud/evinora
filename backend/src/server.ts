@@ -155,6 +155,7 @@ app.get('/api/health', (_req: Request, res: Response) => {
     status: 'ok',
     service: 'Evinora Modular API',
     databaseMode: repository.isMongoConnected ? 'mongodb' : 'in-memory-seeded',
+    databaseError: repository.isMongoConnected ? null : repository.lastMongoError,
     timestamp: new Date().toISOString(),
   });
 });

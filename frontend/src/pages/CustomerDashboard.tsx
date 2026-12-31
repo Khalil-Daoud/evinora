@@ -32,10 +32,15 @@ export const CustomerDashboard: React.FC = () => {
   const [audienceGroupCode, setAudienceGroupCode] = useState('all');
   const [maxAllowedPlusOnes, setMaxAllowedPlusOnes] = useState(2);
 
-  const activeSlug = myProjects[0]?.slug || 'yasmine-et-mehdi';
+  const activeSlug = myProjects[0]?.slug || null;
 
   useEffect(() => {
-    if (!user) return;
+    if (!user || !activeSlug) {
+      setProject(null);
+      setGuests([]);
+      setRsvps([]);
+      return;
+    }
     Promise.all([
       invitiniApi.getProjectBundle(activeSlug),
       invitiniApi.getGuestsAndRsvps(activeSlug),
@@ -108,6 +113,56 @@ export const CustomerDashboard: React.FC = () => {
             </button>
             <Link to="/" className="btn btn-outline" style={{ width: '100%' }}>
               Retour à la Collection
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!activeSlug) {
+    return (
+      <div
+        className="container"
+        style={{
+          minHeight: 'calc(100dvh - 160px)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '3rem 1.5rem',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '540px',
+            width: '100%',
+            textAlign: 'center',
+            background: 'var(--surface-white)',
+            border: '1px solid var(--surface-champagne)',
+            borderRadius: 'var(--radius-lg)',
+            padding: '2.6rem 2rem',
+            boxShadow: 'var(--shadow-elevated)',
+          }}
+        >
+          <div className="editorial-eyebrow" style={{ marginBottom: '0.5rem' }}>
+            <span>ESPACE MARIÉS • {user.fullName}</span>
+          </div>
+          <h1 className="serif-title" style={{ fontSize: '1.85rem', marginBottom: '0.6rem' }}>
+            Bienvenue sur votre espace !
+          </h1>
+          <p style={{ fontSize: '0.92rem', color: 'var(--ink-taupe)', marginBottom: '1.6rem', lineHeight: 1.65 }}>
+            Vous n’avez pas encore enregistré d’invitation. Choisissez un modèle dans la collection, personnalisez vos prénoms et cliquez sur <strong>Sauvegarder</strong> : vos statistiques réelles (ouvertures, RSVP, liens WhatsApp) apparaîtront automatiquement ici.
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center' }}>
+            <Link
+              to="/studio/yasmine-et-mehdi?template=emeraude-velours-royal"
+              className="btn btn-gold"
+            >
+              <Sparkles size={15} />
+              Créer ma première invitation
+            </Link>
+            <Link to="/" className="btn btn-outline">
+              Parcourir les 10 modèles
             </Link>
           </div>
         </div>

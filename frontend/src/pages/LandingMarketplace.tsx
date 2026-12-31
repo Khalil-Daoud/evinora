@@ -2068,11 +2068,11 @@ export const LandingMarketplace: React.FC = () => {
               >
                 {[
                   'Tout le pack Prestige inclus',
-                  'Modèles Exclusifs (Porte Cloutée Sidi Bou Saïd)',
-                  'Multilingue complet (FR + عربي + EN + DE)',
-                  'Pass QR Code d’entrée nominatif par invité',
-                  'Album Photo Collaboratif des invités inclus',
-                  'Vérification & accompagnement Conciergerie VIP',
+                  'Modèles Exclusifs 3D (Porte Sidi Bou Saïd & Écrin Velours)',
+                  'Multilingue complet (FR + عربي + EN)',
+                  'Module Liste de Mariage / Cadeau & RIB intégré',
+                  'Double GPS Google Maps + Waze & export Calendrier',
+                  'Accompagnement personnalisé Conciergerie WhatsApp VIP',
                 ].map((feat, i) => (
                   <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
                     <Check size={15} color="#967851" style={{ marginTop: '3px', flexShrink: 0 }} />
