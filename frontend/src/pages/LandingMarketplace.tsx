@@ -355,7 +355,7 @@ export const LandingMarketplace: React.FC = () => {
             position: 'relative',
             zIndex: 1,
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
             gap: '3.2rem',
             alignItems: 'center',
           }}
@@ -639,7 +639,7 @@ export const LandingMarketplace: React.FC = () => {
                   willChange: 'transform',
                 }}
               >
-                <LuxuryPhoneMockup height="min(640px, calc(100dvh - 190px))" maxWidth="388px">
+                <LuxuryPhoneMockup height="min(640px, calc(100dvh - 190px))" maxWidth="min(388px, calc(100vw - 2rem))">
                   {demoProject && demoTemplate && (
                     <InvitationRenderer
                       project={demoProject}
@@ -895,7 +895,7 @@ export const LandingMarketplace: React.FC = () => {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(335px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
               gap: '2rem',
             }}
           >
@@ -1864,7 +1864,7 @@ export const LandingMarketplace: React.FC = () => {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
               gap: '1.75rem',
               alignItems: 'stretch',
             }}
