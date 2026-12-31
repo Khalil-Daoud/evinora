@@ -785,6 +785,13 @@ body {
 }
 
 /* Responsive Couture Studio Split-Screen */
+.studio-shell {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 66px);
+  overflow: hidden;
+}
+
 .studio-workspace {
   display: grid;
   grid-template-columns: 450px 1fr;
@@ -797,9 +804,20 @@ body {
 }
 
 @media (max-width: 960px) {
+  .studio-shell {
+    height: auto;
+    min-height: calc(100dvh - 66px);
+    overflow: visible;
+  }
+
   .studio-workspace {
     grid-template-columns: 1fr;
     overflow: visible;
+  }
+
+  .studio-workspace aside {
+    overflow-y: visible !important;
+    padding-bottom: 4rem !important;
   }
 
   .studio-mobile-tabs {
