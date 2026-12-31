@@ -53,7 +53,7 @@ export const HybridStudio: React.FC = () => {
 
   const [editorMode, setEditorMode] = useState<'quick' | 'visual'>('quick');
   const [syncEnvelopeWithPalette, setSyncEnvelopeWithPalette] = useState<boolean>(true);
-  const [mobileTab, setMobileTab] = useState<'edit' | 'preview'>('edit');
+  const [mobileTab, setMobileTab] = useState<'content' | 'style' | 'preview'>('content');
   const [openQuickStep, setOpenQuickStep] = useState<number>(1);
   const [savedFeedback, setSavedFeedback] = useState<boolean>(false);
   const [editLang, setEditLang] = useState<SupportedLocale>('fr');
@@ -340,8 +340,9 @@ export const HybridStudio: React.FC = () => {
           </span>
         </div>
 
-        {/* Mode 1 (Quick) vs Mode 2 (Visual Studio) Tabs */}
+        {/* Mode 1 (Quick) vs Mode 2 (Visual Studio) Tabs — shown on compact laptops < 1180px */}
         <div
+          className="studio-mode-toggle-compact"
           style={{
             display: 'flex',
             background: 'var(--surface-alabaster)',
@@ -421,57 +422,48 @@ export const HybridStudio: React.FC = () => {
         </div>
       </header>
 
-      {/* MOBILE STUDIO SWITCHER (< 960px) */}
+      {/* MOBILE STUDIO SWITCHER (< 960px) — 3 Clean Tabs */}
       <div className="studio-mobile-tabs">
         <button
           type="button"
-          onClick={() => setMobileTab('edit')}
-          className={mobileTab === 'edit' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm'}
-          style={{ flex: 1 }}
+          onClick={() => setMobileTab('content')}
+          className={mobileTab === 'content' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm'}
+          style={{ flex: 1, paddingInline: '0.5rem' }}
         >
-          <Sliders size={14} />
-          Éditer mon invitation
+          <Sliders size={13} />
+          Contenu
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileTab('style')}
+          className={mobileTab === 'style' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm'}
+          style={{ flex: 1, paddingInline: '0.5rem' }}
+        >
+          <Palette size={13} />
+          Style 3D
         </button>
         <button
           type="button"
           onClick={() => setMobileTab('preview')}
           className={mobileTab === 'preview' ? 'btn btn-gold btn-sm' : 'btn btn-outline btn-sm'}
-          style={{ flex: 1 }}
+          style={{ flex: 1, paddingInline: '0.5rem' }}
         >
-          <Eye size={14} />
-          Aperçu Live
+          <Eye size={13} />
+          Aperçu
         </button>
       </div>
 
-      {/* SPLIT-SCREEN WORKSPACE */}
+      {/* 3-COLUMN ATELIER WORKSPACE (Desktop: Content Left | Phone Center | Style 3D Right) */}
       <div className="studio-workspace">
-        {/* LEFT SIDEBAR: EDITOR CONTROLS */}
+        {/* LEFT PANEL: CONTENT & INFO */}
         <aside
-          className={mobileTab === 'preview' ? 'studio-panel-hidden-mobile' : ''}
-          style={{
-            background: 'var(--surface-ivory)',
-            borderInlineEnd: '1px solid var(--surface-champagne)',
-            padding: '1.1rem',
-            overflowY: 'auto',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '1rem',
-          }}
+          className={`studio-left-panel ${editorMode !== 'quick' ? 'studio-panel-hidden-compact' : ''} ${mobileTab !== 'content' ? 'studio-panel-hidden-mobile' : ''}`}
         >
-          {/* Calm Guided Helper Tip */}
-          <div
-            style={{
-              padding: '0.72rem 0.95rem',
-              borderRadius: '12px',
-              background: 'var(--surface-alabaster)',
-              border: '1px solid var(--surface-champagne)',
-              fontSize: '0.78rem',
-              color: 'var(--ink-taupe)',
-              lineHeight: 1.5,
-            }}
-          >
-            <strong style={{ color: 'var(--ink-charcoal)' }}>Simple &amp; en direct :</strong>{' '}
-            cliquez sur une étape ci-dessous, modifiez vos infos et admirez le résultat instantanément dans le téléphone.
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', paddingBottom: '0.2rem' }}>
+            <Sparkles size={14} color="#9A7B48" />
+            <span style={{ fontSize: '0.76rem', fontWeight: 800, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--ink-charcoal)' }}>
+              Contenu &amp; Informations
+            </span>
           </div>
 
           {/* Template Switcher */}
@@ -480,7 +472,7 @@ export const HybridStudio: React.FC = () => {
               background: 'var(--surface-white)',
               border: '1px solid var(--surface-champagne)',
               borderRadius: 'var(--radius-md)',
-              padding: '1.05rem',
+              padding: '0.95rem',
             }}
           >
             <label className="form-label">Modèle choisi (changeable à tout moment)</label>
@@ -497,10 +489,8 @@ export const HybridStudio: React.FC = () => {
             </select>
           </div>
 
-          {editorMode === 'quick' ? (
-            <>
-              {/* 1. Couple & Monogram */}
-              <div className="studio-card">
+          {/* 1. Couple & Monogram */}
+          <div className="studio-card">
                 <button
                   type="button"
                   onClick={() => setOpenQuickStep(openQuickStep === 1 ? 0 : 1)}
@@ -1419,10 +1409,19 @@ export const HybridStudio: React.FC = () => {
                   </div>
                 )}
               </div>
-            </>
-          ) : (
-            /* MODE 2: GUARDRAILED VISUAL STUDIO — FREE MIX & MATCH 3D + 10 COUTURE PALETTES */
-            <>
+        </aside>
+
+        {/* RIGHT PANEL: STYLE, 3D ENVELOPE & COUTURE PALETTES */}
+        <aside
+          className={`studio-right-panel ${editorMode !== 'visual' ? 'studio-panel-hidden-compact' : ''} ${mobileTab !== 'style' ? 'studio-panel-hidden-mobile' : ''}`}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', paddingBottom: '0.2rem' }}>
+            <Palette size={14} color="#9A7B48" />
+            <span style={{ fontSize: '0.76rem', fontWeight: 800, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--ink-charcoal)' }}>
+              Style, Couleurs &amp; Enveloppe 3D
+            </span>
+          </div>
+
               {/* 1. Universal 3D Envelope Selector FIRST so user has full control immediately */}
               <div
                 style={{
@@ -2075,13 +2074,11 @@ export const HybridStudio: React.FC = () => {
                   )}
                 </div>
               </div>
-            </>
-          )}
         </aside>
 
-        {/* RIGHT PANEL: LIVE INTERACTIVE PREVIEW CANVAS */}
+        {/* CENTER PANEL: LIVE INTERACTIVE PREVIEW CANVAS */}
         <main
-          className={`paper-grain-bg ${mobileTab === 'edit' ? 'studio-panel-hidden-mobile' : ''}`}
+          className={`studio-preview-panel paper-grain-bg ${mobileTab !== 'preview' ? 'studio-panel-hidden-mobile' : ''}`}
           style={{
             background:
               'radial-gradient(circle at 50% 35%, #FFFFFF 0%, #E6EEF7 100%)',

@@ -784,7 +784,7 @@ body {
   z-index: 1;
 }
 
-/* Responsive Couture Studio Split-Screen */
+/* Responsive Couture Studio — 3-Column Atelier on Desktop (Left Content | Center Phone | Right Style 3D) */
 .studio-shell {
   display: flex;
   flex-direction: column;
@@ -794,13 +794,64 @@ body {
 
 .studio-workspace {
   display: grid;
-  grid-template-columns: 450px 1fr;
+  grid-template-columns: 345px minmax(0, 1fr) 355px;
   flex: 1;
   overflow: hidden;
 }
 
+.studio-left-panel {
+  order: 1;
+  background: var(--surface-ivory);
+  border-inline-end: 1px solid var(--surface-champagne);
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.studio-preview-panel {
+  order: 2;
+}
+
+.studio-right-panel {
+  order: 3;
+  background: var(--surface-ivory);
+  border-inline-start: 1px solid var(--surface-champagne);
+  padding: 1rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.studio-mode-toggle-compact {
+  display: none !important;
+}
+
 .studio-mobile-tabs {
   display: none;
+}
+
+/* Compact Laptop / Tablet: 2-Column with Top Toggle */
+@media (max-width: 1180px) {
+  .studio-workspace {
+    grid-template-columns: 380px minmax(0, 1fr);
+  }
+
+  .studio-right-panel {
+    order: 1;
+    border-inline-start: none;
+    border-inline-end: 1px solid var(--surface-champagne);
+  }
+
+  .studio-mode-toggle-compact {
+    display: flex !important;
+  }
+
+  .studio-panel-hidden-compact {
+    display: none !important;
+  }
 }
 
 @media (max-width: 960px) {
@@ -818,12 +869,21 @@ body {
   .studio-workspace aside {
     overflow-y: visible !important;
     padding-bottom: 4rem !important;
+    border-inline: none !important;
+  }
+
+  .studio-mode-toggle-compact {
+    display: none !important;
+  }
+
+  .studio-panel-hidden-compact {
+    display: flex !important;
   }
 
   .studio-mobile-tabs {
     display: flex;
-    gap: 0.5rem;
-    padding: 0.65rem 1rem;
+    gap: 0.45rem;
+    padding: 0.65rem 0.9rem;
     background: var(--surface-alabaster);
     border-bottom: 1px solid var(--surface-champagne);
   }
