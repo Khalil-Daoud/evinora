@@ -296,14 +296,7 @@ export const HybridStudio: React.FC = () => {
   };
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        height: 'calc(100vh - 66px)',
-        overflow: 'hidden',
-      }}
-    >
+    <div className="studio-shell">
       {/* STUDIO TOP BAR */}
       <header
         style={{
