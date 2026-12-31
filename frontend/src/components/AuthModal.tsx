@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
 import { X, Sparkles, Lock, Mail, User as UserIcon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useI18nCurrency } from '../context/I18nCurrencyContext';
 import { EvinoraIcon } from './EvinoraLogo';
 
 export const AuthModal: React.FC = () => {
   const { authModalOpen, authModalReason, closeAuthModal, login, register } = useAuth();
+  const { locale, isRtl } = useI18nCurrency();
+  const L = (fr: string, ar: string, en: string) =>
+    locale === 'ar' ? ar : locale === 'en' ? en : fr;
   const [mode, setMode] = useState<'register' | 'login'>('register');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -81,21 +85,28 @@ export const AuthModal: React.FC = () => {
               <X size={16} />
             </button>
 
-            <div style={{ textAlign: 'center', marginBottom: '1.35rem' }}>
+            <div dir={isRtl ? 'rtl' : 'ltr'} style={{ textAlign: 'center', marginBottom: '1.35rem' }}>
               <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.75rem' }}>
                 <EvinoraIcon size={48} />
               </div>
               <h2 className="serif-title" style={{ fontSize: '1.65rem', marginBottom: '0.35rem' }}>
-                {mode === 'register' ? 'Créez votre espace EVINORA' : 'Bon retour sur EVINORA'}
+                {mode === 'register'
+                  ? L('Créez votre espace EVINORA', 'أنشئ مساحتك في EVINORA', 'Create your EVINORA space')
+                  : L('Bon retour sur EVINORA', 'مرحباً بعودتك إلى EVINORA', 'Welcome back to EVINORA')}
               </h2>
               <p style={{ fontSize: '0.84rem', color: 'var(--ink-taupe)' }}>
                 {authModalReason ||
-                  'Sauvegardez votre faire-part, obtenez votre lien unique et suivez vos RSVP en direct.'}
+                  L(
+                    'Sauvegardez votre faire-part, obtenez votre lien unique et suivez vos RSVP en direct.',
+                    'احفظ دعوتك الرقمية، احصل على رابطك الخاص وتابع تأكيدات الحضور مباشرة.',
+                    'Save your invitation, get your unique link, and track guest RSVPs live.'
+                  )}
               </p>
             </div>
 
             {/* Segmented Mode Toggle */}
             <div
+              dir={isRtl ? 'rtl' : 'ltr'}
               style={{
                 display: 'grid',
                 gridTemplateColumns: '1fr 1fr',
@@ -124,7 +135,7 @@ export const AuthModal: React.FC = () => {
                   color: mode === 'register' ? '#FAF8F4' : 'var(--ink-taupe)',
                 }}
               >
-                Créer un compte
+                {L('Créer un compte', 'إنشاء حساب', 'Sign Up')}
               </button>
               <button
                 type="button"
@@ -143,7 +154,7 @@ export const AuthModal: React.FC = () => {
                   color: mode === 'login' ? '#FAF8F4' : 'var(--ink-taupe)',
                 }}
               >
-                Se connecter
+                {L('Se connecter', 'تسجيل الدخول', 'Sign In')}
               </button>
             </div>
 
@@ -164,23 +175,26 @@ export const AuthModal: React.FC = () => {
             )}
 
             <form
+              dir={isRtl ? 'rtl' : 'ltr'}
               onSubmit={handleSubmit}
               style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}
             >
               {mode === 'register' && (
                 <div>
-                  <label className="form-label">Votre Nom &amp; Prénom</label>
+                  <label className="form-label">
+                    {L('Votre Nom & Prénom', 'الاسم واللقب', 'Full Name')}
+                  </label>
                   <div style={{ position: 'relative' }}>
                     <UserIcon
                       size={15}
                       color="#7F92AE"
-                      style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }}
+                      style={{ position: 'absolute', insetInlineStart: '12px', top: '50%', transform: 'translateY(-50%)' }}
                     />
                     <input
                       className="form-control"
-                      style={{ paddingLeft: '2.2rem' }}
+                      style={{ paddingInlineStart: '2.2rem' }}
                       required
-                      placeholder="Ex: Amal & Youssef"
+                      placeholder={L('Ex: Amal & Youssef', 'مثال: أمل ويوسف', 'e.g. Amal & Youssef')}
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                     />
@@ -189,17 +203,19 @@ export const AuthModal: React.FC = () => {
               )}
 
               <div>
-                <label className="form-label">Adresse Email</label>
+                <label className="form-label">
+                  {L('Adresse Email', 'البريد الإلكتروني', 'Email Address')}
+                </label>
                 <div style={{ position: 'relative' }}>
                   <Mail
                     size={15}
                     color="#7F92AE"
-                    style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }}
+                    style={{ position: 'absolute', insetInlineStart: '12px', top: '50%', transform: 'translateY(-50%)' }}
                   />
                   <input
                     type="email"
                     className="form-control"
-                    style={{ paddingLeft: '2.2rem' }}
+                    style={{ paddingInlineStart: '2.2rem' }}
                     required
                     placeholder="vous@exemple.com"
                     value={email}
@@ -209,17 +225,19 @@ export const AuthModal: React.FC = () => {
               </div>
 
               <div>
-                <label className="form-label">Mot de passe (min. 6 caractères)</label>
+                <label className="form-label">
+                  {L('Mot de passe (min. 6 caractères)', 'كلمة المرور (6 أحرف على الأقل)', 'Password (min. 6 chars)')}
+                </label>
                 <div style={{ position: 'relative' }}>
                   <Lock
                     size={15}
                     color="#7F92AE"
-                    style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }}
+                    style={{ position: 'absolute', insetInlineStart: '12px', top: '50%', transform: 'translateY(-50%)' }}
                   />
                   <input
                     type="password"
                     className="form-control"
-                    style={{ paddingLeft: '2.2rem' }}
+                    style={{ paddingInlineStart: '2.2rem' }}
                     required
                     minLength={6}
                     placeholder="••••••••"
@@ -237,10 +255,10 @@ export const AuthModal: React.FC = () => {
               >
                 <Sparkles size={15} />
                 {submitting
-                  ? 'Connexion en cours...'
+                  ? L('Connexion en cours...', 'جارٍ تسجيل الدخول...', 'Signing in...')
                   : mode === 'register'
-                    ? 'Créer mon compte gratuit'
-                    : 'Se connecter'}
+                    ? L('Créer mon compte gratuit', 'إنشاء حسابي المجاني', 'Create Free Account')
+                    : L('Se connecter', 'تسجيل الدخول', 'Sign In')}
               </button>
             </form>
       </div>

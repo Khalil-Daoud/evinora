@@ -44,7 +44,9 @@ export const HybridStudio: React.FC = () => {
   const { slug = 'yasmine-et-mehdi' } = useParams();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { t, currency, getPlanPrice } = useI18nCurrency();
+  const { t, locale, isRtl, currency, getPlanPrice } = useI18nCurrency();
+  const L = (fr: string, ar: string, en: string) =>
+    locale === 'ar' ? ar : locale === 'en' ? en : fr;
   const { user, openAuthModal, refreshMe } = useAuth();
 
   const [project, setProject] = useState<InvitationProject | null>(null);
@@ -369,7 +371,7 @@ export const HybridStudio: React.FC = () => {
             }}
           >
             <Sparkles size={13} />
-            1. Contenu &amp; Infos
+            {L('1. Contenu & Infos', '1. المحتوى والتفاصيل', '1. Content & Info')}
           </button>
           <button
             type="button"
@@ -389,7 +391,7 @@ export const HybridStudio: React.FC = () => {
             }}
           >
             <Palette size={13} />
-            2. Style &amp; Enveloppe 3D
+            {L('2. Style & Enveloppe 3D', '2. التصميم والظرف ثلاثي الأبعاد', '2. Style & 3D Envelope')}
           </button>
         </div>
 
@@ -409,7 +411,11 @@ export const HybridStudio: React.FC = () => {
             }
           >
             {savedFeedback ? <Check size={14} /> : <Save size={14} />}
-            {saving ? 'Enregistrement...' : savedFeedback ? 'Enregistré' : 'Sauvegarder'}
+            {saving
+              ? L('Enregistrement...', 'جارٍ الحفظ...', 'Saving...')
+              : savedFeedback
+                ? L('Enregistré', 'تم الحفظ', 'Saved')
+                : L('Sauvegarder', 'حفظ', 'Save')}
           </button>
           <button
             type="button"
@@ -417,13 +423,13 @@ export const HybridStudio: React.FC = () => {
             onClick={handleOpenPublish}
           >
             <Rocket size={14} />
-            Publier &amp; Partager
+            {L('Publier & Partager', 'نشر ومشاركة', 'Publish & Share')}
           </button>
         </div>
       </header>
 
       {/* MOBILE STUDIO SWITCHER (< 960px) — 3 Clean Tabs */}
-      <div className="studio-mobile-tabs">
+      <div className="studio-mobile-tabs" dir={isRtl ? 'rtl' : 'ltr'}>
         <button
           type="button"
           onClick={() => setMobileTab('content')}
@@ -431,7 +437,7 @@ export const HybridStudio: React.FC = () => {
           style={{ flex: 1, paddingInline: '0.5rem' }}
         >
           <Sliders size={13} />
-          Contenu
+          {L('Contenu', 'المحتوى', 'Content')}
         </button>
         <button
           type="button"
@@ -440,7 +446,7 @@ export const HybridStudio: React.FC = () => {
           style={{ flex: 1, paddingInline: '0.5rem' }}
         >
           <Palette size={13} />
-          Style 3D
+          {L('Style 3D', 'تصميم 3D', '3D Style')}
         </button>
         <button
           type="button"
@@ -449,7 +455,7 @@ export const HybridStudio: React.FC = () => {
           style={{ flex: 1, paddingInline: '0.5rem' }}
         >
           <Eye size={13} />
-          Aperçu
+          {L('Aperçu', 'معاينة', 'Preview')}
         </button>
       </div>
 
@@ -457,12 +463,13 @@ export const HybridStudio: React.FC = () => {
       <div className="studio-workspace">
         {/* LEFT PANEL: CONTENT & INFO */}
         <aside
+          dir={isRtl ? 'rtl' : 'ltr'}
           className={`studio-left-panel ${editorMode !== 'quick' ? 'studio-panel-hidden-compact' : ''} ${mobileTab !== 'content' ? 'studio-panel-hidden-mobile' : ''}`}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', paddingBottom: '0.2rem' }}>
             <Sparkles size={14} color="#9A7B48" />
             <span style={{ fontSize: '0.76rem', fontWeight: 800, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--ink-charcoal)' }}>
-              Contenu &amp; Informations
+              {L('Contenu & Informations', 'المحتوى والمعلومات', 'Content & Details')}
             </span>
           </div>
 
@@ -475,7 +482,9 @@ export const HybridStudio: React.FC = () => {
               padding: '0.95rem',
             }}
           >
-            <label className="form-label">Modèle choisi (changeable à tout moment)</label>
+            <label className="form-label">
+              {L('Modèle choisi (changeable à tout moment)', 'النموذج المختار (قابل للتغيير في أي وقت)', 'Selected Template (switch anytime)')}
+            </label>
             <select
               className="form-control"
               value={template.slug}
@@ -1413,12 +1422,13 @@ export const HybridStudio: React.FC = () => {
 
         {/* RIGHT PANEL: STYLE, 3D ENVELOPE & COUTURE PALETTES */}
         <aside
+          dir={isRtl ? 'rtl' : 'ltr'}
           className={`studio-right-panel ${editorMode !== 'visual' ? 'studio-panel-hidden-compact' : ''} ${mobileTab !== 'style' ? 'studio-panel-hidden-mobile' : ''}`}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', paddingBottom: '0.2rem' }}>
             <Palette size={14} color="#9A7B48" />
             <span style={{ fontSize: '0.76rem', fontWeight: 800, letterSpacing: '0.09em', textTransform: 'uppercase', color: 'var(--ink-charcoal)' }}>
-              Style, Couleurs &amp; Enveloppe 3D
+              {L('Style, Couleurs & Enveloppe 3D', 'التصميم والألوان والظرف 3D', 'Style, Colors & 3D Envelope')}
             </span>
           </div>
 
@@ -1433,11 +1443,15 @@ export const HybridStudio: React.FC = () => {
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.45rem' }}>
                   <h3 style={{ fontSize: '0.94rem', fontWeight: 700, margin: 0 }}>
-                    1. Modèle d’Enveloppe 3D (Libre sur tous les modèles)
+                    {L('1. Modèle d’Enveloppe 3D', '1. تصميم الظرف ثلاثي الأبعاد', '1. 3D Envelope Style')}
                   </h3>
                 </div>
                 <p style={{ fontSize: '0.74rem', color: 'var(--ink-taupe)', marginBottom: '0.75rem' }}>
-                  Associez n’importe quelle ouverture 3D avec la palette de couleurs de votre choix.
+                  {L(
+                    'Associez n’importe quelle ouverture 3D avec la palette de couleurs de votre choix.',
+                    'امزج أي فتح ثلاثي الأبعاد مع لوحة الألوان التي تفضلها بحرية.',
+                    'Mix & match any 3D opening with any couture color palette.'
+                  )}
                 </p>
 
                 <div
@@ -1451,28 +1465,28 @@ export const HybridStudio: React.FC = () => {
                     [
                       {
                         type: 'classic-wax-flap',
-                        title: 'Enveloppe Coton',
-                        sub: 'Rabat 180° & doublure or',
+                        title: L('Enveloppe Coton', 'ظرف قطني كلاسيكي', 'Cotton Envelope'),
+                        sub: L('Rabat 180° & doublure or', 'فتح 180° وبطانة ذهبية', '180° flap & gold liner'),
                       },
                       {
                         type: 'velvet-pocket-ribbon',
-                        title: 'Écrin Velours',
-                        sub: 'Ceinture dorée & carte',
+                        title: L('Écrin Velours', 'جيب مخملي ملكي', 'Velvet Pocket'),
+                        sub: L('Ceinture dorée & carte', 'شريط ذهبي وبطاقة', 'Gold belt & rising card'),
                       },
                       {
                         type: 'minimal-arch-card',
-                        title: 'Arche Calque Vellum',
-                        sub: 'Voile givré & fil d’or',
+                        title: L('Arche Calque Vellum', 'قوس شفاف فاخر', 'Frosted Vellum Arch'),
+                        sub: L('Voile givré & fil d’or', 'غلاف شفاف وخيط ذهبي', 'Frosted wrap & gold thread'),
                       },
                       {
                         type: 'floral-gatefold',
-                        title: 'Portefeuille Royal',
-                        sub: '2 battants & ruban satin',
+                        title: L('Portefeuille Royal', 'بوابة ملكية مطوية', 'Royal Gatefold'),
+                        sub: L('2 battants & ruban satin', 'مصراعان وشريط ساتان', '2 wings & silk bow'),
                       },
                       {
                         type: 'tunisian-studded-door',
-                        title: 'Porte Sidi Bou Saïd',
-                        sub: 'Double porte cloutée 3D',
+                        title: L('Porte Sidi Bou Saïd', 'باب سيدي بوسعيد', 'Sidi Bou Saïd Door'),
+                        sub: L('Double porte cloutée 3D', 'باب تقليدي مزدوج 3D', '3D heritage double door'),
                       },
                     ] as { type: EnvelopeType; title: string; sub: string }[]
                   ).map((opt) => {
@@ -1532,7 +1546,7 @@ export const HybridStudio: React.FC = () => {
                   }}
                 >
                   <h3 style={{ fontSize: '0.94rem', fontWeight: 700, margin: 0 }}>
-                    2. Palettes de Couleurs Enrichies ({COUTURE_PALETTES.length} thèmes)
+                    {L('2. Palettes de Couleurs', '2. لوحات الألوان الفاخرة', '2. Couture Color Palettes')} ({COUTURE_PALETTES.length})
                   </h3>
                   <label
                     style={{
@@ -1550,7 +1564,7 @@ export const HybridStudio: React.FC = () => {
                       checked={syncEnvelopeWithPalette}
                       onChange={(e) => setSyncEnvelopeWithPalette(e.target.checked)}
                     />
-                    Assortir l’enveloppe 3D
+                    {L('Assortir l’enveloppe 3D', 'تنسيق لون الظرف 3D', 'Match 3D envelope')}
                   </label>
                 </div>
 
@@ -1705,11 +1719,13 @@ export const HybridStudio: React.FC = () => {
                 }}
               >
                 <h3 style={{ fontSize: '0.94rem', fontWeight: 700, marginBottom: '0.65rem' }}>
-                  3. Teintes Sur-Mesure (Noms, Enveloppe, Cire &amp; Fond)
+                  {L('3. Teintes Sur-Mesure (Noms, Enveloppe & Fond)', '3. ألوان مخصّصة (الأسماء والظرف والخلفية)', '3. Custom Colors (Names, Envelope & Card)')}
                 </h3>
 
                 {/* Quick Swatches for Names & Headings Color */}
-                <label className="form-label">Couleur des Noms &amp; Titres (Accès rapide)</label>
+                <label className="form-label">
+                  {L('Couleur des Noms & Titres (Accès rapide)', 'لون الأسماء والعناوين (اختيار سريع)', 'Names & Headings Color (Quick)')}
+                </label>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.42rem', marginBottom: '0.85rem' }}>
                   {[
                     { name: 'Bleu Nuit', hex: '#14284B' },

@@ -20,9 +20,13 @@ import {
 import { InvitationProject } from '../../../shared/models/invitation.models';
 import { invitiniApi, GuestItem, RsvpWishItem } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import { useI18nCurrency } from '../context/I18nCurrencyContext';
 
 export const CustomerDashboard: React.FC = () => {
   const { user, myProjects, authLoading, openAuthModal } = useAuth();
+  const { locale, isRtl } = useI18nCurrency();
+  const L = (fr: string, ar: string, en: string) =>
+    locale === 'ar' ? ar : locale === 'en' ? en : fr;
   const [project, setProject] = useState<InvitationProject | null>(null);
   const [guests, setGuests] = useState<GuestItem[]>([]);
   const [rsvps, setRsvps] = useState<RsvpWishItem[]>([]);
@@ -98,10 +102,14 @@ export const CustomerDashboard: React.FC = () => {
             <Lock size={22} />
           </div>
           <h1 className="serif-title" style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>
-            Espace Mariés Privé
+            {L('Espace Mariés Privé', 'مساحة العروسين الخاصة', 'Private Couple Dashboard')}
           </h1>
           <p style={{ fontSize: '0.9rem', color: 'var(--ink-taupe)', marginBottom: '1.65rem', lineHeight: 1.65 }}>
-            Connectez-vous ou créez votre compte EVINORA pour gérer vos invitations, vos liens WhatsApp nominatifs et suivre les confirmations RSVP de vos invités.
+            {L(
+              'Connectez-vous ou créez votre compte EVINORA pour gérer vos invitations, vos liens WhatsApp nominatifs et suivre les confirmations RSVP de vos invités.',
+              'سجّل الدخول أو أنشئ حسابك على EVINORA لإدارة دعواتك، روابط واتساب الخاصة ومتابعة تأكيدات الحضور مباشرة.',
+              'Sign in or create your EVINORA account to manage your invitations, personalized WhatsApp links, and live guest RSVPs.'
+            )}
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
             <button
@@ -109,14 +117,20 @@ export const CustomerDashboard: React.FC = () => {
               className="btn btn-gold"
               style={{ width: '100%' }}
               onClick={() =>
-                openAuthModal('Connectez-vous pour accéder à votre Espace Mariés privé.')
+                openAuthModal(
+                  L(
+                    'Connectez-vous pour accéder à votre Espace Mariés privé.',
+                    'سجّل الدخول للوصول إلى مساحة العروسين الخاصة بك.',
+                    'Sign in to access your private Couple Dashboard.'
+                  )
+                )
               }
             >
               <Sparkles size={15} />
-              Se connecter / Créer un compte
+              {L('Se connecter / Créer un compte', 'تسجيل الدخول / إنشاء حساب', 'Sign In / Create Account')}
             </button>
             <Link to="/" className="btn btn-outline" style={{ width: '100%' }}>
-              Retour à la Collection
+              {L('Retour à la Collection', 'العودة إلى المجموعة', 'Back to Collection')}
             </Link>
           </div>
         </div>
@@ -149,13 +163,17 @@ export const CustomerDashboard: React.FC = () => {
           }}
         >
           <div className="editorial-eyebrow" style={{ marginBottom: '0.5rem' }}>
-            <span>ESPACE MARIÉS • {user.fullName}</span>
+            <span>{L('ESPACE MARIÉS', 'مساحة العروسين', 'COUPLE DASHBOARD')} • {user.fullName}</span>
           </div>
           <h1 className="serif-title" style={{ fontSize: '1.85rem', marginBottom: '0.6rem' }}>
-            Bienvenue sur votre espace !
+            {L('Bienvenue sur votre espace !', 'مرحباً بك في مساحتك الخاصة!', 'Welcome to your workspace!')}
           </h1>
           <p style={{ fontSize: '0.92rem', color: 'var(--ink-taupe)', marginBottom: '1.6rem', lineHeight: 1.65 }}>
-            Vous n’avez pas encore enregistré d’invitation. Choisissez un modèle dans la collection, personnalisez vos prénoms et cliquez sur <strong>Sauvegarder</strong> : vos statistiques réelles (ouvertures, RSVP, liens WhatsApp) apparaîtront automatiquement ici.
+            {L(
+              'Vous n’avez pas encore enregistré d’invitation. Choisissez un modèle dans la collection, personnalisez vos prénoms et cliquez sur Sauvegarder : vos statistiques réelles apparaîtront automatiquement ici.',
+              'لم تقم بحفظ أي دعوة بعد. اختر تصميماً من المجموعة، عدّل الأسماء واضغط على حفظ لتظهر إحصائياتك الحقيقية هنا تلقائياً.',
+              'You haven’t saved an invitation yet. Pick a design from the collection, customize your names, and click Save — your real stats will appear here automatically.'
+            )}
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center' }}>
             <Link
@@ -163,10 +181,10 @@ export const CustomerDashboard: React.FC = () => {
               className="btn btn-gold"
             >
               <Sparkles size={15} />
-              Créer ma première invitation
+              {L('Créer ma première invitation', 'إنشاء أول دعوة لي', 'Create My First Invitation')}
             </Link>
             <Link to="/" className="btn btn-outline">
-              Parcourir les 10 modèles
+              {L('Parcourir les 10 modèles', 'تصفّح 10 تصاميم', 'Browse 10 Templates')}
             </Link>
           </div>
         </div>
@@ -382,7 +400,7 @@ export const CustomerDashboard: React.FC = () => {
   const confirmationRate = Math.min(100, Math.round((totalConfirmed / responseDenominator) * 100));
 
   return (
-    <div className="container" style={{ padding: '2.5rem 1.5rem 5rem' }}>
+    <div className="container" dir={isRtl ? 'rtl' : 'ltr'} style={{ padding: '2.5rem 1.5rem 5rem' }}>
       {/* MY CREATED INVITATIONS SWITCHER */}
       {myProjects.length > 0 && (
         <div
@@ -401,7 +419,7 @@ export const CustomerDashboard: React.FC = () => {
         >
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem' }}>
             <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--ink-taupe)' }}>
-              Mes invitations ({myProjects.length}) :
+              {L('Mes invitations', 'دعواتي', 'My invitations')} ({myProjects.length}) :
             </span>
             {myProjects.map((p) => {
               const isCurrent = p.slug === activeSlug;
@@ -434,7 +452,7 @@ export const CustomerDashboard: React.FC = () => {
             to="/studio/yasmine-et-mehdi?template=emeraude-velours-royal"
             className="btn btn-outline btn-sm"
           >
-            + Nouvelle invitation
+            {L('+ Nouvelle invitation', '+ دعوة جديدة', '+ New Invitation')}
           </Link>
         </div>
       )}
@@ -459,7 +477,7 @@ export const CustomerDashboard: React.FC = () => {
       >
         <div style={{ position: 'relative', zIndex: 1 }}>
           <div className="editorial-eyebrow" style={{ marginBottom: '0.45rem' }}>
-            <span>ESPACE MARIÉS &amp; SUIVI RSVP</span>
+            <span>{L('ESPACE MARIÉS & SUIVI RSVP', 'مساحة العروسين ومتابعة الحضور', 'COUPLE DASHBOARD & LIVE RSVP')}</span>
           </div>
           <h1 className="serif-title" style={{ fontSize: 'clamp(1.85rem, 3vw, 2.35rem)', margin: '0 0 0.25rem' }}>
             {project.coupleOrHostNames.partner1}{' '}
@@ -482,11 +500,11 @@ export const CustomerDashboard: React.FC = () => {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', position: 'relative', zIndex: 1 }}>
           <Link to={`/studio/${project.slug}`} className="btn btn-outline">
             <Palette size={15} />
-            Modifier le Faire-Part
+            {L('Modifier le Faire-Part', 'تعديل الدعوة', 'Edit Invitation')}
           </Link>
           <Link to={`/i/${project.slug}`} target="_blank" className="btn btn-gold">
             <Eye size={15} />
-            Ouvrir l’Invitation
+            {L('Ouvrir l’Invitation', 'فتح الدعوة', 'Open Invitation')}
           </Link>
         </div>
       </div>
@@ -648,9 +666,9 @@ export const CustomerDashboard: React.FC = () => {
       >
         {(
           [
-            { id: 'share', label: 'Partager & QR Code', badge: `${project.audienceGroups.length}` },
-            { id: 'guests', label: 'Invités & RSVP', badge: `${guests.length}` },
-            { id: 'wishes', label: 'Livre d’Or', badge: `${rsvps.length}` },
+            { id: 'share', label: L('Partager & QR Code', 'المشاركة ورمز QR', 'Share & QR Code'), badge: `${project.audienceGroups.length}` },
+            { id: 'guests', label: L('Invités & RSVP', 'الضيوف وتأكيد الحضور', 'Guests & RSVP'), badge: `${guests.length}` },
+            { id: 'wishes', label: L('Livre d’Or', 'دفتر التهاني', 'Guestbook'), badge: `${rsvps.length}` },
           ] as const
         ).map((tab) => {
           const isActive = activeTab === tab.id;
@@ -794,13 +812,17 @@ export const CustomerDashboard: React.FC = () => {
         >
           <div>
             <div className="editorial-eyebrow" style={{ marginBottom: '0.35rem' }}>
-              <span>IMPRESSION &amp; SALLE DE FÊTE</span>
+              <span>{L('IMPRESSION & SALLE DE FÊTE', 'للطباعة وقاعة الحفل', 'PRINT & VENUE SIGNAGE')}</span>
             </div>
             <h2 className="serif-title" style={{ fontSize: '1.45rem', marginBottom: '0.45rem' }}>
-              2. Carte QR Code Haute-Définition
+              {L('2. Carte QR Code Haute-Définition', '2. بطاقة رمز QR عالية الدقة', '2. HD Printable QR Code Card')}
             </h2>
             <p style={{ fontSize: '0.88rem', color: 'var(--ink-taupe)', lineHeight: 1.65, marginBottom: '1.15rem' }}>
-              Téléchargez votre carte QR prête à imprimer pour vos faire-part papier, menus de table ou panneau de bienvenue. En scannant le code, vos invités ouvrent instantanément votre enveloppe 3D et le GPS de la salle.
+              {L(
+                'Téléchargez votre carte QR prête à imprimer pour vos faire-part papier, menus de table ou panneau de bienvenue. En scannant le code, vos invités ouvrent instantanément votre enveloppe 3D et le GPS de la salle.',
+                'حمّل بطاقة رمز QR جاهزة للطباعة على بطاقات الطاولة أو لوحة الترحيب. بمسح الرمز، يفتح ضيوفك الظرف ثلاثي الأبعاد وموقع القاعة فوراً.',
+                'Download your print-ready QR card for paper inserts, table menus, or welcome signs. Scanning opens your 3D envelope and venue GPS instantly.'
+              )}
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
               <button
@@ -810,7 +832,9 @@ export const CustomerDashboard: React.FC = () => {
                 disabled={downloadingQr}
               >
                 <Download size={14} />
-                {downloadingQr ? 'Génération PNG HD...' : 'Télécharger la Carte QR (PNG HD)'}
+                {downloadingQr
+                  ? L('Génération PNG HD...', 'جارٍ الإنشاء...', 'Generating HD PNG...')
+                  : L('Télécharger la Carte QR (PNG HD)', 'تحميل بطاقة QR (PNG HD)', 'Download QR Card (HD PNG)')}
               </button>
               <button
                 type="button"
@@ -818,7 +842,9 @@ export const CustomerDashboard: React.FC = () => {
                 onClick={() => handleCopy(officialInviteUrl, 'official-qr')}
               >
                 {copiedCode === 'official-qr' ? <Check size={14} /> : <Copy size={14} />}
-                {copiedCode === 'official-qr' ? 'Lien copié !' : 'Copier le lien officiel'}
+                {copiedCode === 'official-qr'
+                  ? L('Lien copié !', 'تم النسخ!', 'Copied!')
+                  : L('Copier le lien officiel', 'نسخ الرابط الرسمي', 'Copy Official Link')}
               </button>
             </div>
           </div>
@@ -1218,11 +1244,15 @@ export const CustomerDashboard: React.FC = () => {
         }}
       >
         <h2 className="serif-title" style={{ fontSize: '1.45rem', marginBottom: '1rem' }}>
-          Dernières Confirmations &amp; Livre d’Or (Mabrouk)
+          {L('Dernières Confirmations & Livre d’Or (Mabrouk)', 'آخر التأكيدات ودفتر التهاني', 'Recent Confirmations & Guestbook')}
         </h2>
         {rsvps.length === 0 ? (
           <p style={{ fontSize: '0.9rem', color: 'var(--ink-taupe)', padding: '1rem 0' }}>
-            Aucun message reçu pour le moment. Partagez votre lien WhatsApp pour recevoir les premiers vœux et confirmations RSVP de vos invités !
+            {L(
+              'Aucun message reçu pour le moment. Partagez votre lien WhatsApp pour recevoir les premiers vœux et confirmations RSVP de vos invités !',
+              'لا توجد رسائل بعد. شارك رابط واتساب لاستقبال أولى التهاني وتأكيدات الحضور من ضيوفك!',
+              'No messages received yet. Share your WhatsApp link to receive your guests’ first wishes and RSVP confirmations!'
+            )}
           </p>
         ) : (
         <div
