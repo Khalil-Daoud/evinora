@@ -299,6 +299,52 @@ export const HybridStudio: React.FC = () => {
     reader.readAsDataURL(file);
   };
 
+  const isBirthday = template.category === 'birthday';
+  const isBaby = template.category === 'baby';
+  const isSoloEvent = isBirthday || isBaby || template.category === 'corporate';
+
+  const eventFieldLabels = {
+    step1Title: isBirthday
+      ? L('1. Célébré(e) & Sceau de Cire', '1. صاحب(ة) العيد وختم الشمع', '1. Honoree & Wax Seal')
+      : isBaby
+        ? L('1. Prénom du Bébé & Sceau', '1. اسم المولود وختم الشمع', '1. Baby Name & Wax Seal')
+        : L('1. Prénoms & Sceau de Cire', '1. الأسماء وختم الشمع', '1. Names & Wax Seal'),
+    p1Label: isBirthday
+      ? L('Prénom / Célébré(e)', 'اسم صاحب(ة) العيد', 'Honoree Name')
+      : isBaby
+        ? L('Prénom du Bébé', 'اسم المولود', 'Baby Name')
+        : L('Prénom 1', 'الاسم الأول', 'Partner 1'),
+    p2Label: isBirthday
+      ? L('Âge / Sous-titre (Optionnel)', 'العمر / عنوان فرعي (اختياري)', 'Age / Subtitle (Optional)')
+      : isBaby
+        ? L('Sous-titre (Optionnel)', 'عنوان فرعي (اختياري)', 'Subtitle (Optional)')
+        : L('Prénom 2', 'الاسم الثاني', 'Partner 2'),
+    monogramLabel: L('Monogramme sur le Sceau de Cire', 'الأحرف على ختم الشمع', 'Wax Seal Monogram'),
+    step2Title: L('2. Textes & Langues (FR / عربي / EN)', '2. النصوص واللغات (FR / عربي / EN)', '2. Texts & Languages (FR / عربي / EN)'),
+    step2Sub: isSoloEvent
+      ? L('En-tête, titre & formule d’invitation', 'العنوان ونص الدعوة', 'Header, title & invitation message')
+      : L('Familles, citation & formule d’invitation', 'العائلتان، الآية ونص الدعوة', 'Families, quote & invitation message'),
+    family1Label: isBirthday
+      ? L('Mention Haut Gauche (Optionnel)', 'عبارة أعلى اليمين (اختياري)', 'Top Left Label (Optional)')
+      : isBaby
+        ? L('Famille Maman (Optionnel)', 'عائلة الأم (اختياري)', 'Mother’s Family (Optional)')
+        : L('Famille Mariée', 'عائلة العروس', 'Bride’s Family'),
+    family2Label: isBirthday
+      ? L('Mention Haut Droite (Optionnel)', 'عبارة أعلى اليسار (اختياري)', 'Top Right Label (Optional)')
+      : isBaby
+        ? L('Famille Papa (Optionnel)', 'عائلة الأب (اختياري)', 'Father’s Family (Optional)')
+        : L('Famille Marié', 'عائلة العريس', 'Groom’s Family'),
+    primaryTitleLabel: isBirthday
+      ? L('Titre de l’Anniversaire / Gala', 'عنوان الحفل أو عيد الميلاد', 'Celebration Title')
+      : isBaby
+        ? L('Titre de la Naissance', 'عنوان حفل المولود', 'Baby Celebration Title')
+        : L('Titre Principal des Mariés', 'العنوان الرئيسي للعروسين', 'Couple Main Title'),
+    blessingLabel: isSoloEvent
+      ? L('Citation / Mot d’accueil (Optionnel)', 'عبارة ترحيبية (اختياري)', 'Welcome Quote (Optional)')
+      : L('Verset / Citation de Bénédiction', 'آية أو عبارة مباركة', 'Blessing Quote'),
+    introLabel: L('Formule d’invitation', 'نص الدعوة', 'Invitation Message'),
+  };
+
   return (
     <div className="studio-shell">
       {/* STUDIO TOP BAR */}
@@ -517,11 +563,14 @@ export const HybridStudio: React.FC = () => {
                 >
                   <div style={{ textAlign: 'start' }}>
                     <h3 style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--ink-charcoal)' }}>
-                      1. Prénoms &amp; Sceau de Cire
+                      {eventFieldLabels.step1Title}
                     </h3>
                     <span style={{ fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
                       {project.coupleOrHostNames.partner1}
-                      {project.coupleOrHostNames.partner2 ? ` & ${project.coupleOrHostNames.partner2}` : ''} • {project.coupleOrHostNames.monogramInitials}
+                      {project.coupleOrHostNames.partner2
+                        ? `${isSoloEvent ? ' — ' : ' & '}${project.coupleOrHostNames.partner2}`
+                        : ''}{' '}
+                      • {project.coupleOrHostNames.monogramInitials}
                     </span>
                   </div>
                   <ChevronDown
@@ -537,40 +586,66 @@ export const HybridStudio: React.FC = () => {
                   <>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem' }}>
                   <div>
-                    <label className="form-label">Prénom 1</label>
+                    <label className="form-label">{eventFieldLabels.p1Label}</label>
                     <input
                       className="form-control"
                       value={project.coupleOrHostNames.partner1}
                       onChange={(e) =>
                         updateProject((d) => {
                           d.coupleOrHostNames.partner1 = e.target.value;
-                          const p1 = e.target.value;
-                          const p2 = d.coupleOrHostNames.partner2 || '';
-                          d.coupleOrHostNames.monogramInitials = `${p1.charAt(0).toUpperCase()} & ${p2.charAt(0).toUpperCase()}`;
-                          if (d.contentI18n.fr) d.contentI18n.fr.primaryTitle = `${p1} & ${p2}`;
+                          const p1 = e.target.value.trim();
+                          const p2 = (d.coupleOrHostNames.partner2 || '').trim();
+                          if (isSoloEvent) {
+                            d.coupleOrHostNames.monogramInitials = p2
+                              ? `${p1.charAt(0).toUpperCase()} · ${p2.slice(0, 2).toUpperCase()}`
+                              : p1.charAt(0).toUpperCase();
+                            if (d.contentI18n.fr) {
+                              d.contentI18n.fr.primaryTitle = p2 ? `${p1} — ${p2}` : p1;
+                            }
+                          } else {
+                            d.coupleOrHostNames.monogramInitials = p2
+                              ? `${p1.charAt(0).toUpperCase()} & ${p2.charAt(0).toUpperCase()}`
+                              : p1.charAt(0).toUpperCase();
+                            if (d.contentI18n.fr) {
+                              d.contentI18n.fr.primaryTitle = p2 ? `${p1} & ${p2}` : p1;
+                            }
+                          }
                         })
                       }
                     />
                   </div>
                   <div>
-                    <label className="form-label">Prénom 2</label>
+                    <label className="form-label">{eventFieldLabels.p2Label}</label>
                     <input
                       className="form-control"
                       value={project.coupleOrHostNames.partner2 || ''}
                       onChange={(e) =>
                         updateProject((d) => {
                           d.coupleOrHostNames.partner2 = e.target.value;
-                          const p1 = d.coupleOrHostNames.partner1 || '';
-                          const p2 = e.target.value;
-                          d.coupleOrHostNames.monogramInitials = `${p1.charAt(0).toUpperCase()} & ${p2.charAt(0).toUpperCase()}`;
-                          if (d.contentI18n.fr) d.contentI18n.fr.primaryTitle = `${p1} & ${p2}`;
+                          const p1 = (d.coupleOrHostNames.partner1 || '').trim();
+                          const p2 = e.target.value.trim();
+                          if (isSoloEvent) {
+                            d.coupleOrHostNames.monogramInitials = p2
+                              ? `${p1.charAt(0).toUpperCase()} · ${p2.slice(0, 2).toUpperCase()}`
+                              : p1.charAt(0).toUpperCase();
+                            if (d.contentI18n.fr) {
+                              d.contentI18n.fr.primaryTitle = p2 ? `${p1} — ${p2}` : p1;
+                            }
+                          } else {
+                            d.coupleOrHostNames.monogramInitials = p2
+                              ? `${p1.charAt(0).toUpperCase()} & ${p2.charAt(0).toUpperCase()}`
+                              : p1.charAt(0).toUpperCase();
+                            if (d.contentI18n.fr) {
+                              d.contentI18n.fr.primaryTitle = p2 ? `${p1} & ${p2}` : p1;
+                            }
+                          }
                         })
                       }
                     />
                   </div>
                 </div>
                 <div style={{ marginTop: '0.65rem' }}>
-                  <label className="form-label">Monogramme sur le Sceau de Cire</label>
+                  <label className="form-label">{eventFieldLabels.monogramLabel}</label>
                   <input
                     className="form-control"
                     value={project.coupleOrHostNames.monogramInitials}
@@ -599,10 +674,10 @@ export const HybridStudio: React.FC = () => {
                 >
                   <div>
                     <h3 style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--ink-charcoal)' }}>
-                      2. Textes &amp; Langues (FR / عربي / EN)
+                      {eventFieldLabels.step2Title}
                     </h3>
                     <span style={{ fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
-                      Familles, citation &amp; formule d’invitation
+                      {eventFieldLabels.step2Sub}
                     </span>
                   </div>
                   <ChevronDown
@@ -642,7 +717,7 @@ export const HybridStudio: React.FC = () => {
                 <div dir={editLang === 'ar' ? 'rtl' : 'ltr'}>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem' }}>
                     <div>
-                      <label className="form-label">Famille Mariée</label>
+                      <label className="form-label">{eventFieldLabels.family1Label}</label>
                       <input
                         className="form-control"
                         value={currentLangContent.familyBrideLine || ''}
@@ -657,7 +732,7 @@ export const HybridStudio: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <label className="form-label">Famille Marié</label>
+                      <label className="form-label">{eventFieldLabels.family2Label}</label>
                       <input
                         className="form-control"
                         value={currentLangContent.familyGroomLine || ''}
@@ -674,7 +749,7 @@ export const HybridStudio: React.FC = () => {
                   </div>
 
                   <div style={{ marginTop: '0.65rem' }}>
-                    <label className="form-label">Titre Principal des Mariés</label>
+                    <label className="form-label">{eventFieldLabels.primaryTitleLabel}</label>
                     <input
                       className="form-control"
                       value={currentLangContent.primaryTitle}
@@ -690,7 +765,7 @@ export const HybridStudio: React.FC = () => {
                   </div>
 
                   <div style={{ marginTop: '0.65rem' }}>
-                    <label className="form-label">Verset / Citation de Bénédiction</label>
+                    <label className="form-label">{eventFieldLabels.blessingLabel}</label>
                     <textarea
                       className="form-control"
                       rows={2}
@@ -707,7 +782,7 @@ export const HybridStudio: React.FC = () => {
                   </div>
 
                   <div style={{ marginTop: '0.65rem' }}>
-                    <label className="form-label">Formule d’invitation</label>
+                    <label className="form-label">{eventFieldLabels.introLabel}</label>
                     <textarea
                       className="form-control"
                       rows={2}
