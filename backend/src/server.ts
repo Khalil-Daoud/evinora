@@ -481,10 +481,14 @@ app.post('/api/checkout', requireAuth, async (req: AuthedRequest, res: Response)
   }
 });
 
-async function bootstrap() {
-  await repository.init(MONGO_URI);
+function bootstrap() {
+  // Bind HTTP port immediately so Render health check (/api/health) succeeds in <1s
   app.listen(PORT, () => {
-    console.log(`[Invitini Backend] API listening on http://localhost:${PORT}`);
+    console.log(`[EVINORA Backend] API listening on port ${PORT}`);
+  });
+  // Connect to MongoDB Atlas in background without blocking HTTP startup
+  repository.init(MONGO_URI).catch((err) => {
+    console.error('[EVINORA DB] Background init error:', err?.message || err);
   });
 }
 
