@@ -32,7 +32,8 @@ export const CustomerDashboard: React.FC = () => {
   const [audienceGroupCode, setAudienceGroupCode] = useState('all');
   const [maxAllowedPlusOnes, setMaxAllowedPlusOnes] = useState(2);
 
-  const activeSlug = myProjects[0]?.slug || null;
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const activeSlug = selectedSlug || myProjects[0]?.slug || null;
 
   useEffect(() => {
     if (!user || !activeSlug) {
@@ -237,6 +238,62 @@ export const CustomerDashboard: React.FC = () => {
 
   return (
     <div className="container" style={{ padding: '2.5rem 1.5rem 5rem' }}>
+      {/* MY CREATED INVITATIONS SWITCHER */}
+      {myProjects.length > 0 && (
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '0.75rem',
+            marginBottom: '1.25rem',
+            padding: '0.85rem 1.15rem',
+            borderRadius: 'var(--radius-md)',
+            background: 'var(--surface-white)',
+            border: '1px solid var(--surface-champagne)',
+          }}
+        >
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem' }}>
+            <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--ink-taupe)' }}>
+              Mes invitations ({myProjects.length}) :
+            </span>
+            {myProjects.map((p) => {
+              const isCurrent = p.slug === activeSlug;
+              return (
+                <button
+                  key={p.slug}
+                  type="button"
+                  onClick={() => setSelectedSlug(p.slug)}
+                  style={{
+                    border: isCurrent
+                      ? '1px solid var(--ink-charcoal)'
+                      : '1px solid var(--surface-champagne)',
+                    background: isCurrent ? 'var(--ink-charcoal)' : 'var(--surface-ivory)',
+                    color: isCurrent ? '#FAF8F4' : 'var(--ink-charcoal)',
+                    borderRadius: '999px',
+                    padding: '0.32rem 0.8rem',
+                    fontSize: '0.76rem',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                  }}
+                >
+                  {p.coupleOrHostNames.partner1}
+                  {p.coupleOrHostNames.partner2 ? ` & ${p.coupleOrHostNames.partner2}` : ''} (
+                  {p.status === 'published' ? 'Publié' : 'Brouillon'})
+                </button>
+              );
+            })}
+          </div>
+          <Link
+            to="/studio/yasmine-et-mehdi?template=emeraude-velours-royal"
+            className="btn btn-outline btn-sm"
+          >
+            + Nouvelle invitation
+          </Link>
+        </div>
+      )}
+
       {/* LUXURY EDITORIAL HEADER */}
       <div
         className="paper-grain-bg"
