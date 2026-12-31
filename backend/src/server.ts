@@ -303,26 +303,50 @@ app.put('/api/projects/:slug', requireAuth, async (req: AuthedRequest, res: Resp
 });
 
 // 4. WhatsApp / Social OpenGraph SSR Helper Endpoint for `/i/:slug`
+const escapeHtml = (str: string) =>
+  String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
 app.get('/api/public/og/:slug', async (req: Request, res: Response) => {
   const project = await repository.getProjectBySlug(req.params.slug);
   if (!project) return res.status(404).send('Not found');
-  const title = `${project.coupleOrHostNames.partner1} & ${project.coupleOrHostNames.partner2 || ''} — Faire-part Digital | Evinora`;
-  const desc =
+  const couple = project.coupleOrHostNames.partner2
+    ? `${project.coupleOrHostNames.partner1} & ${project.coupleOrHostNames.partner2}`
+    : project.coupleOrHostNames.partner1;
+  const title = escapeHtml(`${couple} — Invitation Officielle | EVINORA`);
+  const desc = escapeHtml(
     project.contentI18n.fr?.invitationIntroText ||
-    'Vous êtes cordialement invités à célébrer notre événement.';
-  const img =
-    project.coverPhotoUrl ||
-    'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80';
+      'Touchez le sceau de cire pour ouvrir votre faire-part digital et confirmer votre présence.'
+  );
+  const rawImg = project.coverPhotoUrl || '';
+  const img = escapeHtml(
+    rawImg.startsWith('http://') || rawImg.startsWith('https://')
+      ? rawImg
+      : 'https://evinora.vercel.app/assets/envelope/velvet-royal-navy.jpg'
+  );
+  const canonicalUrl = escapeHtml(`https://evinora.vercel.app/i/${project.slug}`);
 
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=300');
   res.send(`<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
   <title>${title}</title>
+  <meta property="og:site_name" content="EVINORA" />
   <meta property="og:title" content="${title}" />
   <meta property="og:description" content="${desc}" />
   <meta property="og:image" content="${img}" />
+  <meta property="og:url" content="${canonicalUrl}" />
   <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${title}" />
+  <meta name="twitter:description" content="${desc}" />
+  <meta name="twitter:image" content="${img}" />
   <meta name="robots" content="noindex, nofollow" />
 </head>
 <body>Redirection vers l'invitation de ${title}...</body>

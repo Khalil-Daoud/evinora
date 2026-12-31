@@ -15,6 +15,7 @@ import {
   UserX,
   Lock,
   Sparkles,
+  QrCode,
 } from 'lucide-react';
 import { InvitationProject } from '../../../shared/models/invitation.models';
 import { invitiniApi, GuestItem, RsvpWishItem } from '../services/api';
@@ -33,6 +34,7 @@ export const CustomerDashboard: React.FC = () => {
   const [maxAllowedPlusOnes, setMaxAllowedPlusOnes] = useState(2);
 
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
+  const [downloadingQr, setDownloadingQr] = useState(false);
   const activeSlug = selectedSlug || myProjects[0]?.slug || null;
 
   useEffect(() => {
@@ -210,26 +212,168 @@ export const CustomerDashboard: React.FC = () => {
   };
 
   const handleExportCsv = () => {
+    const statusLabel = (s: string) =>
+      s === 'confirmed' ? 'Confirmé' : s === 'declined' ? 'Décliné' : 'En attente';
+    const esc = (v: string | number | undefined) =>
+      `"${String(v ?? '').replace(/"/g, '""').replace(/\r?\n/g, ' ')}"`;
+
+    const seenNames = new Set<string>();
+    const dataRows: string[][] = [];
+
+    // 1. Nominative guests
+    guests.forEach((g) => {
+      seenNames.add(g.fullName.trim().toLowerCase());
+      const matchingRsvp = rsvps.find(
+        (r) => r.guestName.trim().toLowerCase() === g.fullName.trim().toLowerCase()
+      );
+      dataRows.push([
+        esc(g.fullName),
+        esc(g.phone || ''),
+        esc(g.audienceGroupCode),
+        esc(statusLabel(g.rsvpStatus)),
+        String(g.confirmedAdults || 0),
+        String(g.confirmedChildren || 0),
+        esc(g.qrCodeToken || ''),
+        esc(matchingRsvp?.message || ''),
+      ]);
+    });
+
+    // 2. Public RSVPs (submitted via group link without nominative entry)
+    rsvps.forEach((r) => {
+      const key = r.guestName.trim().toLowerCase();
+      if (seenNames.has(key)) return;
+      seenNames.add(key);
+      dataRows.push([
+        esc(r.guestName),
+        esc(''),
+        esc(r.audienceGroupCode || 'all'),
+        esc(statusLabel(r.status)),
+        String(r.adultsCount || 0),
+        String(r.childrenCount || 0),
+        esc('Lien public'),
+        esc(r.message || ''),
+      ]);
+    });
+
+    const sumAdults = dataRows.reduce((acc, row) => acc + (Number(row[4]) || 0), 0);
+    const sumChildren = dataRows.reduce((acc, row) => acc + (Number(row[5]) || 0), 0);
+
     const rows = [
-      ['Nom Complet', 'Telephone', 'Groupe', 'Statut RSVP', 'Adultes Confirmes', 'Enfants Confirmes', 'Pass QR'],
-      ...guests.map((g) => [
-        `"${g.fullName}"`,
-        g.phone || '',
-        g.audienceGroupCode,
-        g.rsvpStatus,
-        String(g.confirmedAdults),
-        String(g.confirmedChildren),
-        g.qrCodeToken,
-      ]),
+      [
+        'Nom Complet',
+        'Téléphone WhatsApp',
+        'Groupe',
+        'Statut RSVP',
+        'Adultes Confirmés',
+        'Enfants Confirmés',
+        'Pass QR',
+        'Message / Vœux',
+      ],
+      ...dataRows,
+      ['TOTAL CONFIRMÉS', '', '', '', String(sumAdults), String(sumChildren), `Total: ${sumAdults + sumChildren} pers.`, ''],
     ];
-    const csv = rows.map((r) => r.join(',')).join('\r\n');
+
+    // UTF-8 BOM + semicolon delimiter so Microsoft Excel opens French accents & Arabic cleanly!
+    const csv = '\uFEFF' + rows.map((r) => r.join(';')).join('\r\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `invites-${project.slug}.csv`;
+    a.download = `evinora-invites-${project.slug}.csv`;
     a.click();
     URL.revokeObjectURL(url);
+  };
+
+  const officialInviteUrl = `${origin}/i/${project.slug}`;
+  const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=420x420&color=0F1F3D&bgcolor=FFFDF9&margin=10&format=png&data=${encodeURIComponent(officialInviteUrl)}`;
+
+  const handleDownloadQrCard = async () => {
+    setDownloadingQr(true);
+    try {
+      const couple = project.coupleOrHostNames.partner2
+        ? `${project.coupleOrHostNames.partner1} & ${project.coupleOrHostNames.partner2}`
+        : project.coupleOrHostNames.partner1;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 900;
+      canvas.height = 1180;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      // Royal Ivory Background
+      ctx.fillStyle = '#FFFDF9';
+      ctx.fillRect(0, 0, 900, 1180);
+
+      // Outer Royal Navy Frame
+      ctx.strokeStyle = '#0F1F3D';
+      ctx.lineWidth = 14;
+      ctx.strokeRect(32, 32, 836, 1116);
+
+      // Inner Champagne Gold Filigree Frame
+      ctx.strokeStyle = '#C9A66B';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(54, 54, 792, 1072);
+
+      // Header Eyebrow
+      ctx.fillStyle = '#9A7B48';
+      ctx.font = '600 22px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('INVITATION DIGITALE • EVINORA', 450, 138);
+
+      // Couple Names
+      ctx.fillStyle = '#0F1F3D';
+      ctx.font = '600 58px Georgia, serif';
+      ctx.fillText(couple, 450, 224);
+
+      // Decorative Gold Divider
+      ctx.strokeStyle = '#C9A66B';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(310, 265);
+      ctx.lineTo(590, 265);
+      ctx.stroke();
+
+      // Load QR Code Image with CORS
+      const qrImg = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = qrImageUrl;
+      });
+
+      // QR Gold Border Box
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(210, 320, 480, 480);
+      ctx.strokeStyle = '#C9A66B';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(210, 320, 480, 480);
+      ctx.drawImage(qrImg, 232, 342, 436, 436);
+
+      // Call to Action
+      ctx.fillStyle = '#0F1F3D';
+      ctx.font = '600 30px Georgia, serif';
+      ctx.fillText('Scannez pour ouvrir notre invitation', 450, 888);
+
+      ctx.fillStyle = '#5A687E';
+      ctx.font = '400 24px sans-serif';
+      ctx.fillText('Programme • Localisation GPS • Confirmation RSVP', 450, 938);
+
+      ctx.fillStyle = '#9A7B48';
+      ctx.font = '600 20px monospace';
+      ctx.fillText(officialInviteUrl.replace(/^https?:\/\//, ''), 450, 1045);
+
+      const dataUrl = canvas.toDataURL('image/png');
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `carte-qr-${project.slug}.png`;
+      a.click();
+    } catch {
+      // Fallback: open raw QR image if CORS fails on browser
+      window.open(qrImageUrl, '_blank', 'noopener,noreferrer');
+    } finally {
+      setDownloadingQr(false);
+    }
   };
 
   const totalConfirmed = project.stats.confirmedAdults + project.stats.confirmedChildren;
@@ -328,7 +472,7 @@ export const CustomerDashboard: React.FC = () => {
               target="_blank"
               style={{ color: 'var(--brand-gold-deep)', fontWeight: 600 }}
             >
-              evinora.tn/i/{project.slug}
+              {officialInviteUrl.replace(/^https?:\/\//, '')}
             </Link>{' '}
             • Édition <strong>{project.planTier.toUpperCase()}</strong>
           </p>
@@ -569,7 +713,130 @@ export const CustomerDashboard: React.FC = () => {
         </div>
       </section>
 
-      {/* 2. GUEST LIST & PERSONALIZED WHATSAPP SENDER */}
+      {/* 2. PRINTABLE COUTURE QR CODE CARD */}
+      <section className="dashboard-section-card">
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gap: '1.5rem',
+            alignItems: 'center',
+          }}
+        >
+          <div>
+            <div className="editorial-eyebrow" style={{ marginBottom: '0.35rem' }}>
+              <span>IMPRESSION &amp; SALLE DE FÊTE</span>
+            </div>
+            <h2 className="serif-title" style={{ fontSize: '1.45rem', marginBottom: '0.45rem' }}>
+              2. Carte QR Code Haute-Définition
+            </h2>
+            <p style={{ fontSize: '0.88rem', color: 'var(--ink-taupe)', lineHeight: 1.65, marginBottom: '1.15rem' }}>
+              Téléchargez votre carte QR prête à imprimer pour vos faire-part papier, menus de table ou panneau de bienvenue. En scannant le code, vos invités ouvrent instantanément votre enveloppe 3D et le GPS de la salle.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+              <button
+                type="button"
+                className="btn btn-gold btn-sm"
+                onClick={handleDownloadQrCard}
+                disabled={downloadingQr}
+              >
+                <Download size={14} />
+                {downloadingQr ? 'Génération PNG HD...' : 'Télécharger la Carte QR (PNG HD)'}
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => handleCopy(officialInviteUrl, 'official-qr')}
+              >
+                {copiedCode === 'official-qr' ? <Check size={14} /> : <Copy size={14} />}
+                {copiedCode === 'official-qr' ? 'Lien copié !' : 'Copier le lien officiel'}
+              </button>
+            </div>
+          </div>
+
+          {/* Live Royal Navy & Gold Couture QR Preview */}
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <div
+              style={{
+                width: '232px',
+                padding: '1.15rem 1rem',
+                borderRadius: '14px',
+                background: '#FFFDF9',
+                border: '2px solid #0F1F3D',
+                boxShadow: '0 14px 30px rgba(15, 31, 61, 0.14)',
+                textAlign: 'center',
+                position: 'relative',
+              }}
+            >
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: '6px',
+                  border: '1px solid rgba(201, 166, 107, 0.72)',
+                  borderRadius: '9px',
+                  pointerEvents: 'none',
+                }}
+              />
+              <div
+                style={{
+                  fontSize: '0.62rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.16em',
+                  color: '#9A7B48',
+                  marginBottom: '0.35rem',
+                }}
+              >
+                EVINORA • INVITATION
+              </div>
+              <div
+                className="serif-title"
+                style={{
+                  fontSize: '1.02rem',
+                  color: '#0F1F3D',
+                  marginBottom: '0.65rem',
+                }}
+              >
+                {project.coupleOrHostNames.partner1}
+                {project.coupleOrHostNames.partner2 ? ` & ${project.coupleOrHostNames.partner2}` : ''}
+              </div>
+              <div
+                style={{
+                  display: 'inline-flex',
+                  padding: '6px',
+                  background: '#FFFFFF',
+                  border: '1px solid rgba(201, 166, 107, 0.65)',
+                  borderRadius: '8px',
+                }}
+              >
+                <img
+                  src={qrImageUrl}
+                  alt={`QR Code ${project.slug}`}
+                  width={142}
+                  height={142}
+                  loading="lazy"
+                  style={{ display: 'block', borderRadius: '4px' }}
+                />
+              </div>
+              <div
+                style={{
+                  marginTop: '0.55rem',
+                  fontSize: '0.68rem',
+                  color: '#5A687E',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.3rem',
+                }}
+              >
+                <QrCode size={12} color="#9A7B48" />
+                Scannez pour ouvrir
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. GUEST LIST & PERSONALIZED WHATSAPP SENDER */}
       <section className="dashboard-section-card">
         <div
           style={{
@@ -583,7 +850,7 @@ export const CustomerDashboard: React.FC = () => {
         >
           <div>
             <h2 className="serif-title" style={{ fontSize: '1.45rem', marginBottom: '0.35rem' }}>
-              2. Liste des Invités &amp; Envoi Nominatif WhatsApp
+              3. Liste des Invités &amp; Envoi Nominatif WhatsApp
             </h2>
             <p style={{ fontSize: '0.88rem', color: 'var(--ink-taupe)' }}>
               Un lien nominatif affiche <em>« Pour [Nom de l’invité] »</em> directement sur le sceau de cire de l’enveloppe et plafonne le nombre d’accompagnants.
