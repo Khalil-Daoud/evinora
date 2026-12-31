@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="navyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#193360" />
+      <stop offset="55%" stop-color="#0F1F3D" />
+      <stop offset="100%" stop-color="#091326" />
+    </linearGradient>
+    <linearGradient id="goldFoil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5E5C4" />
+      <stop offset="50%" stop-color="#C9A66B" />
+      <stop offset="100%" stop-color="#9A7842" />
+    </linearGradient>
+  </defs>
+  <!-- Royal Navy Squircle App Icon Base -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#navyBg)" stroke="url(#goldFoil)" stroke-width="2" />
+  <!-- Delicate Inner Filigree Frame -->
+  <rect x="7" y="7" width="50" height="50" rx="12" fill="none" stroke="url(#goldFoil)" stroke-width="0.9" stroke-opacity="0.65" />
+  <!-- Top Diamond Star Sparkle -->
+  <path d="M32 10 L33.4 13.6 L37 15 L33.4 16.4 L32 20 L30.6 16.4 L27 15 L30.6 13.6 Z" fill="url(#goldFoil)" opacity="0.9" />
+  <!-- Sculpted Editorial Serif Monogram "E" -->
+  <text
+    x="32"
+    y="45"
+    text-anchor="middle"
+    font-family="Georgia, 'Playfair Display', serif"
+    font-size="31"
+    font-weight="700"
+    fill="url(#goldFoil)"
+    letter-spacing="1"
+  >E</text>
+</svg>

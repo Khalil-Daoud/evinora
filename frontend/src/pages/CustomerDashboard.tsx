@@ -1,0 +1,770 @@
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  Copy,
+  ExternalLink,
+  Download,
+  UserPlus,
+  Send,
+  Check,
+  Palette,
+  Eye,
+  MailOpen,
+  CheckCircle2,
+  Users,
+  UserX,
+  Lock,
+  Sparkles,
+} from 'lucide-react';
+import { InvitationProject } from '../../../shared/models/invitation.models';
+import { invitiniApi, GuestItem, RsvpWishItem } from '../services/api';
+import { useAuth } from '../context/AuthContext';
+
+export const CustomerDashboard: React.FC = () => {
+  const { user, myProjects, authLoading, openAuthModal } = useAuth();
+  const [project, setProject] = useState<InvitationProject | null>(null);
+  const [guests, setGuests] = useState<GuestItem[]>([]);
+  const [rsvps, setRsvps] = useState<RsvpWishItem[]>([]);
+  const [copiedCode, setCopiedCode] = useState<string>('');
+
+  const [fullName, setFullName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [audienceGroupCode, setAudienceGroupCode] = useState('all');
+  const [maxAllowedPlusOnes, setMaxAllowedPlusOnes] = useState(2);
+
+  const activeSlug = myProjects[0]?.slug || 'yasmine-et-mehdi';
+
+  useEffect(() => {
+    if (!user) return;
+    Promise.all([
+      invitiniApi.getProjectBundle(activeSlug),
+      invitiniApi.getGuestsAndRsvps(activeSlug),
+    ]).then(([bundle, gData]) => {
+      setProject(bundle.project);
+      setGuests(gData.guests);
+      setRsvps(gData.rsvps);
+    });
+  }, [user, activeSlug]);
+
+  if (authLoading) return null;
+
+  if (!user) {
+    return (
+      <div
+        className="container"
+        style={{
+          minHeight: 'calc(100dvh - 160px)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: '3rem 1.5rem',
+        }}
+      >
+        <div
+          style={{
+            maxWidth: '460px',
+            width: '100%',
+            textAlign: 'center',
+            background: 'var(--surface-white)',
+            border: '1px solid var(--surface-champagne)',
+            borderRadius: 'var(--radius-lg)',
+            padding: '2.5rem 2rem',
+            boxShadow: 'var(--shadow-elevated)',
+          }}
+        >
+          <div
+            style={{
+              width: '54px',
+              height: '54px',
+              borderRadius: '50%',
+              background: 'var(--surface-alabaster)',
+              border: '1px solid var(--surface-champagne)',
+              color: 'var(--brand-gold-deep)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginBottom: '1.1rem',
+            }}
+          >
+            <Lock size={22} />
+          </div>
+          <h1 className="serif-title" style={{ fontSize: '1.75rem', marginBottom: '0.5rem' }}>
+            Espace Mariés Privé
+          </h1>
+          <p style={{ fontSize: '0.9rem', color: 'var(--ink-taupe)', marginBottom: '1.65rem', lineHeight: 1.65 }}>
+            Connectez-vous ou créez votre compte EVINORA pour gérer vos invitations, vos liens WhatsApp nominatifs et suivre les confirmations RSVP de vos invités.
+          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+            <button
+              type="button"
+              className="btn btn-gold"
+              style={{ width: '100%' }}
+              onClick={() =>
+                openAuthModal('Connectez-vous pour accéder à votre Espace Mariés privé.')
+              }
+            >
+              <Sparkles size={15} />
+              Se connecter / Créer un compte
+            </button>
+            <Link to="/" className="btn btn-outline" style={{ width: '100%' }}>
+              Retour à la Collection
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!project) return null;
+
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:4200';
+
+  const getGroupShareUrl = (groupCode: string) =>
+    `${origin}/i/${project.slug}?g=${groupCode}`;
+
+  const getGuestPersonalizedUrl = (guest: GuestItem) =>
+    `${origin}/i/${project.slug}?inv=${guest.uniqueToken}`;
+
+  const getWhatsAppDeepLink = (guest: GuestItem) => {
+    const couple = `${project.coupleOrHostNames.partner1} & ${project.coupleOrHostNames.partner2}`;
+    const url = getGuestPersonalizedUrl(guest);
+    const text = `Bonjour ${guest.fullName} ✨, nous avons l'immense joie de vous partager notre faire-part digital pour le mariage de ${couple}. Touchez le sceau de cire pour ouvrir votre invitation personnelle et confirmer votre présence : ${url}`;
+    const cleanPhone = (guest.phone || '').replace(/[^0-9]/g, '');
+    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`;
+  };
+
+  const handleCopy = (url: string, key: string) => {
+    navigator.clipboard?.writeText(url);
+    setCopiedCode(key);
+    setTimeout(() => setCopiedCode(''), 1800);
+  };
+
+  const handleAddGuest = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!fullName.trim()) return;
+    const created = await invitiniApi.addGuest(project.slug, {
+      fullName,
+      phone,
+      audienceGroupCode,
+      maxAllowedPlusOnes,
+    });
+    setGuests((prev) => [created, ...prev]);
+    setFullName('');
+    setPhone('');
+  };
+
+  const handleExportCsv = () => {
+    const rows = [
+      ['Nom Complet', 'Telephone', 'Groupe', 'Statut RSVP', 'Adultes Confirmes', 'Enfants Confirmes', 'Pass QR'],
+      ...guests.map((g) => [
+        `"${g.fullName}"`,
+        g.phone || '',
+        g.audienceGroupCode,
+        g.rsvpStatus,
+        String(g.confirmedAdults),
+        String(g.confirmedChildren),
+        g.qrCodeToken,
+      ]),
+    ];
+    const csv = rows.map((r) => r.join(',')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `invites-${project.slug}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const totalConfirmed = project.stats.confirmedAdults + project.stats.confirmedChildren;
+  const responseDenominator = Math.max(1, project.stats.uniqueOpens);
+  const confirmationRate = Math.min(100, Math.round((totalConfirmed / responseDenominator) * 100));
+
+  return (
+    <div className="container" style={{ padding: '2.5rem 1.5rem 5rem' }}>
+      {/* LUXURY EDITORIAL HEADER */}
+      <div
+        className="paper-grain-bg"
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '1.25rem',
+          marginBottom: '2rem',
+          padding: '1.85rem 2rem',
+          borderRadius: 'var(--radius-lg)',
+          background: 'linear-gradient(135deg, #FFFFFF 0%, #EDF3FA 100%)',
+          border: '1px solid var(--surface-champagne)',
+          boxShadow: 'var(--shadow-soft)',
+          overflow: 'hidden',
+        }}
+      >
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <div className="editorial-eyebrow" style={{ marginBottom: '0.45rem' }}>
+            <span>ESPACE MARIÉS &amp; SUIVI RSVP</span>
+          </div>
+          <h1 className="serif-title" style={{ fontSize: 'clamp(1.85rem, 3vw, 2.35rem)', margin: '0 0 0.25rem' }}>
+            {project.coupleOrHostNames.partner1}{' '}
+            <span className="editorial-italic">&amp;</span>{' '}
+            {project.coupleOrHostNames.partner2}
+          </h1>
+          <p style={{ fontSize: '0.88rem', color: 'var(--ink-taupe)' }}>
+            Lien officiel :{' '}
+            <Link
+              to={`/i/${project.slug}`}
+              target="_blank"
+              style={{ color: 'var(--brand-gold-deep)', fontWeight: 600 }}
+            >
+              evinora.tn/i/{project.slug}
+            </Link>{' '}
+            • Édition <strong>{project.planTier.toUpperCase()}</strong>
+          </p>
+        </div>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', position: 'relative', zIndex: 1 }}>
+          <Link to={`/studio/${project.slug}`} className="btn btn-outline">
+            <Palette size={15} />
+            Modifier le Faire-Part
+          </Link>
+          <Link to={`/i/${project.slug}`} target="_blank" className="btn btn-gold">
+            <Eye size={15} />
+            Ouvrir l’Invitation
+          </Link>
+        </div>
+      </div>
+
+      {/* KPI STATISTICS */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(225px, 1fr))',
+          gap: '1.25rem',
+          marginBottom: '2.25rem',
+        }}
+      >
+        <div className="dashboard-kpi-card">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.55rem' }}>
+            <span style={{ fontSize: '0.79rem', fontWeight: 600, color: 'var(--ink-taupe)' }}>
+              Ouvertures de l’Enveloppe
+            </span>
+            <span
+              style={{
+                width: '32px',
+                height: '32px',
+                borderRadius: '50%',
+                background: 'var(--surface-alabaster)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'var(--brand-gold-deep)',
+              }}
+            >
+              <MailOpen size={15} strokeWidth={1.7} />
+            </span>
+          </div>
+          <strong className="serif-title" style={{ display: 'block', fontSize: '2.3rem', lineHeight: 1.1 }}>
+            {project.stats.uniqueOpens}
+          </strong>
+          <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
+            {project.stats.views} vues totales
+          </span>
+        </div>
+
+        <div
+          className="dashboard-kpi-card"
+          style={{
+            background: 'linear-gradient(155deg, #F4FAF6 0%, #EBF3EE 100%)',
+            borderColor: 'rgba(43, 97, 66, 0.32)',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.55rem' }}>
+            <span style={{ fontSize: '0.79rem', fontWeight: 600, color: 'var(--status-confirmed-ink)' }}>
+              Présences Confirmées
+            </span>
+            <span
+              style={{
+                width: '32px',
+                height: '32px',
+                borderRadius: '50%',
+                background: 'rgba(43, 97, 66, 0.14)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'var(--status-confirmed-ink)',
+              }}
+            >
+              <CheckCircle2 size={15} strokeWidth={1.8} />
+            </span>
+          </div>
+          <strong className="serif-title" style={{ display: 'block', fontSize: '2.3rem', lineHeight: 1.1 }}>
+            {totalConfirmed}
+          </strong>
+          <span style={{ fontSize: '0.77rem', color: 'var(--status-confirmed-ink)' }}>
+            {project.stats.confirmedAdults} adultes • {project.stats.confirmedChildren} enfants
+          </span>
+          <div
+            style={{
+              marginTop: '0.6rem',
+              height: '5px',
+              borderRadius: '999px',
+              background: 'rgba(43, 97, 66, 0.16)',
+              overflow: 'hidden',
+            }}
+          >
+            <div
+              style={{
+                width: `${confirmationRate}%`,
+                height: '100%',
+                background: '#2B6142',
+                borderRadius: '999px',
+              }}
+            />
+          </div>
+        </div>
+
+        <div className="dashboard-kpi-card">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.55rem' }}>
+            <span style={{ fontSize: '0.79rem', fontWeight: 600, color: 'var(--ink-taupe)' }}>
+              Invités Nominatifs
+            </span>
+            <span
+              style={{
+                width: '32px',
+                height: '32px',
+                borderRadius: '50%',
+                background: 'var(--surface-alabaster)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'var(--brand-gold-deep)',
+              }}
+            >
+              <Users size={15} strokeWidth={1.7} />
+            </span>
+          </div>
+          <strong className="serif-title" style={{ display: 'block', fontSize: '2.3rem', lineHeight: 1.1 }}>
+            {guests.length}
+          </strong>
+          <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
+            Liens WhatsApp personnalisés prêts
+          </span>
+        </div>
+
+        <div className="dashboard-kpi-card">
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.55rem' }}>
+            <span style={{ fontSize: '0.79rem', fontWeight: 600, color: 'var(--ink-taupe)' }}>
+              Absences / Déclinés
+            </span>
+            <span
+              style={{
+                width: '32px',
+                height: '32px',
+                borderRadius: '50%',
+                background: 'var(--status-declined-bg)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: 'var(--status-declined-ink)',
+              }}
+            >
+              <UserX size={15} strokeWidth={1.7} />
+            </span>
+          </div>
+          <strong className="serif-title" style={{ display: 'block', fontSize: '2.3rem', lineHeight: 1.1 }}>
+            {project.stats.declinedCount}
+          </strong>
+          <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
+            Réponses négatives reçues
+          </span>
+        </div>
+      </div>
+
+      {/* 1. MULTI-EVENT AUDIENCE GROUP LINKS */}
+      <section
+        style={{
+          background: 'var(--surface-white)',
+          border: '1px solid var(--surface-champagne)',
+          borderRadius: 'var(--radius-lg)',
+          padding: '1.75rem',
+          marginBottom: '2rem',
+          boxShadow: 'var(--shadow-soft)',
+        }}
+      >
+        <h2 className="serif-title" style={{ fontSize: '1.45rem', marginBottom: '0.35rem' }}>
+          1. Liens de Diffusion WhatsApp par Groupe d’Invités
+        </h2>
+        <p style={{ fontSize: '0.88rem', color: 'var(--ink-taupe)', marginBottom: '1.25rem' }}>
+          Chaque lien filtre automatiquement les cérémonies affichées (Henné, Outiya, Mariage) afin que chaque groupe ne voie que les événements auxquels il est invité :
+        </p>
+
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+            gap: '1.1rem',
+          }}
+        >
+          {project.audienceGroups.map((grp) => (
+            <div
+              key={grp.code}
+              style={{
+                padding: '1.15rem',
+                borderRadius: '12px',
+                background: 'var(--surface-ivory)',
+                border: '1px solid var(--surface-champagne)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.7rem',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  fontSize: '0.85rem',
+                }}
+              >
+                <strong>{grp.name}</strong>
+                <span
+                  style={{
+                    padding: '0.2rem 0.6rem',
+                    borderRadius: '999px',
+                    background: 'var(--surface-champagne)',
+                    fontSize: '0.72rem',
+                    fontWeight: 700,
+                  }}
+                >
+                  {grp.allowedSubEventIds.length} cérémonie(s)
+                </span>
+              </div>
+              <code
+                style={{
+                  padding: '0.5rem 0.75rem',
+                  borderRadius: '6px',
+                  background: 'var(--surface-white)',
+                  border: '1px dashed var(--brand-gold-primary)',
+                  fontSize: '0.77rem',
+                  wordBreak: 'break-all',
+                }}
+              >
+                {getGroupShareUrl(grp.code)}
+              </code>
+              <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => handleCopy(getGroupShareUrl(grp.code), grp.code)}
+                >
+                  {copiedCode === grp.code ? <Check size={14} /> : <Copy size={14} />}
+                  {copiedCode === grp.code ? 'Copié !' : 'Copier'}
+                </button>
+                <Link
+                  to={`/i/${project.slug}?g=${grp.code}`}
+                  target="_blank"
+                  className="btn btn-primary btn-sm"
+                >
+                  <ExternalLink size={14} /> Tester cette vue
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 2. GUEST LIST & PERSONALIZED WHATSAPP SENDER */}
+      <section
+        style={{
+          background: 'var(--surface-white)',
+          border: '1px solid var(--surface-champagne)',
+          borderRadius: 'var(--radius-lg)',
+          padding: '1.75rem',
+          marginBottom: '2rem',
+          boxShadow: 'var(--shadow-soft)',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'flex-start',
+            justifyContent: 'space-between',
+            gap: '1rem',
+            marginBottom: '1.25rem',
+          }}
+        >
+          <div>
+            <h2 className="serif-title" style={{ fontSize: '1.45rem', marginBottom: '0.35rem' }}>
+              2. Liste des Invités &amp; Envoi Nominatif WhatsApp
+            </h2>
+            <p style={{ fontSize: '0.88rem', color: 'var(--ink-taupe)' }}>
+              Un lien nominatif affiche <em>« Pour [Nom de l’invité] »</em> directement sur le sceau de cire de l’enveloppe et plafonne le nombre d’accompagnants.
+            </p>
+          </div>
+          <button type="button" className="btn btn-outline btn-sm" onClick={handleExportCsv}>
+            <Download size={14} /> Exporter Excel / CSV (Traiteur)
+          </button>
+        </div>
+
+        {/* Add Guest Form */}
+        <form
+          onSubmit={handleAddGuest}
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+            gap: '0.65rem',
+            marginBottom: '1.4rem',
+            padding: '1rem',
+            background: 'var(--surface-ivory)',
+            borderRadius: '12px',
+            border: '1px solid var(--surface-champagne)',
+          }}
+        >
+          <input
+            className="form-control"
+            placeholder="Nom de l'invité ou Famille"
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+            required
+          />
+          <input
+            className="form-control"
+            placeholder="WhatsApp (+216 / +33...)"
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+          />
+          <select
+            className="form-control"
+            value={audienceGroupCode}
+            onChange={(e) => setAudienceGroupCode(e.target.value)}
+          >
+            {project.audienceGroups.map((grp) => (
+              <option key={grp.code} value={grp.code}>
+                {grp.name}
+              </option>
+            ))}
+          </select>
+          <select
+            className="form-control"
+            value={maxAllowedPlusOnes}
+            onChange={(e) => setMaxAllowedPlusOnes(Number(e.target.value))}
+          >
+            <option value={1}>Max 1 personne</option>
+            <option value={2}>Max 2 personnes (Couple)</option>
+            <option value={4}>Max 4 personnes (Famille)</option>
+            <option value={6}>Max 6 personnes</option>
+          </select>
+          <button type="submit" className="btn btn-gold">
+            <UserPlus size={15} /> Ajouter
+          </button>
+        </form>
+
+        {/* Guests Table */}
+        <div style={{ overflowX: 'auto' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
+            <thead>
+              <tr style={{ background: 'var(--surface-alabaster)', textAlign: 'left' }}>
+                <th style={{ padding: '0.85rem 0.75rem', fontSize: '0.75rem', textTransform: 'uppercase' }}>
+                  Invité / Famille
+                </th>
+                <th style={{ padding: '0.85rem 0.75rem', fontSize: '0.75rem', textTransform: 'uppercase' }}>
+                  Groupe
+                </th>
+                <th style={{ padding: '0.85rem 0.75rem', fontSize: '0.75rem', textTransform: 'uppercase' }}>
+                  Max Pers.
+                </th>
+                <th style={{ padding: '0.85rem 0.75rem', fontSize: '0.75rem', textTransform: 'uppercase' }}>
+                  Statut RSVP
+                </th>
+                <th style={{ padding: '0.85rem 0.75rem', fontSize: '0.75rem', textTransform: 'uppercase' }}>
+                  Pass QR
+                </th>
+                <th style={{ padding: '0.85rem 0.75rem', fontSize: '0.75rem', textTransform: 'uppercase' }}>
+                  Actions &amp; Envoi WhatsApp
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {guests.map((g) => (
+                <tr
+                  key={g.uniqueToken}
+                  style={{ borderBottom: '1px solid var(--surface-champagne)' }}
+                >
+                  <td style={{ padding: '0.9rem 0.75rem' }}>
+                    <strong>{g.fullName}</strong>
+                    {g.phone && (
+                      <div style={{ fontSize: '0.75rem', color: 'var(--ink-taupe)' }}>
+                        {g.phone}
+                      </div>
+                    )}
+                  </td>
+                  <td style={{ padding: '0.9rem 0.75rem' }}>
+                    <span
+                      style={{
+                        padding: '0.2rem 0.55rem',
+                        borderRadius: '6px',
+                        background: 'var(--surface-alabaster)',
+                        fontSize: '0.75rem',
+                        fontWeight: 600,
+                      }}
+                    >
+                      {g.audienceGroupCode}
+                    </span>
+                  </td>
+                  <td style={{ padding: '0.9rem 0.75rem' }}>{g.maxAllowedPlusOnes} pers.</td>
+                  <td style={{ padding: '0.9rem 0.75rem' }}>
+                    <span
+                      style={{
+                        display: 'inline-block',
+                        padding: '0.25rem 0.65rem',
+                        borderRadius: '999px',
+                        fontSize: '0.75rem',
+                        fontWeight: 700,
+                        background:
+                          g.rsvpStatus === 'confirmed'
+                            ? 'var(--status-confirmed-bg)'
+                            : g.rsvpStatus === 'declined'
+                              ? 'var(--status-declined-bg)'
+                              : 'var(--status-pending-bg)',
+                        color:
+                          g.rsvpStatus === 'confirmed'
+                            ? 'var(--status-confirmed-ink)'
+                            : g.rsvpStatus === 'declined'
+                              ? 'var(--status-declined-ink)'
+                              : 'var(--status-pending-ink)',
+                      }}
+                    >
+                      {g.rsvpStatus === 'confirmed'
+                        ? `✓ Confirmé (${g.confirmedAdults} ad. + ${g.confirmedChildren} enf.)`
+                        : g.rsvpStatus === 'opened'
+                          ? '👁️ Enveloppe ouverte'
+                          : g.rsvpStatus === 'declined'
+                            ? '✕ Décliné'
+                            : '⏳ En attente'}
+                    </span>
+                  </td>
+                  <td style={{ padding: '0.9rem 0.75rem' }}>
+                    <code
+                      style={{
+                        fontSize: '0.74rem',
+                        padding: '0.2rem 0.45rem',
+                        background: 'var(--surface-ivory)',
+                        border: '1px solid var(--surface-champagne)',
+                        borderRadius: '4px',
+                      }}
+                    >
+                      {g.qrCodeToken}
+                    </code>
+                  </td>
+                  <td style={{ padding: '0.9rem 0.75rem' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                      <a
+                        href={getWhatsAppDeepLink(g)}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.3rem',
+                          padding: '0.35rem 0.75rem',
+                          borderRadius: '999px',
+                          background: '#25D366',
+                          color: '#fff',
+                          fontSize: '0.75rem',
+                          fontWeight: 700,
+                          textDecoration: 'none',
+                        }}
+                      >
+                        <Send size={12} /> WhatsApp
+                      </a>
+                      <Link
+                        to={`/i/${project.slug}?inv=${g.uniqueToken}`}
+                        target="_blank"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.3rem',
+                          padding: '0.35rem 0.75rem',
+                          borderRadius: '999px',
+                          border: '1px solid var(--brand-gold-primary)',
+                          color: 'var(--ink-charcoal)',
+                          fontSize: '0.75rem',
+                          fontWeight: 700,
+                          textDecoration: 'none',
+                        }}
+                      >
+                        <ExternalLink size={12} /> Lien Nominatif
+                      </Link>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* 3. RECENT RSVPS & LIVRE D'OR */}
+      <section
+        style={{
+          background: 'var(--surface-white)',
+          border: '1px solid var(--surface-champagne)',
+          borderRadius: 'var(--radius-lg)',
+          padding: '1.75rem',
+          boxShadow: 'var(--shadow-soft)',
+        }}
+      >
+        <h2 className="serif-title" style={{ fontSize: '1.45rem', marginBottom: '1rem' }}>
+          3. Dernières Confirmations &amp; Livre d’Or (Mabrouk)
+        </h2>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+            gap: '1rem',
+          }}
+        >
+          {rsvps.map((r, i) => (
+            <div
+              key={r._id || i}
+              style={{
+                padding: '1.1rem',
+                borderRadius: '12px',
+                background: 'var(--surface-ivory)',
+                border: '1px solid var(--surface-champagne)',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginBottom: '0.5rem',
+                }}
+              >
+                <strong>{r.guestName}</strong>
+                <span
+                  style={{
+                    fontSize: '0.74rem',
+                    fontWeight: 700,
+                    color: r.status === 'confirmed' ? '#2B6142' : '#9E3B3B',
+                  }}
+                >
+                  {r.status === 'confirmed'
+                    ? `✓ Présent (${r.adultsCount} ad.)`
+                    : '✕ Absent'}
+                </span>
+              </div>
+              {r.message && (
+                <p style={{ fontStyle: 'italic', fontSize: '0.88rem' }}>
+                  « {r.message} »
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+};

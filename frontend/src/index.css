@@ -1,0 +1,863 @@
+/* ==========================================================================
+   EVINORA — Haute-Couture Digital Stationery Design System (React + Framer Motion)
+   First-Class LTR (FR/EN/DE) & RTL (Arabic) Support
+   ========================================================================== */
+
+:root {
+  /* Surface Tokens — Blanc Pur & Bleu Royal (Sidi Bou Saïd Moderne) */
+  --surface-ivory: #F7F9FC;
+  --surface-alabaster: #EDF2F8;
+  --surface-champagne: #D6E1EE;
+  --surface-white: #FFFFFF;
+  --surface-obsidian: #0F1F3D;
+
+  /* Brand & Metallic Accent Tokens */
+  --brand-gold-primary: #C2A26E;
+  --brand-gold-deep: #9A7B48;
+  --brand-gold-light: #E8D4B0;
+  --brand-gold-gradient: linear-gradient(135deg, #DEC599 0%, #B39058 52%, #EAD7B5 100%);
+
+  /* Ink Tokens */
+  --ink-charcoal: #14284B;
+  --ink-taupe: #4E6282;
+  --ink-muted: #7F92AE;
+
+  /* Semantic Status Tokens */
+  --status-confirmed-bg: #EAF5F0;
+  --status-confirmed-ink: #1F5C42;
+  --status-pending-bg: #FBF5E8;
+  --status-pending-ink: #9A6B20;
+  --status-declined-bg: #FAECEC;
+  --status-declined-ink: #9E3B3B;
+
+  /* Typography Families */
+  --font-heading-ltr: 'Playfair Display', Georgia, serif;
+  --font-editorial-ltr: 'Cormorant Garamond', Georgia, serif;
+  --font-ui-ltr: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --font-heading-rtl: 'Amiri', serif;
+  --font-calligraphy-rtl: 'Aref Ruqaa', serif;
+  --font-ui-rtl: 'Readex Pro', sans-serif;
+
+  /* Shadows & Radius */
+  --shadow-soft: 0 12px 32px -10px rgba(20, 40, 75, 0.08);
+  --shadow-elevated: 0 24px 54px -12px rgba(20, 40, 75, 0.16);
+  --shadow-gold: 0 14px 30px -8px rgba(194, 162, 110, 0.38);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--surface-ivory);
+  color: var(--ink-charcoal);
+  font-family: var(--font-ui-ltr);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* First-Class RTL Rules (Never apply letter-spacing to Arabic script) */
+[dir="rtl"] {
+  font-family: var(--font-ui-rtl);
+  letter-spacing: 0 !important;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] .serif-title {
+  font-family: var(--font-heading-rtl);
+  letter-spacing: 0 !important;
+  line-height: 1.45;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.serif-title {
+  font-family: var(--font-heading-ltr);
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--ink-charcoal);
+}
+
+.gold-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.38rem 0.95rem;
+  border-radius: 999px;
+  background: var(--surface-alabaster);
+  border: 1px solid var(--surface-champagne);
+  color: var(--brand-gold-deep);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+[dir="rtl"] .gold-badge {
+  letter-spacing: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+.btn-sm {
+  padding: 0.52rem 1rem;
+  font-size: 0.82rem;
+}
+
+.btn-primary {
+  background: var(--ink-charcoal);
+  color: var(--surface-ivory);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-primary:hover {
+  background: var(--brand-gold-deep);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: var(--brand-gold-gradient);
+  color: #1C1A17;
+  font-weight: 700;
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-gold::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 253, 248, 0.55) 50%, transparent 80%);
+  transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-gold:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 18px 34px -8px rgba(182, 154, 114, 0.5);
+}
+
+.btn-gold:hover::after {
+  left: 140%;
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--brand-gold-primary);
+  color: var(--ink-charcoal);
+}
+
+.btn-outline:hover {
+  background: var(--surface-alabaster);
+  border-color: var(--brand-gold-deep);
+}
+
+.form-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-taupe);
+  margin-bottom: 0.32rem;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--surface-champagne);
+  background: var(--surface-white);
+  color: var(--ink-charcoal);
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--brand-gold-primary);
+  box-shadow: 0 0 0 3px rgba(182, 154, 114, 0.16);
+}
+
+/* Platform Navbar */
+.platform-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  height: 66px;
+  background: rgba(247, 249, 252, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--surface-champagne);
+  display: flex;
+  align-items: center;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--ink-charcoal);
+}
+
+.brand-seal-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--brand-gold-gradient);
+  color: #1C1A17;
+  font-family: var(--font-heading-ltr);
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(182, 154, 114, 0.45);
+}
+
+.brand-wordmark {
+  font-family: var(--font-heading-ltr);
+  font-weight: 700;
+  font-size: 1.24rem;
+  letter-spacing: 0.14em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+@media (max-width: 920px) {
+  .nav-links {
+    display: none;
+  }
+}
+
+.nav-link-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  color: var(--ink-taupe);
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.4rem 0;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.nav-link-item:hover,
+.nav-link-item.active {
+  color: var(--ink-charcoal);
+  border-bottom-color: var(--brand-gold-primary);
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.locale-switcher {
+  display: inline-flex;
+  background: var(--surface-alabaster);
+  padding: 0.22rem;
+  border-radius: 999px;
+  border: 1px solid var(--surface-champagne);
+}
+
+.loc-btn {
+  border: none;
+  background: transparent;
+  padding: 0.26rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--ink-taupe);
+  transition: all 0.2s;
+}
+
+.loc-btn.active {
+  background: var(--ink-charcoal);
+  color: var(--surface-ivory);
+}
+
+.currency-select {
+  padding: 0.34rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--surface-champagne);
+  background: var(--surface-white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-charcoal);
+  cursor: pointer;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-champagne);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-gold-primary);
+}
+
+/* Hide scrollbar inside luxury phone mockup screen for authentic iOS look */
+.mockup-screen-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.mockup-screen-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   COUTURE DIGITAL EDITORIAL EXTENSIONS (EVINORA 2.0)
+   ========================================================================== */
+
+/* Subtle Cotton Paper Tactile Grain */
+.paper-grain-bg {
+  position: relative;
+}
+
+.paper-grain-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.editorial-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: 'Cinzel', var(--font-heading-ltr);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brand-gold-deep);
+}
+
+[dir="rtl"] .editorial-eyebrow {
+  font-family: var(--font-ui-rtl);
+  letter-spacing: 0;
+  font-size: 0.8rem;
+}
+
+.editorial-italic {
+  font-family: var(--font-editorial-ltr);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--brand-gold-deep);
+}
+
+[dir="rtl"] .editorial-italic {
+  font-family: var(--font-heading-rtl);
+  font-style: normal;
+  color: var(--brand-gold-deep);
+}
+
+.hairline-divider {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brand-gold-primary), transparent);
+  margin: 0.85rem auto;
+}
+
+/* Mobile Navigation Drawer */
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--surface-champagne);
+  background: var(--surface-white);
+  color: var(--ink-charcoal);
+  cursor: pointer;
+}
+
+.nav-cta-desktop {
+  display: inline-flex;
+}
+
+@media (max-width: 960px) {
+
+  .nav-links,
+  .nav-cta-desktop {
+    display: none !important;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+}
+
+.mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  background: rgba(28, 26, 23, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  inset-inline-end: 0;
+  bottom: 0;
+  z-index: 150;
+  width: min(320px, 86vw);
+  background: var(--surface-ivory);
+  border-inline-start: 1px solid var(--surface-champagne);
+  box-shadow: -16px 0 48px rgba(28, 26, 23, 0.22);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Bento Grid Storytelling */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.35rem;
+}
+
+.bento-card {
+  background: var(--surface-white);
+  border: 1px solid var(--surface-champagne);
+  border-radius: var(--radius-lg);
+  padding: 1.85rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-card:hover {
+  border-color: var(--brand-gold-primary);
+  box-shadow: var(--shadow-elevated);
+  transform: translateY(-3px);
+}
+
+.bento-span-7 {
+  grid-column: span 7;
+}
+
+.bento-span-5 {
+  grid-column: span 5;
+}
+
+.bento-span-6 {
+  grid-column: span 6;
+}
+
+.bento-span-4 {
+  grid-column: span 4;
+}
+
+@media (max-width: 900px) {
+
+  .bento-span-7,
+  .bento-span-5,
+  .bento-span-6,
+  .bento-span-4 {
+    grid-column: span 12;
+  }
+}
+
+/* Editorial Template Card Hover */
+.tpl-card {
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--surface-champagne);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.35s ease, box-shadow 0.4s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tpl-card:hover {
+  border-color: var(--brand-gold-primary);
+  box-shadow: var(--shadow-elevated);
+  transform: translateY(-6px);
+}
+
+.tpl-card-media {
+  position: relative;
+  aspect-ratio: 4 / 3.4;
+  overflow: hidden;
+  background: var(--surface-alabaster);
+}
+
+.tpl-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tpl-card:hover .tpl-card-img {
+  transform: scale(1.055);
+}
+
+/* 2-Piece Fanned Luxury Stationery Suite on Collection Cards */
+.suite-envelope-back {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(-28px) translateY(8px) rotate(-7deg);
+}
+
+.suite-card-front {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+  transform: translateX(22px) translateY(0px) rotate(2.5deg);
+}
+
+.tpl-card:hover .suite-envelope-back {
+  transform: translateX(-38px) translateY(12px) rotate(-10deg);
+}
+
+.tpl-card:hover .suite-card-front {
+  transform: translateX(28px) translateY(-9px) rotate(0.5deg) scale(1.03);
+  box-shadow: 0 28px 54px -12px rgba(15, 31, 61, 0.36);
+}
+
+.tpl-card-quick-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(28, 26, 23, 0.04) 35%, rgba(28, 26, 23, 0.62) 100%);
+  opacity: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1.15rem;
+  transition: opacity 0.35s ease;
+}
+
+.tpl-card:hover .tpl-card-quick-overlay {
+  opacity: 1;
+}
+
+/* Comparison Table (Paper vs EVINORA) */
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr;
+  background: var(--surface-white);
+  border: 1px solid var(--surface-champagne);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+@media (max-width: 720px) {
+  .compare-grid {
+    grid-template-columns: 1.1fr 0.9fr 1fr;
+    font-size: 0.82rem;
+  }
+}
+
+/* FAQ Accordion */
+.faq-item {
+  background: var(--surface-white);
+  border: 1px solid var(--surface-champagne);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.faq-item[data-open="true"] {
+  border-color: var(--brand-gold-primary);
+  box-shadow: var(--shadow-soft);
+}
+
+.faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 1.2rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: start;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink-charcoal);
+}
+
+/* Luxury Obsidian Footer */
+.evinora-footer {
+  background: linear-gradient(165deg, #0F1F3D 0%, #162B52 100%);
+  color: #EAF0F7;
+  border-top: 1px solid rgba(194, 162, 110, 0.35);
+  padding: 4.5rem 0 2.2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr 1.2fr;
+  gap: 2.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(232, 221, 206, 0.14);
+}
+
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer-link {
+  color: #B9B1A5;
+  text-decoration: none;
+  font-size: 0.87rem;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--brand-gold-light);
+}
+
+/* Floating WhatsApp Concierge */
+.whatsapp-concierge {
+  position: fixed;
+  bottom: 1.35rem;
+  inset-inline-end: 1.35rem;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.68rem 1.15rem;
+  border-radius: 999px;
+  background: var(--surface-obsidian);
+  color: var(--surface-ivory);
+  border: 1px solid rgba(213, 188, 147, 0.55);
+  box-shadow: 0 14px 36px rgba(28, 26, 23, 0.34);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.whatsapp-concierge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 42px rgba(182, 154, 114, 0.42);
+}
+
+@media (max-width: 600px) {
+  .whatsapp-concierge-text {
+    display: none;
+  }
+
+  .whatsapp-concierge {
+    padding: 0.78rem;
+  }
+}
+
+/* ==========================================================================
+   CHARM & ATELIER POLISH (HERO AURA, RESPONSIVE STUDIO, LUXURY DASHBOARD)
+   ========================================================================== */
+
+.phone-pedestal-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone-pedestal-wrap::before {
+  content: '';
+  position: absolute;
+  width: 88%;
+  height: 82%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(20, 40, 75, 0.14) 0%, rgba(194, 162, 110, 0.18) 48%, transparent 74%);
+  filter: blur(26px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.phone-pedestal-wrap>* {
+  position: relative;
+  z-index: 1;
+}
+
+/* Responsive Couture Studio Split-Screen */
+.studio-workspace {
+  display: grid;
+  grid-template-columns: 450px 1fr;
+  flex: 1;
+  overflow: hidden;
+}
+
+.studio-mobile-tabs {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .studio-workspace {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+
+  .studio-mobile-tabs {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    background: var(--surface-alabaster);
+    border-bottom: 1px solid var(--surface-champagne);
+  }
+
+  .studio-panel-hidden-mobile {
+    display: none !important;
+  }
+}
+
+.studio-card {
+  background: var(--surface-white);
+  border: 1px solid var(--surface-champagne);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  box-shadow: 0 6px 20px -10px rgba(41, 39, 36, 0.08);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.studio-card:hover {
+  border-color: rgba(182, 154, 114, 0.72);
+}
+
+/* Luxury Dashboard KPI Cards */
+.dashboard-kpi-card {
+  background: var(--surface-white);
+  border: 1px solid var(--surface-champagne);
+  border-radius: var(--radius-lg);
+  padding: 1.45rem 1.5rem;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard-kpi-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--brand-gold-primary);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Interactive Palette Swatch Button */
+.palette-swatch-btn {
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.palette-swatch-btn:hover {
+  transform: scale(1.16);
+}
+
+.palette-swatch-btn[data-active="true"] {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px var(--surface-white), 0 0 0 4px var(--brand-gold-deep);
+}
+
+/* Watercolor Botanicals & Festive Lanterns */
+.botanical-edge {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+  z-index: 0;
+}
+
+@media (max-width: 1080px) {
+  .botanical-edge {
+    opacity: 0.42;
+    max-width: 185px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .botanical-edge {
+    display: none;
+  }
+}

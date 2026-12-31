@@ -1,0 +1,17 @@
+{
+  "name": "EVINORA — Haute Papeterie Digitale",
+  "short_name": "EVINORA",
+  "description": "Invitations de mariage et d'événements digitales interactives en 3D.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F9FC",
+  "theme_color": "#0F1F3D",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
