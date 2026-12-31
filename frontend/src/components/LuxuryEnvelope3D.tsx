@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { EnvelopeType } from '../../../shared/models/invitation.models';
 
@@ -15,12 +15,12 @@ interface LuxuryEnvelope3DProps {
   onOpen: () => void;
 }
 
-const SPARKLE_ANGLES = [0, 36, 72, 108, 144, 180, 216, 252, 288, 324];
+const SPARKLE_ANGLES = [0, 60, 120, 180, 240, 300];
 
 /**
- * Museum-Grade 3D Tactile Unboxing Engine for EVINORA
- * Powered by photorealistic studio textures (cotton, velvet, Sidi Bou Saïd wood, gold damask),
- * sculpted 3D silk bows, curved Euro-flap geometry, spring-damped 3D tilt, and golden dust burst.
+ * Museum-Grade 3D Tactile Unboxing Engine for EVINORA (Locked 60fps on mid-range mobile)
+ * Powered by 560px GPU-friendly studio textures, sculpted 3D silk bows, curved Euro-flap geometry,
+ * zero-blur radial ground shadows, and desktop-only spring-damped 3D tilt.
  */
 export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
   type,
@@ -35,6 +35,12 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
   onOpen,
 }) => {
   const [isHovered, setIsHovered] = useState(false);
+
+  // Detect touch-only devices once to skip pointer tilt springs & specular sheen on mobile GPUs
+  const isTouchDevice = useMemo(
+    () => typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches,
+    []
+  );
 
   // Interactive 3D Pointer Tilt (spring-damped for tactile weight)
   const pointerX = useMotionValue(0);
@@ -64,7 +70,7 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     // Only run interactive 3D tilt on mouse pointer — never compete with mobile touch tap!
-    if (stage !== 'sealed' || e.pointerType !== 'mouse') return;
+    if (isTouchDevice || stage !== 'sealed' || e.pointerType !== 'mouse') return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -73,10 +79,14 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
   };
 
   const handlePointerLeave = () => {
+    if (isTouchDevice) return;
     setIsHovered(false);
     pointerX.set(0);
     pointerY.set(0);
   };
+
+  const activeRotateX = !isTouchDevice && stage === 'sealed' ? smoothRotateX : 0;
+  const activeRotateY = !isTouchDevice && stage === 'sealed' ? smoothRotateY : 0;
 
   const isLightEnvelope =
     envelopeColor.toLowerCase() === '#f5efe4' ||
@@ -165,11 +175,11 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
         zIndex,
       }}
     >
-      {/* Golden Shimmer Dust Burst on Seal Break */}
+      {/* Golden Shimmer Dust Burst on Seal Break (6 lightweight GPU-only particles) */}
       {stage === 'opening' &&
         SPARKLE_ANGLES.map((angle, idx) => {
           const rad = (angle * Math.PI) / 180;
-          const dist = idx % 2 === 0 ? 68 : 48;
+          const dist = idx % 2 === 0 ? 64 : 46;
           return (
             <motion.span
               key={angle}
@@ -178,9 +188,9 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
                 x: Math.cos(rad) * dist,
                 y: Math.sin(rad) * dist,
                 opacity: 0,
-                scale: 0.15,
+                scale: 0.2,
               }}
-              transition={{ duration: 0.72, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.58, ease: [0.16, 1, 0.3, 1] }}
               style={{
                 position: 'absolute',
                 top: '50%',
@@ -188,8 +198,8 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
                 width: idx % 2 === 0 ? '6px' : '4px',
                 height: idx % 2 === 0 ? '6px' : '4px',
                 borderRadius: '50%',
-                background: 'radial-gradient(circle, #FFFDF5 0%, #D4AF37 70%)',
-                boxShadow: '0 0 10px rgba(212, 175, 55, 0.95)',
+                background: '#E8C97A',
+                willChange: 'transform, opacity',
                 pointerEvents: 'none',
               }}
             />
@@ -228,18 +238,17 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
           position: 'relative',
         }}
       >
-        {/* Specular Wet-Wax Highlight Crescent */}
+        {/* Specular Wet-Wax Highlight Crescent (zero filter blur) */}
         <div
           style={{
             position: 'absolute',
-            top: '8px',
-            left: '14px',
-            width: '32%',
-            height: '18%',
+            top: '7px',
+            left: '13px',
+            width: '34%',
+            height: '20%',
             borderRadius: '50%',
-            background: 'rgba(255, 255, 255, 0.28)',
+            background: 'radial-gradient(ellipse, rgba(255, 255, 255, 0.34) 0%, transparent 74%)',
             transform: 'rotate(-24deg)',
-            filter: 'blur(2px)',
             pointerEvents: 'none',
           }}
         />
@@ -294,21 +303,22 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
           justifyContent: 'center',
         }}
       >
-        {/* 3D Ground Shadow */}
+        {/* 3D Ground Shadow (Zero CSS filter blur for 60fps mobile GPU) */}
         <motion.div
           animate={{
-            scale: stage === 'opening' ? 1.14 : isHovered ? 1.04 : 1,
-            opacity: stage === 'opening' ? 0.24 : 0.52,
+            scale: stage === 'opening' ? 1.12 : isHovered ? 1.04 : 1,
+            opacity: stage === 'opening' ? 0.2 : 0.56,
           }}
           style={{
             position: 'absolute',
-            bottom: '-20px',
-            left: '10%',
-            right: '10%',
-            height: '28px',
+            bottom: '-22px',
+            left: '6%',
+            right: '6%',
+            height: '38px',
             borderRadius: '50%',
-            background: 'radial-gradient(ellipse, rgba(15, 31, 61, 0.45) 0%, transparent 72%)',
-            filter: 'blur(11px)',
+            background:
+              'radial-gradient(ellipse, rgba(15, 31, 61, 0.32) 0%, rgba(15, 31, 61, 0.1) 46%, transparent 72%)',
+            willChange: 'transform, opacity',
             pointerEvents: 'none',
           }}
         />
@@ -320,8 +330,8 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
             width: '100%',
             height: '100%',
             transformStyle: 'preserve-3d',
-            rotateX: stage === 'sealed' ? smoothRotateX : 0,
-            rotateY: stage === 'sealed' ? smoothRotateY : 0,
+            rotateX: activeRotateX,
+            rotateY: activeRotateY,
             cursor: stage === 'sealed' ? 'pointer' : 'default',
             display: 'flex',
             alignItems: 'center',
@@ -335,7 +345,7 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
                 ? { scale: 1.06, opacity: 1 }
                 : { scale: 0.93, opacity: 0.35 }
             }
-            transition={{ duration: 1.15, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.95, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             style={{
               position: 'absolute',
               inset: '14px',
@@ -350,7 +360,8 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               justifyContent: 'center',
               padding: '1.5rem',
               textAlign: 'center',
-              boxShadow: '0 24px 60px rgba(15, 31, 61, 0.28), 0 0 48px rgba(212, 175, 55, 0.3)',
+              boxShadow: '0 14px 28px rgba(15, 31, 61, 0.22)',
+              willChange: 'transform, opacity',
             }}
           >
             <div style={{ color: '#9A7B48', fontSize: '1.3rem', marginBottom: '0.4rem' }}>✦</div>
@@ -391,7 +402,7 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
                 ? { rotateY: -124, opacity: 0.12 }
                 : { rotateY: 0, opacity: 1 }
             }
-            transition={{ duration: 1.32, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1.05, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             style={{
               position: 'absolute',
               inset: '0 50% 0 0',
@@ -402,7 +413,9 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               border: '3px solid #D4B47A',
               borderRight: '1.5px solid rgba(212, 180, 122, 0.85)',
               transformOrigin: 'left center',
-              boxShadow: 'inset -14px 0 28px rgba(0,0,0,0.42)',
+              boxShadow: 'inset -10px 0 20px rgba(0,0,0,0.38)',
+              willChange: 'transform, opacity',
+              backfaceVisibility: 'hidden',
               zIndex: 5,
             }}
           />
@@ -414,7 +427,7 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
                 ? { rotateY: 124, opacity: 0.12 }
                 : { rotateY: 0, opacity: 1 }
             }
-            transition={{ duration: 1.32, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1.05, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             style={{
               position: 'absolute',
               inset: '0 0 0 50%',
@@ -425,13 +438,15 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               border: '3px solid #D4B47A',
               borderLeft: '1.5px solid rgba(212, 180, 122, 0.85)',
               transformOrigin: 'right center',
-              boxShadow: 'inset 14px 0 28px rgba(0,0,0,0.42)',
+              boxShadow: 'inset 10px 0 20px rgba(0,0,0,0.38)',
+              willChange: 'transform, opacity',
+              backfaceVisibility: 'hidden',
               zIndex: 5,
             }}
           />
 
-          {/* Interactive Specular Glint */}
-          {stage === 'sealed' && (
+          {/* Interactive Specular Glint (Desktop pointer only) */}
+          {!isTouchDevice && stage === 'sealed' && (
             <motion.div
               style={{
                 position: 'absolute',
@@ -473,21 +488,22 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
           justifyContent: 'center',
         }}
       >
-        {/* 3D Ground Shadow */}
+        {/* 3D Ground Shadow (Zero CSS filter blur) */}
         <motion.div
           animate={{
-            scale: stage === 'opening' ? 1.12 : isHovered ? 1.05 : 1,
-            opacity: stage === 'opening' ? 0.18 : 0.48,
+            scale: stage === 'opening' ? 1.1 : isHovered ? 1.05 : 1,
+            opacity: stage === 'opening' ? 0.16 : 0.52,
           }}
           style={{
             position: 'absolute',
-            bottom: '-22px',
-            left: '8%',
-            right: '8%',
-            height: '28px',
+            bottom: '-24px',
+            left: '4%',
+            right: '4%',
+            height: '38px',
             borderRadius: '50%',
-            background: 'radial-gradient(ellipse, rgba(15, 23, 42, 0.36) 0%, transparent 72%)',
-            filter: 'blur(12px)',
+            background:
+              'radial-gradient(ellipse, rgba(15, 23, 42, 0.28) 0%, rgba(15, 23, 42, 0.08) 48%, transparent 72%)',
+            willChange: 'transform, opacity',
             pointerEvents: 'none',
           }}
         />
@@ -499,8 +515,8 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
             width: '100%',
             height: '100%',
             transformStyle: 'preserve-3d',
-            rotateX: stage === 'sealed' ? smoothRotateX : 0,
-            rotateY: stage === 'sealed' ? smoothRotateY : 0,
+            rotateX: activeRotateX,
+            rotateY: activeRotateY,
             cursor: stage === 'sealed' ? 'pointer' : 'default',
             display: 'flex',
             alignItems: 'center',
@@ -511,10 +527,10 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
           <motion.div
             animate={
               stage === 'opening'
-                ? { scale: 1.07, z: 36, opacity: 1 }
-                : { scale: 0.94, z: 0, opacity: 0.88 }
+                ? { scale: 1.07, opacity: 1 }
+                : { scale: 0.94, opacity: 0.88 }
             }
-            transition={{ duration: 1.1, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.92, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
             style={{
               position: 'absolute',
               inset: '10px',
@@ -523,13 +539,14 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               backgroundImage: `url('/assets/envelope/paper-cotton-ivory.jpg')`,
               backgroundSize: 'cover',
               border: '1.5px solid rgba(194, 162, 110, 0.78)',
-              boxShadow: '0 24px 56px rgba(15, 23, 42, 0.24)',
+              boxShadow: '0 14px 28px rgba(15, 23, 42, 0.2)',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
               padding: '1.5rem',
               textAlign: 'center',
+              willChange: 'transform, opacity',
               zIndex: 2,
             }}
           >
@@ -579,7 +596,7 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
                 ? { rotateY: -130, opacity: 0.1 }
                 : { rotateY: 0, opacity: 1 }
             }
-            transition={{ duration: 1.25, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1.02, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             style={{
               position: 'absolute',
               inset: '0 50% 0 0',
@@ -590,7 +607,9 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               border: '1.5px solid rgba(194, 162, 110, 0.8)',
               borderRight: '1px solid rgba(194, 162, 110, 0.65)',
               transformOrigin: 'left center',
-              boxShadow: 'inset -10px 0 22px rgba(40, 28, 12, 0.22)',
+              boxShadow: 'inset -8px 0 18px rgba(40, 28, 12, 0.2)',
+              willChange: 'transform, opacity',
+              backfaceVisibility: 'hidden',
               zIndex: 6,
             }}
           />
@@ -602,7 +621,7 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
                 ? { rotateY: 130, opacity: 0.1 }
                 : { rotateY: 0, opacity: 1 }
             }
-            transition={{ duration: 1.25, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1.02, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             style={{
               position: 'absolute',
               inset: '0 0 0 50%',
@@ -613,7 +632,9 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               border: '1.5px solid rgba(194, 162, 110, 0.8)',
               borderLeft: '1px solid rgba(194, 162, 110, 0.65)',
               transformOrigin: 'right center',
-              boxShadow: 'inset 10px 0 22px rgba(40, 28, 12, 0.22)',
+              boxShadow: 'inset 8px 0 18px rgba(40, 28, 12, 0.2)',
+              willChange: 'transform, opacity',
+              backfaceVisibility: 'hidden',
               zIndex: 6,
             }}
           />
@@ -667,21 +688,22 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
           justifyContent: 'center',
         }}
       >
-        {/* 3D Ground Shadow */}
+        {/* 3D Ground Shadow (Zero CSS filter blur) */}
         <motion.div
           animate={{
             scale: stage === 'opening' ? 1.08 : isHovered ? 1.04 : 1,
-            opacity: stage === 'opening' ? 0.22 : 0.44,
+            opacity: stage === 'opening' ? 0.2 : 0.48,
           }}
           style={{
             position: 'absolute',
-            bottom: '-22px',
-            left: '12%',
-            right: '12%',
-            height: '26px',
+            bottom: '-24px',
+            left: '8%',
+            right: '8%',
+            height: '36px',
             borderRadius: '50%',
-            background: 'radial-gradient(ellipse, rgba(20, 40, 75, 0.34) 0%, transparent 72%)',
-            filter: 'blur(11px)',
+            background:
+              'radial-gradient(ellipse, rgba(20, 40, 75, 0.28) 0%, rgba(20, 40, 75, 0.08) 48%, transparent 72%)',
+            willChange: 'transform, opacity',
             pointerEvents: 'none',
           }}
         />
@@ -693,8 +715,8 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
             width: '100%',
             height: '100%',
             transformStyle: 'preserve-3d',
-            rotateX: stage === 'sealed' ? smoothRotateX : 0,
-            rotateY: stage === 'sealed' ? smoothRotateY : 0,
+            rotateX: activeRotateX,
+            rotateY: activeRotateY,
             cursor: stage === 'sealed' ? 'pointer' : 'default',
             display: 'flex',
             alignItems: 'center',
@@ -708,7 +730,7 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
                 ? { scale: 1.05, y: -10, opacity: 1 }
                 : { scale: 0.96, y: 0, opacity: 1 }
             }
-            transition={{ duration: 1.1, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.92, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             style={{
               position: 'absolute',
               inset: '6px',
@@ -717,13 +739,14 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               backgroundImage: `url('/assets/envelope/paper-cotton-ivory.jpg')`,
               backgroundSize: 'cover',
               border: '1.5px solid rgba(194, 162, 110, 0.75)',
-              boxShadow: '0 24px 56px rgba(20, 40, 75, 0.18)',
+              boxShadow: '0 14px 28px rgba(20, 40, 75, 0.16)',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
               padding: '2rem 1.4rem',
               textAlign: 'center',
+              willChange: 'transform, opacity',
               zIndex: 2,
             }}
           >
@@ -786,7 +809,7 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
                 ? { rotateY: -118, opacity: 0 }
                 : { rotateY: 0, opacity: 1 }
             }
-            transition={{ duration: 1.18, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.98, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             style={{
               position: 'absolute',
               inset: 0,
@@ -794,9 +817,10 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               background:
                 'linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(242, 246, 252, 0.74) 55%, rgba(232, 224, 212, 0.82) 100%)',
               border: '1.5px solid rgba(194, 162, 110, 0.58)',
-              boxShadow: 'inset 0 0 22px rgba(255, 255, 255, 0.65), 0 12px 28px rgba(20, 40, 75, 0.1)',
+              boxShadow: 'inset 0 0 18px rgba(255, 255, 255, 0.6), 0 10px 22px rgba(20, 40, 75, 0.1)',
               transformOrigin: 'left center',
               willChange: 'transform, opacity',
+              backfaceVisibility: 'hidden',
               zIndex: 6,
               overflow: 'hidden',
               pointerEvents: 'none',
@@ -869,21 +893,22 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
           justifyContent: 'center',
         }}
       >
-        {/* 3D Ground Shadow */}
+        {/* 3D Ground Shadow (Zero CSS filter blur) */}
         <motion.div
           animate={{
             scale: stage === 'opening' ? 0.9 : isHovered ? 1.05 : 1,
-            opacity: stage === 'opening' ? 0.14 : 0.5,
+            opacity: stage === 'opening' ? 0.14 : 0.54,
           }}
           style={{
             position: 'absolute',
-            bottom: '-24px',
-            left: '10%',
-            right: '10%',
-            height: '28px',
+            bottom: '-26px',
+            left: '6%',
+            right: '6%',
+            height: '38px',
             borderRadius: '50%',
-            background: 'radial-gradient(ellipse, rgba(15, 31, 61, 0.44) 0%, transparent 72%)',
-            filter: 'blur(12px)',
+            background:
+              'radial-gradient(ellipse, rgba(15, 31, 61, 0.32) 0%, rgba(15, 31, 61, 0.1) 48%, transparent 72%)',
+            willChange: 'transform, opacity',
             pointerEvents: 'none',
           }}
         />
@@ -895,14 +920,15 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               ? { y: 120, opacity: 0, scale: 0.96 }
               : { y: 0, opacity: 1, scale: 1 }
           }
-          transition={{ duration: 0.95, delay: 1.25, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.72, delay: 0.98, ease: [0.22, 1, 0.36, 1] }}
           style={{
             position: 'relative',
             width: '100%',
             height: '100%',
             transformStyle: 'preserve-3d',
-            rotateX: stage === 'sealed' ? smoothRotateX : 0,
-            rotateY: stage === 'sealed' ? smoothRotateY : 0,
+            rotateX: activeRotateX,
+            rotateY: activeRotateY,
+            willChange: 'transform, opacity',
             cursor: stage === 'sealed' ? 'pointer' : 'default',
           }}
         >
@@ -915,7 +941,7 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               backgroundImage: `linear-gradient(160deg, ${velvetTint}, rgba(8, 16, 34, 0.65)), url('/assets/envelope/velvet-royal-navy.jpg')`,
               backgroundSize: 'cover',
               border: '1.5px solid rgba(213, 188, 147, 0.6)',
-              boxShadow: '0 30px 68px rgba(15, 31, 61, 0.36)',
+              boxShadow: '0 14px 30px rgba(15, 31, 61, 0.28)',
               zIndex: 1,
             }}
           />
@@ -924,7 +950,7 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
           <motion.div
             initial={{ y: 0 }}
             animate={stage === 'opening' ? { y: -178, scale: 1.03 } : { y: 0, scale: 1 }}
-            transition={{ duration: 1.15, delay: 0.48, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.92, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
             style={{
               position: 'absolute',
               left: '16px',
@@ -936,13 +962,14 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               backgroundImage: `url('/assets/envelope/paper-cotton-ivory.jpg')`,
               backgroundSize: 'cover',
               border: '1.5px solid rgba(194, 162, 110, 0.8)',
-              boxShadow: '0 18px 42px rgba(15, 23, 42, 0.25)',
+              boxShadow: '0 12px 26px rgba(15, 23, 42, 0.2)',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'flex-start',
               padding: '1.65rem 1.25rem',
               textAlign: 'center',
+              willChange: 'transform',
               zIndex: 4,
             }}
           >
@@ -1084,23 +1111,24 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
         marginTop: '3.2rem',
       }}
     >
-      {/* Dynamic Floating 3D Table Shadow */}
+      {/* Dynamic Floating 3D Table Shadow (Zero CSS filter blur) */}
       <motion.div
         animate={{
           scale: stage === 'opening' ? 0.86 : isHovered ? 1.05 : 1,
-          opacity: stage === 'opening' ? 0 : isHovered ? 0.56 : 0.44,
+          opacity: stage === 'opening' ? 0 : isHovered ? 0.56 : 0.48,
           y: isHovered ? 8 : 0,
         }}
-        transition={{ duration: 0.45 }}
+        transition={{ duration: 0.4 }}
         style={{
           position: 'absolute',
-          bottom: '-28px',
-          left: '6%',
-          right: '6%',
-          height: '32px',
+          bottom: '-30px',
+          left: '2%',
+          right: '2%',
+          height: '42px',
           borderRadius: '50%',
-          background: 'radial-gradient(ellipse, rgba(20, 40, 75, 0.36) 0%, transparent 72%)',
-          filter: 'blur(12px)',
+          background:
+            'radial-gradient(ellipse, rgba(20, 40, 75, 0.28) 0%, rgba(20, 40, 75, 0.08) 48%, transparent 72%)',
+          willChange: 'transform, opacity',
           pointerEvents: 'none',
         }}
       />
@@ -1112,14 +1140,15 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
             ? { y: 145, opacity: 0, scale: 0.96 }
             : { y: 0, opacity: 1, scale: 1 }
         }
-        transition={{ duration: 0.95, delay: 1.25, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.72, delay: 0.98, ease: [0.22, 1, 0.36, 1] }}
         style={{
           position: 'relative',
           width: '100%',
           height: '100%',
           transformStyle: 'preserve-3d',
-          rotateX: stage === 'sealed' ? smoothRotateX : 0,
-          rotateY: stage === 'sealed' ? smoothRotateY : 0,
+          rotateX: activeRotateX,
+          rotateY: activeRotateY,
+          willChange: 'transform, opacity',
           cursor: stage === 'sealed' ? 'pointer' : 'default',
         }}
       >
@@ -1132,8 +1161,7 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
             backgroundImage: paperLayerBg,
             backgroundSize: 'cover',
             borderRadius: '8px',
-            boxShadow:
-              '0 4px 0 -1px rgba(255,253,249,0.75), 0 34px 74px rgba(20, 40, 75, 0.24), 0 8px 22px rgba(20, 40, 75, 0.12)',
+            boxShadow: '0 14px 28px rgba(20, 40, 75, 0.2)',
             border: '1px solid rgba(194, 162, 110, 0.55)',
             zIndex: 1,
             overflow: 'hidden',
@@ -1149,7 +1177,7 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               backgroundSize: 'cover',
               backgroundPosition: 'center',
               opacity: 0.95,
-              boxShadow: 'inset 0 0 30px rgba(20, 30, 50, 0.22)',
+              boxShadow: 'inset 0 0 20px rgba(20, 30, 50, 0.18)',
             }}
           />
         </div>
@@ -1163,8 +1191,8 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               : { y: 20, scale: 0.94 }
           }
           transition={{
-            duration: 1.15,
-            delay: 0.62,
+            duration: 0.92,
+            delay: 0.46,
             ease: [0.16, 1, 0.3, 1],
           }}
           style={{
@@ -1178,14 +1206,14 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
             backgroundSize: 'cover',
             borderRadius: '8px',
             border: '1px solid rgba(194, 162, 110, 0.75)',
-            boxShadow:
-              '0 18px 44px rgba(15, 23, 42, 0.24), 0 2px 8px rgba(15, 23, 42, 0.1)',
+            boxShadow: '0 12px 26px rgba(15, 23, 42, 0.2)',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
             padding: '1.35rem',
             textAlign: 'center',
+            willChange: 'transform',
             zIndex: 4,
           }}
         >
@@ -1342,8 +1370,8 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               : { rotateX: 0, zIndex: 8 }
           }
           transition={{
-            duration: 0.9,
-            delay: 0.24,
+            duration: 0.72,
+            delay: 0.16,
             ease: [0.32, 1.08, 0.62, 1],
           }}
           style={{
@@ -1417,8 +1445,8 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
           </div>
         </motion.div>
 
-        {/* 5. INTERACTIVE SPECULAR LIGHT SHEEN */}
-        {stage === 'sealed' && (
+        {/* 5. INTERACTIVE SPECULAR LIGHT SHEEN (Desktop pointer only) */}
+        {!isTouchDevice && stage === 'sealed' && (
           <motion.div
             style={{
               position: 'absolute',

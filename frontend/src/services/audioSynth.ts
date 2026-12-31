@@ -50,6 +50,7 @@ const LEGACY_TRACK_MAP: Record<string, string> = {
 class EvinoraAudioController {
   private audioEl: HTMLAudioElement | null = null;
   private ctx: AudioContext | null = null;
+  private rustleBuffer: AudioBuffer | null = null;
   private fadeTimer: ReturnType<typeof setInterval> | null = null;
   private playing = false;
   private currentSource = 'sacred-garden-piano';
@@ -69,7 +70,7 @@ class EvinoraAudioController {
 
   /**
    * Subtle, realistic heavy-cotton paper sliding sound effect
-   * when the envelope flap opens.
+   * when the envelope flap opens. Cached buffer = zero CPU stall on mobile tap.
    */
   playPaperRustle(): void {
     try {
@@ -77,27 +78,30 @@ class EvinoraAudioController {
       if (!this.ctx) this.ctx = new AudioCtx();
       if (this.ctx.state === 'suspended') this.ctx.resume();
 
-      const duration = 0.6;
-      const bufferSize = Math.floor(this.ctx.sampleRate * duration);
-      const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        data[i] = (Math.random() * 2 - 1) * 0.35;
+      const duration = 0.38;
+      if (!this.rustleBuffer) {
+        const bufferSize = Math.floor(this.ctx.sampleRate * duration);
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * 0.32;
+        }
+        this.rustleBuffer = buffer;
       }
 
       const noise = this.ctx.createBufferSource();
-      noise.buffer = buffer;
+      noise.buffer = this.rustleBuffer;
 
       const filter = this.ctx.createBiquadFilter();
       filter.type = 'bandpass';
       filter.frequency.setValueAtTime(1000, this.ctx.currentTime);
-      filter.frequency.exponentialRampToValueAtTime(2200, this.ctx.currentTime + 0.3);
+      filter.frequency.exponentialRampToValueAtTime(2100, this.ctx.currentTime + 0.19);
       filter.frequency.exponentialRampToValueAtTime(850, this.ctx.currentTime + duration);
       filter.Q.value = 1.5;
 
       const gain = this.ctx.createGain();
       gain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.07, this.ctx.currentTime + 0.12);
+      gain.gain.linearRampToValueAtTime(0.065, this.ctx.currentTime + 0.08);
       gain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + duration);
 
       noise.connect(filter);

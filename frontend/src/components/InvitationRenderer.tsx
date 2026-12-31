@@ -150,12 +150,12 @@ export const InvitationRenderer: React.FC<InvitationRendererProps> = React.memo(
         project.designOverrides?.audioUrl || template.defaultAudioUrl || 'sacred-garden-piano'
       );
     }
-    // 2.15s cinema-grade photorealistic paper envelope unboxing:
-    // 0.0s: wax seal lifts -> 0.25s: cotton flap rotates 180deg revealing botanical gold liner
-    // -> 0.8s: inner invitation card glides smoothly upward -> 2.15s: seamless crossfade into mini-site
+    // 1.75s locked-60fps photorealistic paper envelope unboxing (optimized for mid-range phones):
+    // 0.0s: wax seal lifts -> 0.16s: cotton flap rotates 180deg revealing botanical gold liner
+    // -> 0.46s: inner invitation card glides smoothly upward -> 1.75s: seamless crossfade into mini-site
     setTimeout(() => {
       setStage('opened');
-    }, 2150);
+    }, 1750);
   };
 
   const formatDate = (dateIso: string) => {
