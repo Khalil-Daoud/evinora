@@ -1706,8 +1706,65 @@ export const HybridStudio: React.FC = () => {
                 }}
               >
                 <h3 style={{ fontSize: '0.94rem', fontWeight: 700, marginBottom: '0.65rem' }}>
-                  3. Teintes Sur-Mesure (Enveloppe, Cire &amp; Fond)
+                  3. Teintes Sur-Mesure (Noms, Enveloppe, Cire &amp; Fond)
                 </h3>
+
+                {/* Quick Swatches for Names & Headings Color */}
+                <label className="form-label">Couleur des Noms &amp; Titres (Accès rapide)</label>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.42rem', marginBottom: '0.85rem' }}>
+                  {[
+                    { name: 'Bleu Nuit', hex: '#14284B' },
+                    { name: 'Noir Encre', hex: '#1A1816' },
+                    { name: 'Or Royal', hex: '#B89355' },
+                    { name: 'Ivoire Pur', hex: '#FAF8F4' },
+                    { name: 'Bordeaux', hex: '#5A1822' },
+                    { name: 'Émeraude', hex: '#1B3A2B' },
+                  ].map((sw) => {
+                    const curInk =
+                      project.designOverrides.customThemeTokens?.['--tpl-ink-primary'] ||
+                      template.themeTokens['--tpl-ink-primary'];
+                    const active = curInk.toLowerCase() === sw.hex.toLowerCase();
+                    return (
+                      <button
+                        key={`ink-${sw.hex}`}
+                        type="button"
+                        onClick={() =>
+                          updateProject((d) => {
+                            d.designOverrides.customThemeTokens = {
+                              ...(d.designOverrides.customThemeTokens || {}),
+                              '--tpl-ink-primary': sw.hex,
+                            };
+                          })
+                        }
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.35rem',
+                          padding: '0.28rem 0.6rem',
+                          borderRadius: '999px',
+                          border: active
+                            ? '1.5px solid var(--brand-gold-deep)'
+                            : '1px solid var(--surface-champagne)',
+                          background: active ? 'var(--surface-alabaster)' : '#fff',
+                          fontSize: '0.7rem',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <span
+                          style={{
+                            width: '13px',
+                            height: '13px',
+                            borderRadius: '50%',
+                            background: sw.hex,
+                            border: '1px solid rgba(0,0,0,0.2)',
+                          }}
+                        />
+                        {sw.name}
+                      </button>
+                    );
+                  })}
+                </div>
 
                 {/* Quick Luxury Envelope Color Swatches */}
                 <label className="form-label">Teintes Papier / Velours / Porte 3D</label>
@@ -1768,6 +1825,44 @@ export const HybridStudio: React.FC = () => {
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem' }}>
                   <div>
+                    <label className="form-label">Couleur des Noms &amp; Titres</label>
+                    <input
+                      type="color"
+                      style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
+                      value={
+                        project.designOverrides.customThemeTokens?.['--tpl-ink-primary'] ||
+                        template.themeTokens['--tpl-ink-primary']
+                      }
+                      onChange={(e) =>
+                        updateProject((d) => {
+                          d.designOverrides.customThemeTokens = {
+                            ...(d.designOverrides.customThemeTokens || {}),
+                            '--tpl-ink-primary': e.target.value,
+                          };
+                        })
+                      }
+                    />
+                  </div>
+                  <div>
+                    <label className="form-label">Couleur du Texte</label>
+                    <input
+                      type="color"
+                      style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
+                      value={
+                        project.designOverrides.customThemeTokens?.['--tpl-ink-secondary'] ||
+                        template.themeTokens['--tpl-ink-secondary']
+                      }
+                      onChange={(e) =>
+                        updateProject((d) => {
+                          d.designOverrides.customThemeTokens = {
+                            ...(d.designOverrides.customThemeTokens || {}),
+                            '--tpl-ink-secondary': e.target.value,
+                          };
+                        })
+                      }
+                    />
+                  </div>
+                  <div>
                     <label className="form-label">Enveloppe / Porte 3D</label>
                     <input
                       type="color"
@@ -1794,19 +1889,19 @@ export const HybridStudio: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="form-label">Fond de l’Invitation</label>
+                    <label className="form-label">Fond de la Carte</label>
                     <input
                       type="color"
                       style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
                       value={
-                        project.designOverrides.customThemeTokens?.['--tpl-bg-primary'] ||
-                        template.themeTokens['--tpl-bg-primary']
+                        project.designOverrides.customThemeTokens?.['--tpl-bg-card'] ||
+                        template.themeTokens['--tpl-bg-card']
                       }
                       onChange={(e) =>
                         updateProject((d) => {
                           d.designOverrides.customThemeTokens = {
                             ...(d.designOverrides.customThemeTokens || {}),
-                            '--tpl-bg-primary': e.target.value,
+                            '--tpl-bg-card': e.target.value,
                           };
                         })
                       }

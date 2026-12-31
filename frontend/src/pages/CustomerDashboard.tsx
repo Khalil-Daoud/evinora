@@ -35,6 +35,7 @@ export const CustomerDashboard: React.FC = () => {
 
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [downloadingQr, setDownloadingQr] = useState(false);
+  const [activeTab, setActiveTab] = useState<'share' | 'guests' | 'wishes'>('share');
   const activeSlug = selectedSlug || myProjects[0]?.slug || null;
 
   useEffect(() => {
@@ -629,6 +630,74 @@ export const CustomerDashboard: React.FC = () => {
         </div>
       </div>
 
+      {/* SIMPLE 3-TAB NAVIGATION FOR COUPLES */}
+      <div
+        role="tablist"
+        aria-label="Sections Espace Mariés"
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+          gap: '0.45rem',
+          padding: '0.4rem',
+          borderRadius: '16px',
+          background: 'var(--surface-white)',
+          border: '1px solid var(--surface-champagne)',
+          boxShadow: 'var(--shadow-soft)',
+          marginBottom: '1.5rem',
+        }}
+      >
+        {(
+          [
+            { id: 'share', label: 'Partager & QR Code', badge: `${project.audienceGroups.length}` },
+            { id: 'guests', label: 'Invités & RSVP', badge: `${guests.length}` },
+            { id: 'wishes', label: 'Livre d’Or', badge: `${rsvps.length}` },
+          ] as const
+        ).map((tab) => {
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActiveTab(tab.id)}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexWrap: 'wrap',
+                gap: '0.4rem',
+                padding: '0.72rem 0.65rem',
+                borderRadius: '12px',
+                border: 'none',
+                background: isActive ? 'var(--ink-charcoal)' : 'transparent',
+                color: isActive ? '#FAF8F4' : 'var(--ink-charcoal)',
+                fontWeight: 700,
+                fontSize: '0.84rem',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
+              }}
+            >
+              <span>{tab.label}</span>
+              <span
+                style={{
+                  fontSize: '0.72rem',
+                  padding: '0.1rem 0.45rem',
+                  borderRadius: '999px',
+                  background: isActive ? 'rgba(201, 166, 107, 0.28)' : 'var(--surface-alabaster)',
+                  color: isActive ? '#F5E5C4' : 'var(--brand-gold-deep)',
+                }}
+              >
+                {tab.badge}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* TAB 1: SHARE LINKS & HD QR CODE */}
+      {activeTab === 'share' && (
+        <>
       {/* 1. MULTI-EVENT AUDIENCE GROUP LINKS */}
       <section className="dashboard-section-card">
         <h2 className="serif-title" style={{ fontSize: '1.45rem', marginBottom: '0.35rem' }}>
@@ -835,8 +904,11 @@ export const CustomerDashboard: React.FC = () => {
           </div>
         </div>
       </section>
+        </>
+      )}
 
-      {/* 3. GUEST LIST & PERSONALIZED WHATSAPP SENDER */}
+      {/* TAB 2: GUEST LIST & PERSONALIZED WHATSAPP SENDER */}
+      {activeTab === 'guests' && (
       <section className="dashboard-section-card">
         <div
           style={{
@@ -1132,8 +1204,10 @@ export const CustomerDashboard: React.FC = () => {
           </table>
         </div>
       </section>
+      )}
 
-      {/* 3. RECENT RSVPS & LIVRE D'OR */}
+      {/* TAB 3: RECENT RSVPS & LIVRE D'OR */}
+      {activeTab === 'wishes' && (
       <section
         style={{
           background: 'var(--surface-white)',
@@ -1144,8 +1218,13 @@ export const CustomerDashboard: React.FC = () => {
         }}
       >
         <h2 className="serif-title" style={{ fontSize: '1.45rem', marginBottom: '1rem' }}>
-          3. Dernières Confirmations &amp; Livre d’Or (Mabrouk)
+          Dernières Confirmations &amp; Livre d’Or (Mabrouk)
         </h2>
+        {rsvps.length === 0 ? (
+          <p style={{ fontSize: '0.9rem', color: 'var(--ink-taupe)', padding: '1rem 0' }}>
+            Aucun message reçu pour le moment. Partagez votre lien WhatsApp pour recevoir les premiers vœux et confirmations RSVP de vos invités !
+          </p>
+        ) : (
         <div
           style={{
             display: 'grid',
@@ -1192,7 +1271,9 @@ export const CustomerDashboard: React.FC = () => {
             </div>
           ))}
         </div>
+        )}
       </section>
+      )}
     </div>
   );
 };

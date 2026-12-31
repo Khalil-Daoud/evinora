@@ -539,9 +539,9 @@ export const InvitationRenderer: React.FC<InvitationRendererProps> = React.memo(
                 padding: '2.5rem 1.45rem 2.2rem',
                 backgroundColor: 'var(--tpl-bg-card, #FFFFFF)',
                 backgroundImage:
-                  'linear-gradient(180deg, rgba(255,253,249,0.92) 0%, rgba(250,246,238,0.88) 100%)',
+                  'linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0.03) 100%)',
                 boxShadow:
-                  '0 24px 60px rgba(41, 31, 20, 0.1), inset 0 0 0 6px var(--tpl-bg-card, #FFFFFF), inset 0 0 0 7px rgba(182, 154, 114, 0.42)',
+                  '0 24px 60px rgba(15, 23, 42, 0.14), inset 0 0 0 6px var(--tpl-bg-card, #FFFFFF), inset 0 0 0 7px rgba(182, 154, 114, 0.42)',
                 overflow: 'hidden',
               }}
             >
