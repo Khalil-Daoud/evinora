@@ -22,6 +22,7 @@ import { useAuth } from './context/AuthContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { SiteFooter } from './components/SiteFooter';
 import { AuthModal } from './components/AuthModal';
+import { EvinoraLogo } from './components/EvinoraLogo';
 import { LandingMarketplace } from './pages/LandingMarketplace';
 
 // Route-level Code Splitting for secondary pages (Home `/` loads eagerly with zero spinner waterfall)
@@ -73,8 +74,7 @@ export const App: React.FC = () => {
         <header className="platform-navbar">
           <div className="container nav-inner">
             <Link to="/" className="brand-logo" onClick={() => setMobileMenuOpen(false)}>
-              <span className="brand-seal-mark">E</span>
-              <span className="brand-wordmark">EVINORA</span>
+              <EvinoraLogo size={36} />
             </Link>
 
             <nav className="nav-links" aria-label="Navigation principale">
@@ -262,8 +262,7 @@ export const App: React.FC = () => {
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <span className="brand-logo">
-                  <span className="brand-seal-mark">E</span>
-                  <span className="brand-wordmark">EVINORA</span>
+                  <EvinoraLogo size={34} />
                 </span>
                 <button
                   type="button"

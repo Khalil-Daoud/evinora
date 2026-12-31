@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Sparkles, Lock, Mail, User as UserIcon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { EvinoraIcon } from './EvinoraLogo';
 
 export const AuthModal: React.FC = () => {
   const { authModalOpen, authModalReason, closeAuthModal, login, register } = useAuth();
@@ -81,9 +82,9 @@ export const AuthModal: React.FC = () => {
             </button>
 
             <div style={{ textAlign: 'center', marginBottom: '1.35rem' }}>
-              <span className="brand-seal-mark" style={{ marginBottom: '0.6rem' }}>
-                E
-              </span>
+              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '0.75rem' }}>
+                <EvinoraIcon size={48} />
+              </div>
               <h2 className="serif-title" style={{ fontSize: '1.65rem', marginBottom: '0.35rem' }}>
                 {mode === 'register' ? 'Créez votre espace EVINORA' : 'Bon retour sur EVINORA'}
               </h2>

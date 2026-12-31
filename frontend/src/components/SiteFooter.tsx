@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Lock, MessageCircle, Instagram, Mail, ArrowUpRight } from 'lucide-react';
 import { useI18nCurrency } from '../context/I18nCurrencyContext';
+import { EvinoraLogo } from './EvinoraLogo';
 
 export const SiteFooter: React.FC = () => {
   const { locale, isRtl } = useI18nCurrency();
@@ -39,10 +40,7 @@ export const SiteFooter: React.FC = () => {
                 marginBottom: '1rem',
               }}
             >
-              <span className="brand-seal-mark">E</span>
-              <span className="brand-wordmark" style={{ color: '#FAF8F4' }}>
-                EVINORA
-              </span>
+              <EvinoraLogo size={38} dark />
             </Link>
             <p
               style={{
