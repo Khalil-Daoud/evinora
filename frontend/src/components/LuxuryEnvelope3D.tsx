@@ -1101,8 +1101,511 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
   }
 
   /* =========================================================================
+     VARIANT 6 (NEW WOAH): 3D IMPERIAL KEEPSAKE BOX (RIGID LID LIFT + RIBBONS)
+     Cartier / Dior VIP rigid luxury box with crossed satin gold ribbons & 3D lid flip
+     ========================================================================= */
+  if (type === 'imperial-palace-box') {
+    const boxBaseColor = isLightEnvelope ? '#14284B' : envelopeColor;
+    return (
+      <div
+        onPointerMove={handlePointerMove}
+        onPointerEnter={() => setIsHovered(true)}
+        onPointerLeave={handlePointerLeave}
+        style={{
+          position: 'relative',
+          width: '100%',
+          maxWidth: '372px',
+          height: '430px',
+          perspective: '1900px',
+          marginTop: '1.6rem',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        {/* Soft Radial Table Shadow (Zero CSS filter blur) */}
+        <motion.div
+          animate={{
+            scale: stage === 'opening' ? 0.92 : isHovered ? 1.05 : 1,
+            opacity: stage === 'opening' ? 0.14 : 0.56,
+          }}
+          style={{
+            position: 'absolute',
+            bottom: '-24px',
+            left: '6%',
+            right: '6%',
+            height: '40px',
+            borderRadius: '50%',
+            background:
+              'radial-gradient(ellipse, rgba(10, 18, 36, 0.36) 0%, rgba(10, 18, 36, 0.1) 48%, transparent 72%)',
+            willChange: 'transform, opacity',
+            pointerEvents: 'none',
+          }}
+        />
+
+        <motion.div
+          onClick={onOpen}
+          animate={
+            stage === 'opening'
+              ? { y: 120, opacity: 0, scale: 0.96 }
+              : { y: 0, opacity: 1, scale: 1 }
+          }
+          transition={{ duration: 0.72, delay: 1.02, ease: [0.22, 1, 0.36, 1] }}
+          style={{
+            position: 'relative',
+            width: '100%',
+            height: '100%',
+            transformStyle: 'preserve-3d',
+            rotateX: activeRotateX,
+            rotateY: activeRotateY,
+            willChange: 'transform, opacity',
+            cursor: stage === 'sealed' ? 'pointer' : 'default',
+          }}
+        >
+          {/* 1. Rigid Box Base Tray (Velvet-Lined Interior + Gold Rim) */}
+          <div
+            style={{
+              position: 'absolute',
+              inset: '14px 8px 0 8px',
+              borderRadius: '14px',
+              backgroundImage: `linear-gradient(155deg, ${boxBaseColor}D9, rgba(8, 14, 28, 0.92)), url('/assets/envelope/velvet-royal-navy.jpg')`,
+              backgroundSize: 'cover',
+              border: '2px solid rgba(212, 175, 55, 0.72)',
+              boxShadow: 'inset 0 0 28px rgba(0, 0, 0, 0.55), 0 16px 32px rgba(10, 18, 36, 0.32)',
+              zIndex: 1,
+            }}
+          />
+
+          {/* 2. Embossed Cotton Invitation Card Rising Out of the Velvet Box */}
+          <motion.div
+            initial={{ y: 12, scale: 0.93 }}
+            animate={
+              stage === 'opening'
+                ? { y: -118, scale: 1.03 }
+                : { y: 12, scale: 0.93 }
+            }
+            transition={{ duration: 0.92, delay: 0.42, ease: [0.16, 1, 0.3, 1] }}
+            style={{
+              position: 'absolute',
+              inset: '28px 24px 18px 24px',
+              borderRadius: '10px',
+              backgroundColor: '#FFFDF9',
+              backgroundImage: `url('/assets/envelope/paper-cotton-ivory.jpg')`,
+              backgroundSize: 'cover',
+              border: '1.5px solid rgba(194, 162, 110, 0.85)',
+              boxShadow: '0 14px 30px rgba(10, 18, 36, 0.28)',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '1.5rem 1.25rem',
+              textAlign: 'center',
+              willChange: 'transform',
+              zIndex: 3,
+            }}
+          >
+            <div
+              style={{
+                position: 'absolute',
+                inset: '10px',
+                border: '1px solid rgba(194, 162, 110, 0.6)',
+                borderRadius: '6px',
+                pointerEvents: 'none',
+              }}
+            />
+            {showBismillah && (
+              <div
+                dir="rtl"
+                style={{
+                  fontFamily: "'Aref Ruqaa', 'Amiri', serif",
+                  fontSize: '0.96rem',
+                  color: '#9A7B48',
+                  marginBottom: '0.35rem',
+                }}
+              >
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+              </div>
+            )}
+            <span
+              style={{
+                fontSize: '0.64rem',
+                textTransform: 'uppercase',
+                letterSpacing: '0.18em',
+                color: '#5A687E',
+                marginBottom: '0.35rem',
+              }}
+            >
+              {familyLine || 'COFFRET D’INVITATION'}
+            </span>
+            <h2
+              style={{
+                fontFamily: 'var(--tpl-font-heading, serif)',
+                fontSize: '1.9rem',
+                color: '#14284B',
+                marginBottom: '0.35rem',
+              }}
+            >
+              {primaryTitle}
+            </h2>
+            {dateCityLine && (
+              <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#9A7B48' }}>
+                {dateCityLine}
+              </span>
+            )}
+          </motion.div>
+
+          {/* 3. 3D Hinged Rigid Luxury Box Lid (Flips Upward in 3D!) */}
+          <motion.div
+            initial={{ rotateX: 0 }}
+            animate={
+              stage === 'opening'
+                ? { rotateX: 126, opacity: 0.14 }
+                : { rotateX: 0, opacity: 1 }
+            }
+            transition={{ duration: 0.88, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              position: 'absolute',
+              inset: '4px 0 8px 0',
+              borderRadius: '16px',
+              backgroundImage: `linear-gradient(145deg, ${boxBaseColor}E6 0%, rgba(10, 18, 36, 0.72) 100%), url('/assets/envelope/velvet-royal-navy.jpg')`,
+              backgroundSize: 'cover',
+              border: '2px solid rgba(218, 185, 118, 0.85)',
+              boxShadow: 'inset 0 2px 14px rgba(255,248,230,0.22), 0 12px 26px rgba(10, 18, 36, 0.34)',
+              transformOrigin: 'top center',
+              transformStyle: 'preserve-3d',
+              willChange: 'transform, opacity',
+              backfaceVisibility: 'hidden',
+              zIndex: 7,
+              overflow: 'hidden',
+              pointerEvents: 'none',
+            }}
+          >
+            {/* Double Embossed Gold Filigree Lid Frame + Corner Ornaments */}
+            <svg
+              viewBox="0 0 372 418"
+              preserveAspectRatio="none"
+              style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
+              aria-hidden="true"
+            >
+              <rect
+                x="14"
+                y="14"
+                width="344"
+                height="390"
+                rx="10"
+                fill="none"
+                stroke="rgba(229, 199, 134, 0.78)"
+                strokeWidth="1.4"
+              />
+              <rect
+                x="22"
+                y="22"
+                width="328"
+                height="374"
+                rx="7"
+                fill="none"
+                stroke="rgba(229, 199, 134, 0.42)"
+                strokeWidth="0.9"
+                strokeDasharray="4 4"
+              />
+              {/* 4 Corner Diamonds */}
+              <circle cx="22" cy="22" r="3" fill="#E5C786" />
+              <circle cx="350" cy="22" r="3" fill="#E5C786" />
+              <circle cx="22" cy="396" r="3" fill="#E5C786" />
+              <circle cx="350" cy="396" r="3" fill="#E5C786" />
+            </svg>
+
+            {/* Vertical Satin Gold Cross-Ribbon */}
+            <div
+              style={{
+                position: 'absolute',
+                top: 0,
+                bottom: 0,
+                left: '50%',
+                width: '26px',
+                transform: 'translateX(-50%)',
+                background:
+                  'linear-gradient(90deg, #9A7538 0%, #F5E5C4 42%, #C9A66B 65%, #7C5C28 100%)',
+                boxShadow: '0 0 14px rgba(0,0,0,0.35)',
+              }}
+            />
+
+            {/* Horizontal Satin Gold Cross-Ribbon */}
+            <div
+              style={{
+                position: 'absolute',
+                left: 0,
+                right: 0,
+                top: '50%',
+                height: '26px',
+                transform: 'translateY(-50%)',
+                background:
+                  'linear-gradient(180deg, #F5E5C4 0%, #C9A66B 48%, #7C5C28 100%)',
+                boxShadow: '0 6px 14px rgba(0,0,0,0.32)',
+              }}
+            />
+          </motion.div>
+
+          {/* Sculpted 3D Silk Bow on Crossed Ribbons */}
+          {renderSilkBow('50%')}
+
+          {/* Central Wax Seal on Box Lid */}
+          <div
+            style={{
+              position: 'absolute',
+              top: '50%',
+              left: '50%',
+              transform: 'translate(-50%, -50%)',
+              zIndex: 14,
+            }}
+          >
+            {renderWaxSeal(86, 14)}
+          </div>
+        </motion.div>
+      </div>
+    );
+  }
+
+  /* =========================================================================
+     VARIANT 7 (NEW WOAH): 3D ORIENTAL MASHRABIYA GOLDEN PALACE ARCHWAY
+     Laser-cut geometric gold lattice doors swinging open in 3D over sunlit card
+     ========================================================================= */
+  if (type === 'oriental-mashrabiya-arch') {
+    const latticeBg = isLightEnvelope ? '#14284B' : envelopeColor;
+    const renderMashrabiyaSvg = (side: 'left' | 'right') => (
+      <svg
+        viewBox="0 0 186 474"
+        preserveAspectRatio="none"
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
+        aria-hidden="true"
+      >
+        <defs>
+          <pattern
+            id={`mashPattern-${side}`}
+            width="44"
+            height="44"
+            patternUnits="userSpaceOnUse"
+          >
+            {/* Andalusian 8-Point Star & Octagon Gold Lattice */}
+            <path
+              d="M22 2 L28 14 L42 14 L31 22 L35 36 L22 28 L9 36 L13 22 L2 14 L16 14 Z"
+              fill="none"
+              stroke="rgba(232, 198, 128, 0.72)"
+              strokeWidth="1.15"
+            />
+            <polygon
+              points="22,8 36,22 22,36 8,22"
+              fill="none"
+              stroke="rgba(245, 224, 174, 0.52)"
+              strokeWidth="0.9"
+            />
+            <circle cx="22" cy="22" r="3.2" fill="rgba(232, 198, 128, 0.65)" />
+            <path
+              d="M0 0 L44 44 M44 0 L0 44"
+              stroke="rgba(212, 175, 55, 0.22)"
+              strokeWidth="0.7"
+            />
+          </pattern>
+        </defs>
+        <rect width="186" height="474" fill={`url(#mashPattern-${side})`} />
+        {/* Inner Arch Gold Molding */}
+        <rect
+          x="8"
+          y="8"
+          width="170"
+          height="458"
+          rx="6"
+          fill="none"
+          stroke="rgba(235, 206, 142, 0.8)"
+          strokeWidth="1.6"
+        />
+      </svg>
+    );
+
+    return (
+      <div
+        onPointerMove={handlePointerMove}
+        onPointerEnter={() => setIsHovered(true)}
+        onPointerLeave={handlePointerLeave}
+        style={{
+          position: 'relative',
+          width: '100%',
+          maxWidth: '374px',
+          height: '478px',
+          perspective: '1850px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        {/* Ground Shadow (Zero CSS filter blur) */}
+        <motion.div
+          animate={{
+            scale: stage === 'opening' ? 1.12 : isHovered ? 1.04 : 1,
+            opacity: stage === 'opening' ? 0.18 : 0.54,
+          }}
+          style={{
+            position: 'absolute',
+            bottom: '-22px',
+            left: '6%',
+            right: '6%',
+            height: '38px',
+            borderRadius: '50%',
+            background:
+              'radial-gradient(ellipse, rgba(15, 31, 61, 0.34) 0%, rgba(15, 31, 61, 0.1) 48%, transparent 72%)',
+            willChange: 'transform, opacity',
+            pointerEvents: 'none',
+          }}
+        />
+
+        <motion.div
+          onClick={onOpen}
+          style={{
+            position: 'relative',
+            width: '100%',
+            height: '100%',
+            transformStyle: 'preserve-3d',
+            rotateX: activeRotateX,
+            rotateY: activeRotateY,
+            cursor: stage === 'sealed' ? 'pointer' : 'default',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          {/* Sunlit Inner Palace Invitation Card */}
+          <motion.div
+            animate={
+              stage === 'opening'
+                ? { scale: 1.06, opacity: 1 }
+                : { scale: 0.93, opacity: 0.45 }
+            }
+            transition={{ duration: 0.95, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            style={{
+              position: 'absolute',
+              inset: '12px',
+              borderRadius: '182px 182px 14px 14px',
+              backgroundColor: '#FFFDF9',
+              backgroundImage: `url('/assets/envelope/paper-cotton-ivory.jpg')`,
+              backgroundSize: 'cover',
+              border: '2px solid #D4AF37',
+              boxShadow: '0 14px 28px rgba(15, 31, 61, 0.24)',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '1.6rem',
+              textAlign: 'center',
+              willChange: 'transform, opacity',
+              zIndex: 2,
+            }}
+          >
+            <div style={{ color: '#B89355', fontSize: '1.35rem', marginBottom: '0.35rem' }}>✦</div>
+            {showBismillah && (
+              <div
+                dir="rtl"
+                style={{
+                  fontFamily: "'Aref Ruqaa', 'Amiri', serif",
+                  fontSize: '0.96rem',
+                  color: '#9A7B48',
+                  marginBottom: '0.35rem',
+                }}
+              >
+                بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+              </div>
+            )}
+            {familyLine && (
+              <span
+                style={{
+                  fontSize: '0.66rem',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.16em',
+                  color: '#5A687E',
+                  marginBottom: '0.35rem',
+                }}
+              >
+                {familyLine}
+              </span>
+            )}
+            <h2
+              style={{
+                fontFamily: 'var(--tpl-font-heading, serif)',
+                fontSize: '1.95rem',
+                color: '#14284B',
+                marginBottom: '0.35rem',
+              }}
+            >
+              {primaryTitle}
+            </h2>
+            {dateCityLine && (
+              <span style={{ fontSize: '0.76rem', fontWeight: 600, color: '#9A7B48' }}>
+                {dateCityLine}
+              </span>
+            )}
+          </motion.div>
+
+          {/* Left 3D Golden Mashrabiya Lattice Door */}
+          <motion.div
+            animate={
+              stage === 'opening'
+                ? { rotateY: -126, opacity: 0.1 }
+                : { rotateY: 0, opacity: 1 }
+            }
+            transition={{ duration: 1.05, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              position: 'absolute',
+              inset: '0 50% 0 0',
+              borderRadius: '187px 0 0 16px',
+              background: `linear-gradient(155deg, ${latticeBg}F2 0%, rgba(10, 16, 30, 0.94) 100%)`,
+              border: '2.5px solid #DFBD78',
+              borderRight: '1.5px solid rgba(223, 189, 120, 0.9)',
+              transformOrigin: 'left center',
+              boxShadow: 'inset -10px 0 22px rgba(0, 0, 0, 0.45)',
+              willChange: 'transform, opacity',
+              backfaceVisibility: 'hidden',
+              overflow: 'hidden',
+              zIndex: 6,
+            }}
+          >
+            {renderMashrabiyaSvg('left')}
+          </motion.div>
+
+          {/* Right 3D Golden Mashrabiya Lattice Door */}
+          <motion.div
+            animate={
+              stage === 'opening'
+                ? { rotateY: 126, opacity: 0.1 }
+                : { rotateY: 0, opacity: 1 }
+            }
+            transition={{ duration: 1.05, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              position: 'absolute',
+              inset: '0 0 0 50%',
+              borderRadius: '0 187px 16px 0',
+              background: `linear-gradient(205deg, ${latticeBg}F2 0%, rgba(10, 16, 30, 0.94) 100%)`,
+              border: '2.5px solid #DFBD78',
+              borderLeft: '1.5px solid rgba(223, 189, 120, 0.9)',
+              transformOrigin: 'right center',
+              boxShadow: 'inset 10px 0 22px rgba(0, 0, 0, 0.45)',
+              willChange: 'transform, opacity',
+              backfaceVisibility: 'hidden',
+              overflow: 'hidden',
+              zIndex: 6,
+            }}
+          >
+            {renderMashrabiyaSvg('right')}
+          </motion.div>
+
+          {/* Central Wax Seal Medallion */}
+          {renderWaxSeal(92, 14)}
+        </motion.div>
+      </div>
+    );
+  }
+
+  /* =========================================================================
      VARIANT 5: CINEMA-GRADE 3D PHOTOREALISTIC COTTON ENVELOPE (ROUNDED EURO-FLAP)
-     Real cotton fiber texture across all colors + curved Euro-flap + stacked edge depth
+     Real cotton fiber texture across all colors + curved Euro-flap + gold couture filigree
      ========================================================================= */
   const paperLayerBg = isLightEnvelope
     ? `url('/assets/envelope/paper-cotton-ivory.jpg')`
@@ -1346,7 +1849,7 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
             }}
           />
 
-          {/* Metallic Gold Edge Crease Highlights */}
+          {/* Metallic Gold Edge Crease Highlights + Couture Double Frame + Realistic Flap Shadow */}
           <svg
             viewBox="0 0 422 300"
             preserveAspectRatio="none"
@@ -1357,17 +1860,44 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               height: '100%',
             }}
           >
+            {/* Outer Couture Gold Hairline Frame */}
+            <rect
+              x="7"
+              y="7"
+              width="408"
+              height="286"
+              rx="5"
+              fill="none"
+              stroke={isLightEnvelope ? 'rgba(182, 150, 96, 0.42)' : 'rgba(229, 199, 134, 0.55)'}
+              strokeWidth="1.15"
+            />
+            {/* Soft 3D Cast Shadow Beneath Closed Euro-Flap */}
+            <path
+              d="M0 4 L190 184 Q211 198 232 184 L422 4"
+              fill="none"
+              stroke="rgba(0, 0, 0, 0.38)"
+              strokeWidth="10"
+              strokeLinecap="round"
+            />
             <path
               d="M0 0 L211 156 L422 0"
               fill="none"
-              stroke={isLightEnvelope ? 'rgba(154, 123, 72, 0.24)' : 'rgba(232, 212, 176, 0.35)'}
-              strokeWidth="1.2"
+              stroke={isLightEnvelope ? 'rgba(154, 123, 72, 0.3)' : 'rgba(232, 212, 176, 0.45)'}
+              strokeWidth="1.25"
             />
             <path
               d="M0 300 L211 135 L422 300"
               fill="none"
-              stroke={isLightEnvelope ? 'rgba(154, 123, 72, 0.34)' : 'rgba(232, 212, 176, 0.45)'}
-              strokeWidth="1.2"
+              stroke={isLightEnvelope ? 'rgba(154, 123, 72, 0.38)' : 'rgba(232, 212, 176, 0.52)'}
+              strokeWidth="1.25"
+            />
+            {/* Delicate Gold Corner Filigree Flourishes (Bottom Left & Bottom Right) */}
+            <path
+              d="M16 266 V284 H34 M406 266 V284 H388"
+              fill="none"
+              stroke={isLightEnvelope ? 'rgba(182, 150, 96, 0.65)' : 'rgba(232, 200, 136, 0.8)'}
+              strokeWidth="1.4"
+              strokeLinecap="round"
             />
           </svg>
         </div>
@@ -1398,7 +1928,7 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
             pointerEvents: 'none',
           }}
         >
-          {/* Front Side of Curved Euro-Flap */}
+          {/* Front Side of Curved Euro-Flap (Rich Satin Lighting on Dark & Light Colors) */}
           <div
             style={{
               position: 'absolute',
@@ -1406,13 +1936,13 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
               backgroundColor: isLightEnvelope ? '#F6F0E5' : envelopeColor,
               backgroundImage: isLightEnvelope
                 ? `linear-gradient(180deg, rgba(255,253,249,0.58) 0%, rgba(224,209,187,0.42) 100%), url('/assets/envelope/paper-cotton-ivory.jpg')`
-                : `linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(0,0,0,0.2) 100%)`,
+                : `linear-gradient(160deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.04) 48%, rgba(0,0,0,0.28) 100%)`,
               backgroundSize: 'cover',
               clipPath: 'polygon(0 0, 100% 0, 56% 96%, 50% 100%, 44% 96%)',
               backfaceVisibility: 'hidden',
             }}
           />
-          {/* Subtle Gold Foil V-Trim on Euro-Flap */}
+          {/* Double Gold Foil Couture V-Trim + Botanical Laurel Accent on Euro-Flap */}
           <svg
             viewBox="0 0 422 192"
             preserveAspectRatio="none"
@@ -1427,8 +1957,29 @@ export const LuxuryEnvelope3D: React.FC<LuxuryEnvelope3DProps> = React.memo(({
             <path
               d="M8 2 L190 176 Q211 190 232 176 L414 2"
               fill="none"
-              stroke="rgba(212, 175, 55, 0.58)"
-              strokeWidth="1.25"
+              stroke="rgba(229, 196, 128, 0.82)"
+              strokeWidth="1.6"
+            />
+            <path
+              d="M20 2 L194 166 Q211 178 228 166 L402 2"
+              fill="none"
+              stroke="rgba(229, 196, 128, 0.36)"
+              strokeWidth="0.9"
+            />
+            {/* Delicate Gold Laurel Sprigs Flanking Wax Seal */}
+            <path
+              d="M148 136 Q168 148 186 154 M156 142 Q162 134 168 136 M168 148 Q174 140 180 142"
+              fill="none"
+              stroke="rgba(229, 196, 128, 0.72)"
+              strokeWidth="1.15"
+              strokeLinecap="round"
+            />
+            <path
+              d="M274 136 Q254 148 236 154 M266 142 Q260 134 254 136 M254 148 Q248 140 242 142"
+              fill="none"
+              stroke="rgba(229, 196, 128, 0.72)"
+              strokeWidth="1.15"
+              strokeLinecap="round"
             />
           </svg>
           {/* Reverse Inner Liner of Euro-Flap (Upward-Pointing Rounded Triangle △) */}

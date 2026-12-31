@@ -449,10 +449,10 @@ export const HybridStudio: React.FC = () => {
             style={
               savedFeedback
                 ? {
-                    borderColor: '#1F5C42',
-                    background: 'var(--status-confirmed-bg)',
-                    color: 'var(--status-confirmed-ink)',
-                  }
+                  borderColor: '#1F5C42',
+                  background: 'var(--status-confirmed-bg)',
+                  color: 'var(--status-confirmed-ink)',
+                }
                 : undefined
             }
           >
@@ -546,44 +546,44 @@ export const HybridStudio: React.FC = () => {
 
           {/* 1. Couple & Monogram */}
           <div className="studio-card">
-                <button
-                  type="button"
-                  onClick={() => setOpenQuickStep(openQuickStep === 1 ? 0 : 1)}
-                  style={{
-                    width: '100%',
-                    background: 'none',
-                    border: 'none',
-                    padding: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    cursor: 'pointer',
-                    marginBottom: openQuickStep === 1 ? '0.8rem' : 0,
-                  }}
-                >
-                  <div style={{ textAlign: 'start' }}>
-                    <h3 style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--ink-charcoal)' }}>
-                      {eventFieldLabels.step1Title}
-                    </h3>
-                    <span style={{ fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
-                      {project.coupleOrHostNames.partner1}
-                      {project.coupleOrHostNames.partner2
-                        ? `${isSoloEvent ? ' — ' : ' & '}${project.coupleOrHostNames.partner2}`
-                        : ''}{' '}
-                      • {project.coupleOrHostNames.monogramInitials}
-                    </span>
-                  </div>
-                  <ChevronDown
-                    size={16}
-                    color="#9A7B48"
-                    style={{
-                      transform: openQuickStep === 1 ? 'rotate(180deg)' : 'rotate(0deg)',
-                      transition: 'transform 0.22s ease',
-                    }}
-                  />
-                </button>
-                {openQuickStep === 1 && (
-                  <>
+            <button
+              type="button"
+              onClick={() => setOpenQuickStep(openQuickStep === 1 ? 0 : 1)}
+              style={{
+                width: '100%',
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                cursor: 'pointer',
+                marginBottom: openQuickStep === 1 ? '0.8rem' : 0,
+              }}
+            >
+              <div style={{ textAlign: 'start' }}>
+                <h3 style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--ink-charcoal)' }}>
+                  {eventFieldLabels.step1Title}
+                </h3>
+                <span style={{ fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
+                  {project.coupleOrHostNames.partner1}
+                  {project.coupleOrHostNames.partner2
+                    ? `${isSoloEvent ? ' — ' : ' & '}${project.coupleOrHostNames.partner2}`
+                    : ''}{' '}
+                  • {project.coupleOrHostNames.monogramInitials}
+                </span>
+              </div>
+              <ChevronDown
+                size={16}
+                color="#9A7B48"
+                style={{
+                  transform: openQuickStep === 1 ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.22s ease',
+                }}
+              />
+            </button>
+            {openQuickStep === 1 && (
+              <>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem' }}>
                   <div>
                     <label className="form-label">{eventFieldLabels.p1Label}</label>
@@ -656,63 +656,63 @@ export const HybridStudio: React.FC = () => {
                     }
                   />
                 </div>
-                  </>
-                )}
-              </div>
+              </>
+            )}
+          </div>
 
-              {/* 2. Multilingual Content (FR / AR / EN) */}
-              <div className="studio-card">
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    marginBottom: openQuickStep === 2 ? '0.75rem' : 0,
-                    cursor: 'pointer',
-                  }}
-                  onClick={() => setOpenQuickStep(openQuickStep === 2 ? 0 : 2)}
-                >
-                  <div>
-                    <h3 style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--ink-charcoal)' }}>
-                      {eventFieldLabels.step2Title}
-                    </h3>
-                    <span style={{ fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
-                      {eventFieldLabels.step2Sub}
-                    </span>
-                  </div>
-                  <ChevronDown
-                    size={16}
-                    color="#9A7B48"
-                    style={{
-                      transform: openQuickStep === 2 ? 'rotate(180deg)' : 'rotate(0deg)',
-                      transition: 'transform 0.22s ease',
-                    }}
-                  />
+          {/* 2. Multilingual Content (FR / AR / EN) */}
+          <div className="studio-card">
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                marginBottom: openQuickStep === 2 ? '0.75rem' : 0,
+                cursor: 'pointer',
+              }}
+              onClick={() => setOpenQuickStep(openQuickStep === 2 ? 0 : 2)}
+            >
+              <div>
+                <h3 style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--ink-charcoal)' }}>
+                  {eventFieldLabels.step2Title}
+                </h3>
+                <span style={{ fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
+                  {eventFieldLabels.step2Sub}
+                </span>
+              </div>
+              <ChevronDown
+                size={16}
+                color="#9A7B48"
+                style={{
+                  transform: openQuickStep === 2 ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.22s ease',
+                }}
+              />
+            </div>
+            {openQuickStep === 2 && (
+              <>
+                <div style={{ display: 'flex', gap: '0.25rem', marginBottom: '0.7rem' }}>
+                  {(['fr', 'ar', 'en'] as SupportedLocale[]).map((l) => (
+                    <button
+                      key={l}
+                      type="button"
+                      onClick={() => setEditLang(l)}
+                      style={{
+                        padding: '0.22rem 0.55rem',
+                        borderRadius: '6px',
+                        border: '1px solid var(--surface-champagne)',
+                        background:
+                          editLang === l ? 'var(--brand-gold-primary)' : 'var(--surface-ivory)',
+                        color: editLang === l ? '#1C1A17' : 'var(--ink-charcoal)',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {l === 'ar' ? 'عربي' : l.toUpperCase()}
+                    </button>
+                  ))}
                 </div>
-                {openQuickStep === 2 && (
-                  <>
-                  <div style={{ display: 'flex', gap: '0.25rem', marginBottom: '0.7rem' }}>
-                    {(['fr', 'ar', 'en'] as SupportedLocale[]).map((l) => (
-                      <button
-                        key={l}
-                        type="button"
-                        onClick={() => setEditLang(l)}
-                        style={{
-                          padding: '0.22rem 0.55rem',
-                          borderRadius: '6px',
-                          border: '1px solid var(--surface-champagne)',
-                          background:
-                            editLang === l ? 'var(--brand-gold-primary)' : 'var(--surface-ivory)',
-                          color: editLang === l ? '#1C1A17' : 'var(--ink-charcoal)',
-                          fontSize: '0.72rem',
-                          fontWeight: 700,
-                          cursor: 'pointer',
-                        }}
-                      >
-                        {l === 'ar' ? 'عربي' : l.toUpperCase()}
-                      </button>
-                    ))}
-                  </div>
 
                 <div dir={editLang === 'ar' ? 'rtl' : 'ltr'}>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem' }}>
@@ -798,41 +798,41 @@ export const HybridStudio: React.FC = () => {
                     />
                   </div>
                 </div>
-                  </>
-                )}
-              </div>
+              </>
+            )}
+          </div>
 
-              {/* 3. Multi-Event Schedule Manager */}
-              <div className="studio-card">
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    marginBottom: openQuickStep === 3 ? '0.75rem' : 0,
-                    cursor: 'pointer',
-                  }}
-                  onClick={() => setOpenQuickStep(openQuickStep === 3 ? 0 : 3)}
-                >
-                  <div>
-                    <h3 style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--ink-charcoal)' }}>
-                      3. Date, Lieu &amp; Programme ({project.subEvents.length})
-                    </h3>
-                    <span style={{ fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
-                      Horaires, salles, Google Maps &amp; Waze
-                    </span>
-                  </div>
-                  <ChevronDown
-                    size={16}
-                    color="#9A7B48"
-                    style={{
-                      transform: openQuickStep === 3 ? 'rotate(180deg)' : 'rotate(0deg)',
-                      transition: 'transform 0.22s ease',
-                    }}
-                  />
-                </div>
-                {openQuickStep === 3 && (
-                  <>
+          {/* 3. Multi-Event Schedule Manager */}
+          <div className="studio-card">
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                marginBottom: openQuickStep === 3 ? '0.75rem' : 0,
+                cursor: 'pointer',
+              }}
+              onClick={() => setOpenQuickStep(openQuickStep === 3 ? 0 : 3)}
+            >
+              <div>
+                <h3 style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--ink-charcoal)' }}>
+                  3. Date, Lieu &amp; Programme ({project.subEvents.length})
+                </h3>
+                <span style={{ fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
+                  Horaires, salles, Google Maps &amp; Waze
+                </span>
+              </div>
+              <ChevronDown
+                size={16}
+                color="#9A7B48"
+                style={{
+                  transform: openQuickStep === 3 ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.22s ease',
+                }}
+              />
+            </div>
+            {openQuickStep === 3 && (
+              <>
                 <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '0.6rem' }}>
                   <button
                     type="button"
@@ -1052,46 +1052,46 @@ export const HybridStudio: React.FC = () => {
                     </div>
                   ))}
                 </div>
-                  </>
-                )}
-              </div>
+              </>
+            )}
+          </div>
 
-              {/* 4. Music & Cover Photo */}
-              <div className="studio-card">
-                <button
-                  type="button"
-                  onClick={() => setOpenQuickStep(openQuickStep === 4 ? 0 : 4)}
-                  style={{
-                    width: '100%',
-                    background: 'none',
-                    border: 'none',
-                    padding: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    cursor: 'pointer',
-                    marginBottom: openQuickStep === 4 ? '0.8rem' : 0,
-                  }}
-                >
-                  <div style={{ textAlign: 'start' }}>
-                    <h3 style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--ink-charcoal)' }}>
-                      4. Photo &amp; Musique d’Ouverture
-                    </h3>
-                    <span style={{ fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
-                      Importez votre photo &amp; choisissez la mélodie
-                    </span>
-                  </div>
-                  <ChevronDown
-                    size={16}
-                    color="#9A7B48"
-                    style={{
-                      transform: openQuickStep === 4 ? 'rotate(180deg)' : 'rotate(0deg)',
-                      transition: 'transform 0.22s ease',
-                    }}
-                  />
-                </button>
-                {openQuickStep === 4 && (
-                  <>
+          {/* 4. Music & Cover Photo */}
+          <div className="studio-card">
+            <button
+              type="button"
+              onClick={() => setOpenQuickStep(openQuickStep === 4 ? 0 : 4)}
+              style={{
+                width: '100%',
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                cursor: 'pointer',
+                marginBottom: openQuickStep === 4 ? '0.8rem' : 0,
+              }}
+            >
+              <div style={{ textAlign: 'start' }}>
+                <h3 style={{ fontSize: '0.94rem', fontWeight: 700, color: 'var(--ink-charcoal)' }}>
+                  4. Photo &amp; Musique d’Ouverture
+                </h3>
+                <span style={{ fontSize: '0.73rem', color: 'var(--ink-muted)' }}>
+                  Importez votre photo &amp; choisissez la mélodie
+                </span>
+              </div>
+              <ChevronDown
+                size={16}
+                color="#9A7B48"
+                style={{
+                  transform: openQuickStep === 4 ? 'rotate(180deg)' : 'rotate(0deg)',
+                  transition: 'transform 0.22s ease',
+                }}
+              />
+            </button>
+            {openQuickStep === 4 && (
+              <>
                 {/* Music Selector + Play/Mute + Custom MP3 Upload */}
                 <div
                   style={{
@@ -1167,10 +1167,10 @@ export const HybridStudio: React.FC = () => {
                     {!AVAILABLE_AUDIO_TRACKS.some(
                       (t) => t.id === project.designOverrides.audioUrl
                     ) && (
-                      <option value="custom">
-                        🎵 Audio personnalisé {customAudioName ? `(${customAudioName})` : ''}
-                      </option>
-                    )}
+                        <option value="custom">
+                          🎵 Audio personnalisé {customAudioName ? `(${customAudioName})` : ''}
+                        </option>
+                      )}
                   </select>
 
                   <div style={{ marginTop: '0.6rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
@@ -1371,128 +1371,128 @@ export const HybridStudio: React.FC = () => {
                     }
                   />
                 </div>
-                  </>
-                )}
-              </div>
+              </>
+            )}
+          </div>
 
-              {/* 5. Optional Wedding Gift / RIB / Honeymoon Fund */}
-              <div
+          {/* 5. Optional Wedding Gift / RIB / Honeymoon Fund */}
+          <div
+            style={{
+              background: 'var(--surface-white)',
+              border: '1px solid var(--surface-champagne)',
+              borderRadius: 'var(--radius-md)',
+              padding: '1.1rem',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                marginBottom: project.giftRegistry?.enabled ? '0.8rem' : 0,
+              }}
+            >
+              <h3 style={{ fontSize: '0.94rem', fontWeight: 700 }}>
+                5. Cadeau de Mariage / RIB (Optionnel)
+              </h3>
+              <label
                 style={{
-                  background: 'var(--surface-white)',
-                  border: '1px solid var(--surface-champagne)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '1.1rem',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  fontSize: '0.78rem',
+                  fontWeight: 600,
+                  color: 'var(--brand-gold-deep)',
+                  cursor: 'pointer',
                 }}
               >
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    marginBottom: project.giftRegistry?.enabled ? '0.8rem' : 0,
-                  }}
-                >
-                  <h3 style={{ fontSize: '0.94rem', fontWeight: 700 }}>
-                    5. Cadeau de Mariage / RIB (Optionnel)
-                  </h3>
-                  <label
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.4rem',
-                      fontSize: '0.78rem',
-                      fontWeight: 600,
-                      color: 'var(--brand-gold-deep)',
-                      cursor: 'pointer',
-                    }}
-                  >
+                <input
+                  type="checkbox"
+                  checked={Boolean(project.giftRegistry?.enabled)}
+                  onChange={(e) =>
+                    updateProject((d) => {
+                      if (!d.giftRegistry) {
+                        d.giftRegistry = {
+                          enabled: e.target.checked,
+                          titleI18n: {
+                            fr: 'Liste de Mariage & Voyage de Noces',
+                            ar: 'هدية الزفاف وشهر العسل',
+                          },
+                          messageI18n: {
+                            fr: 'Votre présence est notre plus beau cadeau. Pour contribuer à notre voyage de noces :',
+                            ar: 'حضوركم معنا هو أجمل هدية. لمن يرغب في المساهمة في رحلة شهر العسل:',
+                          },
+                          accountHolder: `${d.coupleOrHostNames.partner1} & ${d.coupleOrHostNames.partner2 || ''}`.trim(),
+                          bankName: 'BIAT Tunisie / IBAN',
+                          ribOrIban: 'TN59 0800 1000 1234 5678 9012',
+                          externalListUrl: '',
+                        };
+                      } else {
+                        d.giftRegistry.enabled = e.target.checked;
+                      }
+                    })
+                  }
+                />
+                Afficher
+              </label>
+            </div>
+
+            {project.giftRegistry?.enabled && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                <div>
+                  <label className="form-label">Titulaire du compte</label>
+                  <input
+                    className="form-control"
+                    value={project.giftRegistry.accountHolder || ''}
+                    onChange={(e) =>
+                      updateProject((d) => {
+                        if (d.giftRegistry) d.giftRegistry.accountHolder = e.target.value;
+                      })
+                    }
+                  />
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.55rem' }}>
+                  <div>
+                    <label className="form-label">Banque</label>
                     <input
-                      type="checkbox"
-                      checked={Boolean(project.giftRegistry?.enabled)}
+                      className="form-control"
+                      value={project.giftRegistry.bankName || ''}
                       onChange={(e) =>
                         updateProject((d) => {
-                          if (!d.giftRegistry) {
-                            d.giftRegistry = {
-                              enabled: e.target.checked,
-                              titleI18n: {
-                                fr: 'Liste de Mariage & Voyage de Noces',
-                                ar: 'هدية الزفاف وشهر العسل',
-                              },
-                              messageI18n: {
-                                fr: 'Votre présence est notre plus beau cadeau. Pour contribuer à notre voyage de noces :',
-                                ar: 'حضوركم معنا هو أجمل هدية. لمن يرغب في المساهمة في رحلة شهر العسل:',
-                              },
-                              accountHolder: `${d.coupleOrHostNames.partner1} & ${d.coupleOrHostNames.partner2 || ''}`.trim(),
-                              bankName: 'BIAT Tunisie / IBAN',
-                              ribOrIban: 'TN59 0800 1000 1234 5678 9012',
-                              externalListUrl: '',
-                            };
-                          } else {
-                            d.giftRegistry.enabled = e.target.checked;
-                          }
+                          if (d.giftRegistry) d.giftRegistry.bankName = e.target.value;
                         })
                       }
                     />
-                    Afficher
-                  </label>
-                </div>
-
-                {project.giftRegistry?.enabled && (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                    <div>
-                      <label className="form-label">Titulaire du compte</label>
-                      <input
-                        className="form-control"
-                        value={project.giftRegistry.accountHolder || ''}
-                        onChange={(e) =>
-                          updateProject((d) => {
-                            if (d.giftRegistry) d.giftRegistry.accountHolder = e.target.value;
-                          })
-                        }
-                      />
-                    </div>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.55rem' }}>
-                      <div>
-                        <label className="form-label">Banque</label>
-                        <input
-                          className="form-control"
-                          value={project.giftRegistry.bankName || ''}
-                          onChange={(e) =>
-                            updateProject((d) => {
-                              if (d.giftRegistry) d.giftRegistry.bankName = e.target.value;
-                            })
-                          }
-                        />
-                      </div>
-                      <div>
-                        <label className="form-label">RIB / IBAN</label>
-                        <input
-                          className="form-control"
-                          value={project.giftRegistry.ribOrIban || ''}
-                          onChange={(e) =>
-                            updateProject((d) => {
-                              if (d.giftRegistry) d.giftRegistry.ribOrIban = e.target.value;
-                            })
-                          }
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <label className="form-label">Lien Cagnotte / Liste externe (Optionnel)</label>
-                      <input
-                        className="form-control"
-                        placeholder="https://..."
-                        value={project.giftRegistry.externalListUrl || ''}
-                        onChange={(e) =>
-                          updateProject((d) => {
-                            if (d.giftRegistry) d.giftRegistry.externalListUrl = e.target.value;
-                          })
-                        }
-                      />
-                    </div>
                   </div>
-                )}
+                  <div>
+                    <label className="form-label">RIB / IBAN</label>
+                    <input
+                      className="form-control"
+                      value={project.giftRegistry.ribOrIban || ''}
+                      onChange={(e) =>
+                        updateProject((d) => {
+                          if (d.giftRegistry) d.giftRegistry.ribOrIban = e.target.value;
+                        })
+                      }
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="form-label">Lien Cagnotte / Liste externe (Optionnel)</label>
+                  <input
+                    className="form-control"
+                    placeholder="https://..."
+                    value={project.giftRegistry.externalListUrl || ''}
+                    onChange={(e) =>
+                      updateProject((d) => {
+                        if (d.giftRegistry) d.giftRegistry.externalListUrl = e.target.value;
+                      })
+                    }
+                  />
+                </div>
               </div>
+            )}
+          </div>
         </aside>
 
         {/* RIGHT PANEL: STYLE, 3D ENVELOPE & COUTURE PALETTES */}
@@ -1507,227 +1507,169 @@ export const HybridStudio: React.FC = () => {
             </span>
           </div>
 
-              {/* 1. Universal 3D Envelope Selector FIRST so user has full control immediately */}
-              <div
-                style={{
-                  background: 'var(--surface-white)',
-                  border: '1px solid var(--surface-champagne)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '1.1rem',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.45rem' }}>
-                  <h3 style={{ fontSize: '0.94rem', fontWeight: 700, margin: 0 }}>
-                    {L('1. Modèle d’Enveloppe 3D', '1. تصميم الظرف ثلاثي الأبعاد', '1. 3D Envelope Style')}
-                  </h3>
-                </div>
-                <p style={{ fontSize: '0.74rem', color: 'var(--ink-taupe)', marginBottom: '0.75rem' }}>
-                  {L(
-                    'Associez n’importe quelle ouverture 3D avec la palette de couleurs de votre choix.',
-                    'امزج أي فتح ثلاثي الأبعاد مع لوحة الألوان التي تفضلها بحرية.',
-                    'Mix & match any 3D opening with any couture color palette.'
-                  )}
-                </p>
+          {/* 1. Universal 3D Envelope Selector FIRST so user has full control immediately */}
+          <div
+            style={{
+              background: 'var(--surface-white)',
+              border: '1px solid var(--surface-champagne)',
+              borderRadius: 'var(--radius-md)',
+              padding: '1.1rem',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.45rem' }}>
+              <h3 style={{ fontSize: '0.94rem', fontWeight: 700, margin: 0 }}>
+                {L('1. Modèle d’Enveloppe 3D', '1. تصميم الظرف ثلاثي الأبعاد', '1. 3D Envelope Style')}
+              </h3>
+            </div>
+            <p style={{ fontSize: '0.74rem', color: 'var(--ink-taupe)', marginBottom: '0.75rem' }}>
+              {L(
+                'Associez n’importe quelle ouverture 3D avec la palette de couleurs de votre choix.',
+                'امزج أي فتح ثلاثي الأبعاد مع لوحة الألوان التي تفضلها بحرية.',
+                'Mix & match any 3D opening with any couture color palette.'
+              )}
+            </p>
 
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: '1fr 1fr',
-                    gap: '0.5rem',
-                  }}
-                >
-                  {(
-                    [
-                      {
-                        type: 'classic-wax-flap',
-                        title: L('Enveloppe Coton', 'ظرف قطني كلاسيكي', 'Cotton Envelope'),
-                        sub: L('Rabat 180° & doublure or', 'فتح 180° وبطانة ذهبية', '180° flap & gold liner'),
-                      },
-                      {
-                        type: 'velvet-pocket-ribbon',
-                        title: L('Écrin Velours', 'جيب مخملي ملكي', 'Velvet Pocket'),
-                        sub: L('Ceinture dorée & carte', 'شريط ذهبي وبطاقة', 'Gold belt & rising card'),
-                      },
-                      {
-                        type: 'minimal-arch-card',
-                        title: L('Arche Calque Vellum', 'قوس شفاف فاخر', 'Frosted Vellum Arch'),
-                        sub: L('Voile givré & fil d’or', 'غلاف شفاف وخيط ذهبي', 'Frosted wrap & gold thread'),
-                      },
-                      {
-                        type: 'floral-gatefold',
-                        title: L('Portefeuille Royal', 'بوابة ملكية مطوية', 'Royal Gatefold'),
-                        sub: L('2 battants & ruban satin', 'مصراعان وشريط ساتان', '2 wings & silk bow'),
-                      },
-                      {
-                        type: 'tunisian-studded-door',
-                        title: L('Porte Sidi Bou Saïd', 'باب سيدي بوسعيد', 'Sidi Bou Saïd Door'),
-                        sub: L('Double porte cloutée 3D', 'باب تقليدي مزدوج 3D', '3D heritage double door'),
-                      },
-                    ] as { type: EnvelopeType; title: string; sub: string }[]
-                  ).map((opt) => {
-                    const activeEnvType =
-                      project.designOverrides.envelopeType || template.envelope.type;
-                    const isSelected = activeEnvType === opt.type;
-                    return (
-                      <button
-                        key={opt.type}
-                        type="button"
-                        onClick={() =>
-                          updateProject((d) => {
-                            d.designOverrides.envelopeType = opt.type;
-                          })
-                        }
-                        style={{
-                          textAlign: 'start',
-                          padding: '0.62rem 0.72rem',
-                          borderRadius: '10px',
-                          border: isSelected
-                            ? '2px solid var(--brand-gold-primary)'
-                            : '1px solid var(--surface-champagne)',
-                          background: isSelected ? 'var(--surface-alabaster)' : 'var(--surface-white)',
-                          cursor: 'pointer',
-                          transition: 'all 0.2s',
-                        }}
-                      >
-                        <div style={{ fontSize: '0.79rem', fontWeight: 700, color: 'var(--ink-charcoal)' }}>
-                          {opt.title}
-                        </div>
-                        <div style={{ fontSize: '0.67rem', color: 'var(--ink-taupe)', marginTop: '2px' }}>
-                          {opt.sub}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* 2. Enriched Universal Couture Color Palettes (10 Presets + Native Template Palettes) */}
-              <div
-                style={{
-                  background: 'var(--surface-white)',
-                  border: '1px solid var(--surface-champagne)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '1.1rem',
-                }}
-              >
-                <div
-                  style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '0.4rem',
-                    marginBottom: '0.65rem',
-                  }}
-                >
-                  <h3 style={{ fontSize: '0.94rem', fontWeight: 700, margin: 0 }}>
-                    {L('2. Palettes de Couleurs', '2. لوحات الألوان الفاخرة', '2. Couture Color Palettes')} ({COUTURE_PALETTES.length})
-                  </h3>
-                  <label
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: '1fr 1fr',
+                gap: '0.5rem',
+              }}
+            >
+              {(
+                [
+                  {
+                    type: 'classic-wax-flap',
+                    title: L('Enveloppe Coton', 'ظرف قطني كلاسيكي', 'Cotton Envelope'),
+                    sub: L('Rabat 180° & doublure or', 'فتح 180° وبطانة ذهبية', '180° flap & gold liner'),
+                  },
+                  {
+                    type: 'velvet-pocket-ribbon',
+                    title: L('Écrin Velours', 'جيب مخملي ملكي', 'Velvet Pocket'),
+                    sub: L('Ceinture dorée & carte', 'شريط ذهبي وبطاقة', 'Gold belt & rising card'),
+                  },
+                  {
+                    type: 'minimal-arch-card',
+                    title: L('Arche Calque Vellum', 'قوس شفاف فاخر', 'Frosted Vellum Arch'),
+                    sub: L('Voile givré & fil d’or', 'غلاف شفاف وخيط ذهبي', 'Frosted wrap & gold thread'),
+                  },
+                  {
+                    type: 'floral-gatefold',
+                    title: L('Portefeuille Royal', 'بوابة ملكية مطوية', 'Royal Gatefold'),
+                    sub: L('2 battants & ruban satin', 'مصراعان وشريط ساتان', '2 wings & silk bow'),
+                  },
+                  {
+                    type: 'tunisian-studded-door',
+                    title: L('Porte Sidi Bou Saïd', 'باب سيدي بوسعيد', 'Sidi Bou Saïd Door'),
+                    sub: L('Double porte cloutée 3D', 'باب تقليدي مزدوج 3D', '3D heritage double door'),
+                  },
+                  {
+                    type: 'imperial-palace-box',
+                    title: L('✦ Coffret Bijou 3D', '✦ صندوق ملكي فاخر', '✦ Imperial Keepsake Box'),
+                    sub: L('Couvercle 3D & rubans or', 'غطاء ثلاثي الأبعاد وشريط ذهبي', '3D rigid lid & gold ribbons'),
+                  },
+                  {
+                    type: 'oriental-mashrabiya-arch',
+                    title: L('✦ Arche Moucharabieh', '✦ قوس مشربية ذهبي', '✦ Golden Mashrabiya Arch'),
+                    sub: L('Dentelle or & double porte', 'نقش ذهبي وباب مزدوج', 'Gold lattice double gate'),
+                  },
+                ] as { type: EnvelopeType; title: string; sub: string }[]
+              ).map((opt) => {
+                const activeEnvType =
+                  project.designOverrides.envelopeType || template.envelope.type;
+                const isSelected = activeEnvType === opt.type;
+                return (
+                  <button
+                    key={opt.type}
+                    type="button"
+                    onClick={() =>
+                      updateProject((d) => {
+                        d.designOverrides.envelopeType = opt.type;
+                      })
+                    }
                     style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '0.35rem',
-                      fontSize: '0.72rem',
-                      color: 'var(--ink-taupe)',
+                      textAlign: 'start',
+                      padding: '0.62rem 0.72rem',
+                      borderRadius: '10px',
+                      border: isSelected
+                        ? '2px solid var(--brand-gold-primary)'
+                        : '1px solid var(--surface-champagne)',
+                      background: isSelected ? 'var(--surface-alabaster)' : 'var(--surface-white)',
                       cursor: 'pointer',
-                      fontWeight: 600,
+                      transition: 'all 0.2s',
                     }}
                   >
-                    <input
-                      type="checkbox"
-                      checked={syncEnvelopeWithPalette}
-                      onChange={(e) => setSyncEnvelopeWithPalette(e.target.checked)}
-                    />
-                    {L('Assortir l’enveloppe 3D', 'تنسيق لون الظرف 3D', 'Match 3D envelope')}
-                  </label>
-                </div>
-
-                {/* Native Template Palettes (quick reset to original template look) */}
-                {template.colorPalettes.length > 0 && (
-                  <div style={{ marginBottom: '0.75rem' }}>
-                    <div
-                      style={{
-                        fontSize: '0.7rem',
-                        fontWeight: 700,
-                        color: 'var(--ink-muted)',
-                        marginBottom: '0.35rem',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.06em',
-                      }}
-                    >
-                      Origine du modèle
+                    <div style={{ fontSize: '0.79rem', fontWeight: 700, color: 'var(--ink-charcoal)' }}>
+                      {opt.title}
                     </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-                      {template.colorPalettes.map((pal) => {
-                        const isActive = project.designOverrides.selectedPaletteId === pal.id;
-                        return (
-                          <button
-                            key={pal.id}
-                            type="button"
-                            onClick={() =>
-                              updateProject((d) => {
-                                d.designOverrides.selectedPaletteId = pal.id;
-                                d.designOverrides.customThemeTokens = { ...pal.tokens };
-                                if (syncEnvelopeWithPalette) {
-                                  d.designOverrides.envelopeColor = template.envelope.envelopeColor;
-                                  d.designOverrides.waxSealColor = template.envelope.waxSealColor;
-                                }
-                              })
-                            }
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '0.45rem',
-                              padding: '0.42rem 0.72rem',
-                              borderRadius: '999px',
-                              border: isActive
-                                ? '2px solid var(--brand-gold-primary)'
-                                : '1px solid var(--surface-champagne)',
-                              background: isActive ? 'var(--surface-alabaster)' : 'var(--surface-ivory)',
-                              cursor: 'pointer',
-                              fontWeight: 600,
-                              fontSize: '0.75rem',
-                            }}
-                          >
-                            <span
-                              style={{
-                                width: '16px',
-                                height: '16px',
-                                borderRadius: '50%',
-                                background: pal.tokens['--tpl-bg-primary'],
-                                border: `2.5px solid ${pal.tokens['--tpl-accent-gold']}`,
-                              }}
-                            />
-                            <span>{t(pal.nameI18n)}</span>
-                          </button>
-                        );
-                      })}
+                    <div style={{ fontSize: '0.67rem', color: 'var(--ink-taupe)', marginTop: '2px' }}>
+                      {opt.sub}
                     </div>
-                  </div>
-                )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-                {/* 10 Universal Haute-Couture Palettes */}
+          {/* 2. Enriched Universal Couture Color Palettes (10 Presets + Native Template Palettes) */}
+          <div
+            style={{
+              background: 'var(--surface-white)',
+              border: '1px solid var(--surface-champagne)',
+              borderRadius: 'var(--radius-md)',
+              padding: '1.1rem',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.4rem',
+                marginBottom: '0.65rem',
+              }}
+            >
+              <h3 style={{ fontSize: '0.94rem', fontWeight: 700, margin: 0 }}>
+                {L('2. Palettes de Couleurs', '2. لوحات الألوان الفاخرة', '2. Couture Color Palettes')} ({COUTURE_PALETTES.length})
+              </h3>
+              <label
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.35rem',
+                  fontSize: '0.72rem',
+                  color: 'var(--ink-taupe)',
+                  cursor: 'pointer',
+                  fontWeight: 600,
+                }}
+              >
+                <input
+                  type="checkbox"
+                  checked={syncEnvelopeWithPalette}
+                  onChange={(e) => setSyncEnvelopeWithPalette(e.target.checked)}
+                />
+                {L('Assortir l’enveloppe 3D', 'تنسيق لون الظرف 3D', 'Match 3D envelope')}
+              </label>
+            </div>
+
+            {/* Native Template Palettes (quick reset to original template look) */}
+            {template.colorPalettes.length > 0 && (
+              <div style={{ marginBottom: '0.75rem' }}>
                 <div
                   style={{
                     fontSize: '0.7rem',
                     fontWeight: 700,
                     color: 'var(--ink-muted)',
-                    marginBottom: '0.4rem',
+                    marginBottom: '0.35rem',
                     textTransform: 'uppercase',
                     letterSpacing: '0.06em',
                   }}
                 >
-                  Collection Universelle EVINORA
+                  Origine du modèle
                 </div>
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: '1fr 1fr',
-                    gap: '0.48rem',
-                  }}
-                >
-                  {COUTURE_PALETTES.map((pal) => {
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                  {template.colorPalettes.map((pal) => {
                     const isActive = project.designOverrides.selectedPaletteId === pal.id;
                     return (
                       <button
@@ -1738,433 +1680,501 @@ export const HybridStudio: React.FC = () => {
                             d.designOverrides.selectedPaletteId = pal.id;
                             d.designOverrides.customThemeTokens = { ...pal.tokens };
                             if (syncEnvelopeWithPalette) {
-                              d.designOverrides.envelopeColor = pal.envelopeColor;
-                              d.designOverrides.waxSealColor = pal.waxSealColor;
+                              d.designOverrides.envelopeColor = template.envelope.envelopeColor;
+                              d.designOverrides.waxSealColor = template.envelope.waxSealColor;
                             }
                           })
                         }
                         style={{
-                          display: 'flex',
+                          display: 'inline-flex',
                           alignItems: 'center',
-                          gap: '0.52rem',
-                          padding: '0.52rem 0.65rem',
-                          borderRadius: '10px',
+                          gap: '0.45rem',
+                          padding: '0.42rem 0.72rem',
+                          borderRadius: '999px',
                           border: isActive
                             ? '2px solid var(--brand-gold-primary)'
                             : '1px solid var(--surface-champagne)',
-                          background: isActive ? 'var(--surface-alabaster)' : 'var(--surface-white)',
+                          background: isActive ? 'var(--surface-alabaster)' : 'var(--surface-ivory)',
                           cursor: 'pointer',
-                          textAlign: 'start',
+                          fontWeight: 600,
+                          fontSize: '0.75rem',
                         }}
                       >
                         <span
                           style={{
-                            width: '22px',
-                            height: '22px',
+                            width: '16px',
+                            height: '16px',
                             borderRadius: '50%',
-                            flexShrink: 0,
-                            background: pal.swatchPrimary,
-                            border: `2.5px solid ${pal.swatchAccent}`,
-                            boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.08)',
+                            background: pal.tokens['--tpl-bg-primary'],
+                            border: `2.5px solid ${pal.tokens['--tpl-accent-gold']}`,
                           }}
                         />
-                        <span
-                          style={{
-                            fontSize: '0.74rem',
-                            fontWeight: 700,
-                            color: 'var(--ink-charcoal)',
-                            lineHeight: 1.2,
-                          }}
-                        >
-                          {t(pal.nameI18n)}
-                        </span>
+                        <span>{t(pal.nameI18n)}</span>
                       </button>
                     );
                   })}
                 </div>
               </div>
+            )}
 
-              {/* 3. Envelope, Wax Seal & Free Custom Color Mix */}
-              <div
-                style={{
-                  background: 'var(--surface-white)',
-                  border: '1px solid var(--surface-champagne)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '1.1rem',
-                }}
-              >
-                <h3 style={{ fontSize: '0.94rem', fontWeight: 700, marginBottom: '0.65rem' }}>
-                  {L('3. Teintes Sur-Mesure (Noms, Enveloppe & Fond)', '3. ألوان مخصّصة (الأسماء والظرف والخلفية)', '3. Custom Colors (Names, Envelope & Card)')}
-                </h3>
-
-                {/* Quick Swatches for Names & Headings Color */}
-                <label className="form-label">
-                  {L('Couleur des Noms & Titres (Accès rapide)', 'لون الأسماء والعناوين (اختيار سريع)', 'Names & Headings Color (Quick)')}
-                </label>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.42rem', marginBottom: '0.85rem' }}>
-                  {[
-                    { name: 'Bleu Nuit', hex: '#14284B' },
-                    { name: 'Noir Encre', hex: '#1A1816' },
-                    { name: 'Or Royal', hex: '#B89355' },
-                    { name: 'Ivoire Pur', hex: '#FAF8F4' },
-                    { name: 'Bordeaux', hex: '#5A1822' },
-                    { name: 'Émeraude', hex: '#1B3A2B' },
-                  ].map((sw) => {
-                    const curInk =
-                      project.designOverrides.customThemeTokens?.['--tpl-ink-primary'] ||
-                      template.themeTokens['--tpl-ink-primary'];
-                    const active = curInk.toLowerCase() === sw.hex.toLowerCase();
-                    return (
-                      <button
-                        key={`ink-${sw.hex}`}
-                        type="button"
-                        onClick={() =>
-                          updateProject((d) => {
-                            d.designOverrides.customThemeTokens = {
-                              ...(d.designOverrides.customThemeTokens || {}),
-                              '--tpl-ink-primary': sw.hex,
-                            };
-                          })
-                        }
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.35rem',
-                          padding: '0.28rem 0.6rem',
-                          borderRadius: '999px',
-                          border: active
-                            ? '1.5px solid var(--brand-gold-deep)'
-                            : '1px solid var(--surface-champagne)',
-                          background: active ? 'var(--surface-alabaster)' : '#fff',
-                          fontSize: '0.7rem',
-                          fontWeight: 600,
-                          cursor: 'pointer',
-                        }}
-                      >
-                        <span
-                          style={{
-                            width: '13px',
-                            height: '13px',
-                            borderRadius: '50%',
-                            background: sw.hex,
-                            border: '1px solid rgba(0,0,0,0.2)',
-                          }}
-                        />
-                        {sw.name}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Quick Luxury Envelope Color Swatches */}
-                <label className="form-label">Teintes Papier / Velours / Porte 3D</label>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.42rem', marginBottom: '0.85rem' }}>
-                  {[
-                    { name: 'Ivoire Coton', hex: '#F5EFE4' },
-                    { name: 'Bleu Royal', hex: '#14284B' },
-                    { name: 'Émeraude', hex: '#1B3A2B' },
-                    { name: 'Rose Poudré', hex: '#E8CFD4' },
-                    { name: 'Grenat', hex: '#5A1822' },
-                    { name: 'Terracotta', hex: '#9E4F37' },
-                    { name: 'Sauge', hex: '#3A4D39' },
-                    { name: 'Lavande', hex: '#5C4D7D' },
-                    { name: 'Obsidienne', hex: '#1E1B18' },
-                  ].map((sw) => {
-                    const curColor =
-                      project.designOverrides.envelopeColor || template.envelope.envelopeColor;
-                    const active = curColor.toLowerCase() === sw.hex.toLowerCase();
-                    return (
-                      <button
-                        key={sw.hex}
-                        type="button"
-                        title={sw.name}
-                        onClick={() =>
-                          updateProject((d) => {
-                            d.designOverrides.envelopeColor = sw.hex;
-                          })
-                        }
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '0.35rem',
-                          padding: '0.28rem 0.6rem',
-                          borderRadius: '999px',
-                          border: active
-                            ? '1.5px solid var(--brand-gold-deep)'
-                            : '1px solid var(--surface-champagne)',
-                          background: active ? 'var(--surface-alabaster)' : '#fff',
-                          fontSize: '0.7rem',
-                          fontWeight: 600,
-                          cursor: 'pointer',
-                        }}
-                      >
-                        <span
-                          style={{
-                            width: '13px',
-                            height: '13px',
-                            borderRadius: '50%',
-                            background: sw.hex,
-                            border: '1px solid rgba(0,0,0,0.18)',
-                          }}
-                        />
-                        {sw.name}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem' }}>
-                  <div>
-                    <label className="form-label">Couleur des Noms &amp; Titres</label>
-                    <input
-                      type="color"
-                      style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
-                      value={
-                        project.designOverrides.customThemeTokens?.['--tpl-ink-primary'] ||
-                        template.themeTokens['--tpl-ink-primary']
-                      }
-                      onChange={(e) =>
-                        updateProject((d) => {
-                          d.designOverrides.customThemeTokens = {
-                            ...(d.designOverrides.customThemeTokens || {}),
-                            '--tpl-ink-primary': e.target.value,
-                          };
-                        })
-                      }
-                    />
-                  </div>
-                  <div>
-                    <label className="form-label">Couleur du Texte</label>
-                    <input
-                      type="color"
-                      style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
-                      value={
-                        project.designOverrides.customThemeTokens?.['--tpl-ink-secondary'] ||
-                        template.themeTokens['--tpl-ink-secondary']
-                      }
-                      onChange={(e) =>
-                        updateProject((d) => {
-                          d.designOverrides.customThemeTokens = {
-                            ...(d.designOverrides.customThemeTokens || {}),
-                            '--tpl-ink-secondary': e.target.value,
-                          };
-                        })
-                      }
-                    />
-                  </div>
-                  <div>
-                    <label className="form-label">Enveloppe / Porte 3D</label>
-                    <input
-                      type="color"
-                      style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
-                      value={project.designOverrides.envelopeColor || template.envelope.envelopeColor}
-                      onChange={(e) =>
-                        updateProject((d) => {
-                          d.designOverrides.envelopeColor = e.target.value;
-                        })
-                      }
-                    />
-                  </div>
-                  <div>
-                    <label className="form-label">Sceau de Cire / Or</label>
-                    <input
-                      type="color"
-                      style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
-                      value={project.designOverrides.waxSealColor || template.envelope.waxSealColor}
-                      onChange={(e) =>
-                        updateProject((d) => {
-                          d.designOverrides.waxSealColor = e.target.value;
-                        })
-                      }
-                    />
-                  </div>
-                  <div>
-                    <label className="form-label">Fond de la Carte</label>
-                    <input
-                      type="color"
-                      style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
-                      value={
-                        project.designOverrides.customThemeTokens?.['--tpl-bg-card'] ||
-                        template.themeTokens['--tpl-bg-card']
-                      }
-                      onChange={(e) =>
-                        updateProject((d) => {
-                          d.designOverrides.customThemeTokens = {
-                            ...(d.designOverrides.customThemeTokens || {}),
-                            '--tpl-bg-card': e.target.value,
-                          };
-                        })
-                      }
-                    />
-                  </div>
-                  <div>
-                    <label className="form-label">Couleur Accent / Or</label>
-                    <input
-                      type="color"
-                      style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
-                      value={
-                        project.designOverrides.customThemeTokens?.['--tpl-accent-gold'] ||
-                        template.themeTokens['--tpl-accent-gold']
-                      }
-                      onChange={(e) =>
-                        updateProject((d) => {
-                          d.designOverrides.customThemeTokens = {
-                            ...(d.designOverrides.customThemeTokens || {}),
-                            '--tpl-accent-gold': e.target.value,
-                          };
-                        })
-                      }
-                    />
-                  </div>
-                </div>
-
-                <div style={{ marginTop: '0.75rem' }}>
-                  <label className="form-label">Style d’En-tête &amp; Calligraphie</label>
-                  <select
-                    className="form-control"
-                    value={project.blessingHeaderStyle}
-                    onChange={(e) =>
+            {/* 10 Universal Haute-Couture Palettes */}
+            <div
+              style={{
+                fontSize: '0.7rem',
+                fontWeight: 700,
+                color: 'var(--ink-muted)',
+                marginBottom: '0.4rem',
+                textTransform: 'uppercase',
+                letterSpacing: '0.06em',
+              }}
+            >
+              Collection Universelle EVINORA
+            </div>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: '1fr 1fr',
+                gap: '0.48rem',
+              }}
+            >
+              {COUTURE_PALETTES.map((pal) => {
+                const isActive = project.designOverrides.selectedPaletteId === pal.id;
+                return (
+                  <button
+                    key={pal.id}
+                    type="button"
+                    onClick={() =>
                       updateProject((d) => {
-                        d.blessingHeaderStyle = e.target.value as any;
+                        d.designOverrides.selectedPaletteId = pal.id;
+                        d.designOverrides.customThemeTokens = { ...pal.tokens };
+                        if (syncEnvelopeWithPalette) {
+                          d.designOverrides.envelopeColor = pal.envelopeColor;
+                          d.designOverrides.waxSealColor = pal.waxSealColor;
+                        }
                       })
                     }
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '0.52rem',
+                      padding: '0.52rem 0.65rem',
+                      borderRadius: '10px',
+                      border: isActive
+                        ? '2px solid var(--brand-gold-primary)'
+                        : '1px solid var(--surface-champagne)',
+                      background: isActive ? 'var(--surface-alabaster)' : 'var(--surface-white)',
+                      cursor: 'pointer',
+                      textAlign: 'start',
+                    }}
                   >
-                    <option value="bismillah-gold">Calligraphie Bismillah Impériale (﷽)</option>
-                    <option value="traditional-tn">Formule Traditionnelle Tunisienne</option>
-                    <option value="romantic-quote">Citation Romantique</option>
-                    <option value="none">Masquer l’en-tête</option>
-                  </select>
-                </div>
-              </div>
+                    <span
+                      style={{
+                        width: '22px',
+                        height: '22px',
+                        borderRadius: '50%',
+                        flexShrink: 0,
+                        background: pal.swatchPrimary,
+                        border: `2.5px solid ${pal.swatchAccent}`,
+                        boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.08)',
+                      }}
+                    />
+                    <span
+                      style={{
+                        fontSize: '0.74rem',
+                        fontWeight: 700,
+                        color: 'var(--ink-charcoal)',
+                        lineHeight: 1.2,
+                      }}
+                    >
+                      {t(pal.nameI18n)}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-              {/* 4. Typography Scale */}
-              <div
-                style={{
-                  background: 'var(--surface-white)',
-                  border: '1px solid var(--surface-champagne)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '1.1rem',
-                }}
-              >
-                <h3 style={{ fontSize: '0.94rem', fontWeight: 700, marginBottom: '0.5rem' }}>
-                  4. Échelle Typographique ({project.designOverrides.headingScalePercent || 100}%)
-                </h3>
+          {/* 3. Envelope, Wax Seal & Free Custom Color Mix */}
+          <div
+            style={{
+              background: 'var(--surface-white)',
+              border: '1px solid var(--surface-champagne)',
+              borderRadius: 'var(--radius-md)',
+              padding: '1.1rem',
+            }}
+          >
+            <h3 style={{ fontSize: '0.94rem', fontWeight: 700, marginBottom: '0.65rem' }}>
+              {L('3. Teintes Sur-Mesure (Noms, Enveloppe & Fond)', '3. ألوان مخصّصة (الأسماء والظرف والخلفية)', '3. Custom Colors (Names, Envelope & Card)')}
+            </h3>
+
+            {/* Quick Swatches for Names & Headings Color */}
+            <label className="form-label">
+              {L('Couleur des Noms & Titres (Accès rapide)', 'لون الأسماء والعناوين (اختيار سريع)', 'Names & Headings Color (Quick)')}
+            </label>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.42rem', marginBottom: '0.85rem' }}>
+              {[
+                { name: 'Bleu Nuit', hex: '#14284B' },
+                { name: 'Noir Encre', hex: '#1A1816' },
+                { name: 'Or Royal', hex: '#B89355' },
+                { name: 'Ivoire Pur', hex: '#FAF8F4' },
+                { name: 'Bordeaux', hex: '#5A1822' },
+                { name: 'Émeraude', hex: '#1B3A2B' },
+              ].map((sw) => {
+                const curInk =
+                  project.designOverrides.customThemeTokens?.['--tpl-ink-primary'] ||
+                  template.themeTokens['--tpl-ink-primary'];
+                const active = curInk.toLowerCase() === sw.hex.toLowerCase();
+                return (
+                  <button
+                    key={`ink-${sw.hex}`}
+                    type="button"
+                    onClick={() =>
+                      updateProject((d) => {
+                        d.designOverrides.customThemeTokens = {
+                          ...(d.designOverrides.customThemeTokens || {}),
+                          '--tpl-ink-primary': sw.hex,
+                        };
+                      })
+                    }
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
+                      padding: '0.28rem 0.6rem',
+                      borderRadius: '999px',
+                      border: active
+                        ? '1.5px solid var(--brand-gold-deep)'
+                        : '1px solid var(--surface-champagne)',
+                      background: active ? 'var(--surface-alabaster)' : '#fff',
+                      fontSize: '0.7rem',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: '13px',
+                        height: '13px',
+                        borderRadius: '50%',
+                        background: sw.hex,
+                        border: '1px solid rgba(0,0,0,0.2)',
+                      }}
+                    />
+                    {sw.name}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Quick Luxury Envelope Color Swatches */}
+            <label className="form-label">Teintes Papier / Velours / Porte 3D</label>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.42rem', marginBottom: '0.85rem' }}>
+              {[
+                { name: 'Ivoire Coton', hex: '#F5EFE4' },
+                { name: 'Bleu Royal', hex: '#14284B' },
+                { name: 'Émeraude', hex: '#1B3A2B' },
+                { name: 'Rose Poudré', hex: '#E8CFD4' },
+                { name: 'Grenat', hex: '#5A1822' },
+                { name: 'Terracotta', hex: '#9E4F37' },
+                { name: 'Sauge', hex: '#3A4D39' },
+                { name: 'Lavande', hex: '#5C4D7D' },
+                { name: 'Obsidienne', hex: '#1E1B18' },
+              ].map((sw) => {
+                const curColor =
+                  project.designOverrides.envelopeColor || template.envelope.envelopeColor;
+                const active = curColor.toLowerCase() === sw.hex.toLowerCase();
+                return (
+                  <button
+                    key={sw.hex}
+                    type="button"
+                    title={sw.name}
+                    onClick={() =>
+                      updateProject((d) => {
+                        d.designOverrides.envelopeColor = sw.hex;
+                      })
+                    }
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
+                      padding: '0.28rem 0.6rem',
+                      borderRadius: '999px',
+                      border: active
+                        ? '1.5px solid var(--brand-gold-deep)'
+                        : '1px solid var(--surface-champagne)',
+                      background: active ? 'var(--surface-alabaster)' : '#fff',
+                      fontSize: '0.7rem',
+                      fontWeight: 600,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <span
+                      style={{
+                        width: '13px',
+                        height: '13px',
+                        borderRadius: '50%',
+                        background: sw.hex,
+                        border: '1px solid rgba(0,0,0,0.18)',
+                      }}
+                    />
+                    {sw.name}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.65rem' }}>
+              <div>
+                <label className="form-label">Couleur des Noms &amp; Titres</label>
                 <input
-                  type="range"
-                  min={85}
-                  max={125}
-                  step={5}
-                  style={{ width: '100%' }}
-                  value={project.designOverrides.headingScalePercent || 100}
+                  type="color"
+                  style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
+                  value={
+                    project.designOverrides.customThemeTokens?.['--tpl-ink-primary'] ||
+                    template.themeTokens['--tpl-ink-primary']
+                  }
                   onChange={(e) =>
                     updateProject((d) => {
-                      d.designOverrides.headingScalePercent = Number(e.target.value);
+                      d.designOverrides.customThemeTokens = {
+                        ...(d.designOverrides.customThemeTokens || {}),
+                        '--tpl-ink-primary': e.target.value,
+                      };
                     })
                   }
                 />
               </div>
+              <div>
+                <label className="form-label">Couleur du Texte</label>
+                <input
+                  type="color"
+                  style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
+                  value={
+                    project.designOverrides.customThemeTokens?.['--tpl-ink-secondary'] ||
+                    template.themeTokens['--tpl-ink-secondary']
+                  }
+                  onChange={(e) =>
+                    updateProject((d) => {
+                      d.designOverrides.customThemeTokens = {
+                        ...(d.designOverrides.customThemeTokens || {}),
+                        '--tpl-ink-secondary': e.target.value,
+                      };
+                    })
+                  }
+                />
+              </div>
+              <div>
+                <label className="form-label">Enveloppe / Porte 3D</label>
+                <input
+                  type="color"
+                  style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
+                  value={project.designOverrides.envelopeColor || template.envelope.envelopeColor}
+                  onChange={(e) =>
+                    updateProject((d) => {
+                      d.designOverrides.envelopeColor = e.target.value;
+                    })
+                  }
+                />
+              </div>
+              <div>
+                <label className="form-label">Sceau de Cire / Or</label>
+                <input
+                  type="color"
+                  style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
+                  value={project.designOverrides.waxSealColor || template.envelope.waxSealColor}
+                  onChange={(e) =>
+                    updateProject((d) => {
+                      d.designOverrides.waxSealColor = e.target.value;
+                    })
+                  }
+                />
+              </div>
+              <div>
+                <label className="form-label">Fond de la Carte</label>
+                <input
+                  type="color"
+                  style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
+                  value={
+                    project.designOverrides.customThemeTokens?.['--tpl-bg-card'] ||
+                    template.themeTokens['--tpl-bg-card']
+                  }
+                  onChange={(e) =>
+                    updateProject((d) => {
+                      d.designOverrides.customThemeTokens = {
+                        ...(d.designOverrides.customThemeTokens || {}),
+                        '--tpl-bg-card': e.target.value,
+                      };
+                    })
+                  }
+                />
+              </div>
+              <div>
+                <label className="form-label">Couleur Accent / Or</label>
+                <input
+                  type="color"
+                  style={{ width: '100%', height: '38px', borderRadius: '8px', cursor: 'pointer' }}
+                  value={
+                    project.designOverrides.customThemeTokens?.['--tpl-accent-gold'] ||
+                    template.themeTokens['--tpl-accent-gold']
+                  }
+                  onChange={(e) =>
+                    updateProject((d) => {
+                      d.designOverrides.customThemeTokens = {
+                        ...(d.designOverrides.customThemeTokens || {}),
+                        '--tpl-accent-gold': e.target.value,
+                      };
+                    })
+                  }
+                />
+              </div>
+            </div>
 
-              {/* 4. Section Order & Visibility */}
-              <div
-                style={{
-                  background: 'var(--surface-white)',
-                  border: '1px solid var(--surface-champagne)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '1.1rem',
-                }}
+            <div style={{ marginTop: '0.75rem' }}>
+              <label className="form-label">Style d’En-tête &amp; Calligraphie</label>
+              <select
+                className="form-control"
+                value={project.blessingHeaderStyle}
+                onChange={(e) =>
+                  updateProject((d) => {
+                    d.blessingHeaderStyle = e.target.value as any;
+                  })
+                }
               >
-                <h3 style={{ fontSize: '0.94rem', fontWeight: 700, marginBottom: '0.5rem' }}>
-                  4. Structure &amp; Ordre des Sections
-                </h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                  {(project.designOverrides.sectionOrder || template.defaultSectionOrder).map(
-                    (sec, idx, arr) => (
-                      <div
-                        key={sec.type}
+                <option value="bismillah-gold">Calligraphie Bismillah Impériale (﷽)</option>
+                <option value="traditional-tn">Formule Traditionnelle Tunisienne</option>
+                <option value="romantic-quote">Citation Romantique</option>
+                <option value="none">Masquer l’en-tête</option>
+              </select>
+            </div>
+          </div>
+
+          {/* 4. Typography Scale */}
+          <div
+            style={{
+              background: 'var(--surface-white)',
+              border: '1px solid var(--surface-champagne)',
+              borderRadius: 'var(--radius-md)',
+              padding: '1.1rem',
+            }}
+          >
+            <h3 style={{ fontSize: '0.94rem', fontWeight: 700, marginBottom: '0.5rem' }}>
+              4. Échelle Typographique ({project.designOverrides.headingScalePercent || 100}%)
+            </h3>
+            <input
+              type="range"
+              min={85}
+              max={125}
+              step={5}
+              style={{ width: '100%' }}
+              value={project.designOverrides.headingScalePercent || 100}
+              onChange={(e) =>
+                updateProject((d) => {
+                  d.designOverrides.headingScalePercent = Number(e.target.value);
+                })
+              }
+            />
+          </div>
+
+          {/* 4. Section Order & Visibility */}
+          <div
+            style={{
+              background: 'var(--surface-white)',
+              border: '1px solid var(--surface-champagne)',
+              borderRadius: 'var(--radius-md)',
+              padding: '1.1rem',
+            }}
+          >
+            <h3 style={{ fontSize: '0.94rem', fontWeight: 700, marginBottom: '0.5rem' }}>
+              4. Structure &amp; Ordre des Sections
+            </h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+              {(project.designOverrides.sectionOrder || template.defaultSectionOrder).map(
+                (sec, idx, arr) => (
+                  <div
+                    key={sec.type}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '0.5rem 0.75rem',
+                      borderRadius: '8px',
+                      background: 'var(--surface-ivory)',
+                      border: '1px solid var(--surface-champagne)',
+                      fontSize: '0.83rem',
+                    }}
+                  >
+                    <label
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '0.5rem',
+                        cursor: 'pointer',
+                        fontWeight: 600,
+                      }}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={sec.enabled}
+                        onChange={(e) =>
+                          updateProject((d) => {
+                            if (d.designOverrides.sectionOrder) {
+                              d.designOverrides.sectionOrder[idx].enabled = e.target.checked;
+                            }
+                          })
+                        }
+                      />
+                      <span>{sectionLabels[sec.type] || sec.type}</span>
+                    </label>
+                    <div style={{ display: 'flex', gap: '0.25rem' }}>
+                      <button
+                        type="button"
+                        disabled={idx === 0}
+                        onClick={() =>
+                          updateProject((d) => {
+                            const list = d.designOverrides.sectionOrder;
+                            if (!list || idx === 0) return;
+                            const tmp = list[idx];
+                            list[idx] = list[idx - 1];
+                            list[idx - 1] = tmp;
+                          })
+                        }
                         style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          padding: '0.5rem 0.75rem',
-                          borderRadius: '8px',
-                          background: 'var(--surface-ivory)',
+                          padding: '0.2rem 0.35rem',
+                          borderRadius: '4px',
                           border: '1px solid var(--surface-champagne)',
-                          fontSize: '0.83rem',
+                          background: '#fff',
+                          cursor: 'pointer',
                         }}
                       >
-                        <label
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '0.5rem',
-                            cursor: 'pointer',
-                            fontWeight: 600,
-                          }}
-                        >
-                          <input
-                            type="checkbox"
-                            checked={sec.enabled}
-                            onChange={(e) =>
-                              updateProject((d) => {
-                                if (d.designOverrides.sectionOrder) {
-                                  d.designOverrides.sectionOrder[idx].enabled = e.target.checked;
-                                }
-                              })
-                            }
-                          />
-                          <span>{sectionLabels[sec.type] || sec.type}</span>
-                        </label>
-                        <div style={{ display: 'flex', gap: '0.25rem' }}>
-                          <button
-                            type="button"
-                            disabled={idx === 0}
-                            onClick={() =>
-                              updateProject((d) => {
-                                const list = d.designOverrides.sectionOrder;
-                                if (!list || idx === 0) return;
-                                const tmp = list[idx];
-                                list[idx] = list[idx - 1];
-                                list[idx - 1] = tmp;
-                              })
-                            }
-                            style={{
-                              padding: '0.2rem 0.35rem',
-                              borderRadius: '4px',
-                              border: '1px solid var(--surface-champagne)',
-                              background: '#fff',
-                              cursor: 'pointer',
-                            }}
-                          >
-                            <ArrowUp size={12} />
-                          </button>
-                          <button
-                            type="button"
-                            disabled={idx === arr.length - 1}
-                            onClick={() =>
-                              updateProject((d) => {
-                                const list = d.designOverrides.sectionOrder;
-                                if (!list || idx === list.length - 1) return;
-                                const tmp = list[idx];
-                                list[idx] = list[idx + 1];
-                                list[idx + 1] = tmp;
-                              })
-                            }
-                            style={{
-                              padding: '0.2rem 0.35rem',
-                              borderRadius: '4px',
-                              border: '1px solid var(--surface-champagne)',
-                              background: '#fff',
-                              cursor: 'pointer',
-                            }}
-                          >
-                            <ArrowDown size={12} />
-                          </button>
-                        </div>
-                      </div>
-                    )
-                  )}
-                </div>
-              </div>
+                        <ArrowUp size={12} />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={idx === arr.length - 1}
+                        onClick={() =>
+                          updateProject((d) => {
+                            const list = d.designOverrides.sectionOrder;
+                            if (!list || idx === list.length - 1) return;
+                            const tmp = list[idx];
+                            list[idx] = list[idx + 1];
+                            list[idx + 1] = tmp;
+                          })
+                        }
+                        style={{
+                          padding: '0.2rem 0.35rem',
+                          borderRadius: '4px',
+                          border: '1px solid var(--surface-champagne)',
+                          background: '#fff',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <ArrowDown size={12} />
+                      </button>
+                    </div>
+                  </div>
+                )
+              )}
+            </div>
+          </div>
         </aside>
 
         {/* CENTER PANEL: LIVE INTERACTIVE PREVIEW CANVAS */}

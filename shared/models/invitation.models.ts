@@ -28,7 +28,9 @@ export type EnvelopeType =
   | 'tunisian-studded-door'
   | 'floral-gatefold'
   | 'minimal-arch-card'
-  | 'velvet-pocket-ribbon';
+  | 'velvet-pocket-ribbon'
+  | 'imperial-palace-box'
+  | 'oriental-mashrabiya-arch';
 
 export type SectionType =
   | 'blessing-header'
