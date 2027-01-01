@@ -395,8 +395,23 @@ export const CustomerDashboard: React.FC = () => {
     }
   };
 
-  const totalConfirmed = project.stats.confirmedAdults + project.stats.confirmedChildren;
-  const responseDenominator = Math.max(1, project.stats.uniqueOpens);
+  // Live-computed RSVP metrics directly from real RSVPs (never stuck at 0!)
+  const rsvpAdults = rsvps
+    .filter((r) => r.status === 'confirmed')
+    .reduce((acc, r) => acc + (Number(r.adultsCount) || 1), 0);
+  const rsvpChildren = rsvps
+    .filter((r) => r.status === 'confirmed')
+    .reduce((acc, r) => acc + (Number(r.childrenCount) || 0), 0);
+  const rsvpDeclined = rsvps.filter((r) => r.status === 'declined').length;
+
+  const liveAdults = Math.max(project.stats?.confirmedAdults || 0, rsvpAdults);
+  const liveChildren = Math.max(project.stats?.confirmedChildren || 0, rsvpChildren);
+  const liveDeclined = Math.max(project.stats?.declinedCount || 0, rsvpDeclined);
+  const liveOpens = Math.max(project.stats?.uniqueOpens || 0, rsvps.length);
+  const liveViews = Math.max(project.stats?.views || 0, liveOpens);
+
+  const totalConfirmed = liveAdults + liveChildren;
+  const responseDenominator = Math.max(1, liveOpens);
   const confirmationRate = Math.min(100, Math.round((totalConfirmed / responseDenominator) * 100));
 
   return (
@@ -532,10 +547,10 @@ export const CustomerDashboard: React.FC = () => {
             </span>
           </div>
           <strong className="serif-title" style={{ display: 'block', fontSize: '2.3rem', lineHeight: 1.1 }}>
-            {project.stats.uniqueOpens}
+            {liveOpens}
           </strong>
           <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
-            {project.stats.views} vues totales
+            {liveViews} vues totales
           </span>
         </div>
 
@@ -569,7 +584,7 @@ export const CustomerDashboard: React.FC = () => {
             {totalConfirmed}
           </strong>
           <span style={{ fontSize: '0.77rem', color: 'var(--status-confirmed-ink)' }}>
-            {project.stats.confirmedAdults} adultes • {project.stats.confirmedChildren} enfants
+            {liveAdults} adultes • {liveChildren} enfants
           </span>
           <div
             style={{
@@ -640,7 +655,7 @@ export const CustomerDashboard: React.FC = () => {
             </span>
           </div>
           <strong className="serif-title" style={{ display: 'block', fontSize: '2.3rem', lineHeight: 1.1 }}>
-            {project.stats.declinedCount}
+            {liveDeclined}
           </strong>
           <span style={{ fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
             Réponses négatives reçues

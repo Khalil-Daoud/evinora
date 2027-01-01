@@ -243,9 +243,10 @@ app.get('/api/projects/:slug', async (req: Request, res: Response) => {
     const guestToken = req.query.inv as string | undefined;
     const groupCodeQuery = req.query.g as string | undefined;
 
+    const pid = project._id ? String(project._id) : '';
     let guest = null;
-    if (guestToken && project._id) {
-      guest = await repository.getGuestByToken(project._id, guestToken);
+    if (guestToken && pid) {
+      guest = await repository.getGuestByToken(pid, guestToken);
     }
 
     // Determine active Audience Group filter
@@ -261,12 +262,32 @@ app.get('/api/projects/:slug', async (req: Request, res: Response) => {
         )
       : project.subEvents;
 
-    const rsvps = project._id
-      ? await repository.getRsvpsByProject(project._id)
+    const rsvps = pid
+      ? await repository.getRsvpsByProject(pid)
       : [];
 
+    // Keep project stats dynamically synced with real MongoDB RSVPs
+    const confirmedAdults = rsvps
+      .filter((r) => r.status === 'confirmed')
+      .reduce((acc, r) => acc + (Number(r.adultsCount) || 1), 0);
+    const confirmedChildren = rsvps
+      .filter((r) => r.status === 'confirmed')
+      .reduce((acc, r) => acc + (Number(r.childrenCount) || 0), 0);
+    const declinedCount = rsvps.filter((r) => r.status === 'declined').length;
+
+    const syncedProject = {
+      ...project,
+      stats: {
+        views: Math.max(project.stats?.views || 0, rsvps.length),
+        uniqueOpens: Math.max(project.stats?.uniqueOpens || 0, rsvps.length),
+        confirmedAdults: Math.max(project.stats?.confirmedAdults || 0, confirmedAdults),
+        confirmedChildren: Math.max(project.stats?.confirmedChildren || 0, confirmedChildren),
+        declinedCount: Math.max(project.stats?.declinedCount || 0, declinedCount),
+      },
+    };
+
     res.json({
-      project,
+      project: syncedProject,
       template,
       guest,
       activeGroupCode,

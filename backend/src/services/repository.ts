@@ -271,12 +271,15 @@ class DataRepository {
     return this.memProjects;
   }
 
-  async getProjectBySlug(slug: string): Promise<InvitationProject | null> {
+  async getProjectBySlug(slugOrId: string): Promise<InvitationProject | null> {
     if (this.isMongoConnected) {
-      return InvitationProjectModel.findOne({ slug }).lean();
+      const filter = mongoose.Types.ObjectId.isValid(slugOrId)
+        ? { $or: [{ slug: slugOrId }, { _id: slugOrId }] }
+        : { slug: slugOrId };
+      return InvitationProjectModel.findOne(filter).lean();
     }
     return (
-      this.memProjects.find((p) => p.slug === slug || p._id === slug) || null
+      this.memProjects.find((p) => p.slug === slugOrId || p._id === slugOrId) || null
     );
   }
 
@@ -418,24 +421,34 @@ class DataRepository {
   }
 
   async getRsvpsByProject(projectId: string): Promise<RsvpResponseRecord[]> {
+    const pid = String(projectId);
     if (this.isMongoConnected) {
-      return RsvpResponseModel.find({ projectId }).sort({ createdAt: -1 }).lean();
+      return RsvpResponseModel.find({ projectId: pid }).sort({ createdAt: -1 }).lean();
     }
-    return this.memRsvps.filter((r) => r.projectId === projectId);
+    return this.memRsvps.filter((r) => String(r.projectId) === pid);
   }
 
   async submitRsvp(
     payload: Omit<RsvpResponseRecord, '_id' | 'submittedAt'>
   ): Promise<{ rsvp: RsvpResponseRecord; project: InvitationProject | null }> {
-    const newRsvp: RsvpResponseRecord = {
-      ...payload,
-      _id: 'rsvp-' + Date.now(),
-      submittedAt: new Date().toISOString(),
-    };
+    const pid = String(payload.projectId);
+    const submittedAt = new Date().toISOString();
+    let newRsvp: RsvpResponseRecord;
 
     if (this.isMongoConnected) {
-      await RsvpResponseModel.create(newRsvp);
+      const created = await RsvpResponseModel.create({
+        ...payload,
+        projectId: pid,
+        submittedAt,
+      });
+      newRsvp = created.toObject();
     } else {
+      newRsvp = {
+        ...payload,
+        projectId: pid,
+        _id: 'rsvp-' + Date.now(),
+        submittedAt,
+      };
       this.memRsvps.unshift(newRsvp);
     }
 
@@ -443,7 +456,7 @@ class DataRepository {
     if (payload.guestToken) {
       if (this.isMongoConnected) {
         await GuestModel.findOneAndUpdate(
-          { projectId: payload.projectId, uniqueToken: payload.guestToken },
+          { projectId: pid, uniqueToken: payload.guestToken },
           {
             rsvpStatus: payload.status,
             confirmedAdults: payload.status === 'confirmed' ? payload.adultsCount : 0,
@@ -455,7 +468,7 @@ class DataRepository {
       } else {
         const gIdx = this.memGuests.findIndex(
           (g) =>
-            g.projectId === payload.projectId &&
+            String(g.projectId) === pid &&
             g.uniqueToken === payload.guestToken
         );
         if (gIdx >= 0) {
@@ -472,8 +485,8 @@ class DataRepository {
       }
     }
 
-    // Recalculate project stats
-    const allRsvps = await this.getRsvpsByProject(payload.projectId);
+    // Recalculate project stats accurately from all RSVPs
+    const allRsvps = await this.getRsvpsByProject(pid);
     const confirmedAdults = allRsvps
       .filter((r) => r.status === 'confirmed')
       .reduce((acc, r) => acc + (Number(r.adultsCount) || 1), 0);
@@ -482,16 +495,17 @@ class DataRepository {
       .reduce((acc, r) => acc + (Number(r.childrenCount) || 0), 0);
     const declinedCount = allRsvps.filter((r) => r.status === 'declined').length;
 
-    const proj = await this.getProjectBySlug(payload.projectId);
+    const proj = await this.getProjectBySlug(pid);
     const updatedProj = proj
       ? await this.updateProject(proj.slug, {
-        stats: {
-          ...proj.stats,
-          confirmedAdults,
-          confirmedChildren,
-          declinedCount,
-        },
-      })
+          stats: {
+            views: Math.max(proj.stats?.views || 0, allRsvps.length),
+            uniqueOpens: Math.max(proj.stats?.uniqueOpens || 0, allRsvps.length),
+            confirmedAdults,
+            confirmedChildren,
+            declinedCount,
+          },
+        })
       : null;
 
     return { rsvp: newRsvp, project: updatedProj };
