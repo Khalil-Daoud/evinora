@@ -599,16 +599,19 @@ export const HybridStudio: React.FC = () => {
                             d.coupleOrHostNames.monogramInitials = p2
                               ? `${p1.charAt(0).toUpperCase()} · ${p2.slice(0, 2).toUpperCase()}`
                               : p1.charAt(0).toUpperCase();
-                            if (d.contentI18n.fr) {
-                              d.contentI18n.fr.primaryTitle = p2 ? `${p1} — ${p2}` : p1;
-                            }
+                            const soloTitle = p2 ? `${p1} — ${p2}` : p1;
+                            if (d.contentI18n.fr) d.contentI18n.fr.primaryTitle = soloTitle;
+                            if (d.contentI18n.ar) d.contentI18n.ar.primaryTitle = soloTitle;
+                            if (d.contentI18n.en) d.contentI18n.en.primaryTitle = soloTitle;
                           } else {
                             d.coupleOrHostNames.monogramInitials = p2
                               ? `${p1.charAt(0).toUpperCase()} & ${p2.charAt(0).toUpperCase()}`
                               : p1.charAt(0).toUpperCase();
-                            if (d.contentI18n.fr) {
-                              d.contentI18n.fr.primaryTitle = p2 ? `${p1} & ${p2}` : p1;
-                            }
+                            const ltrTitle = p2 ? `${p1} & ${p2}` : p1;
+                            const rtlTitle = p2 ? `${p1} و ${p2}` : p1;
+                            if (d.contentI18n.fr) d.contentI18n.fr.primaryTitle = ltrTitle;
+                            if (d.contentI18n.ar) d.contentI18n.ar.primaryTitle = rtlTitle;
+                            if (d.contentI18n.en) d.contentI18n.en.primaryTitle = ltrTitle;
                           }
                         })
                       }
@@ -628,16 +631,19 @@ export const HybridStudio: React.FC = () => {
                             d.coupleOrHostNames.monogramInitials = p2
                               ? `${p1.charAt(0).toUpperCase()} · ${p2.slice(0, 2).toUpperCase()}`
                               : p1.charAt(0).toUpperCase();
-                            if (d.contentI18n.fr) {
-                              d.contentI18n.fr.primaryTitle = p2 ? `${p1} — ${p2}` : p1;
-                            }
+                            const soloTitle = p2 ? `${p1} — ${p2}` : p1;
+                            if (d.contentI18n.fr) d.contentI18n.fr.primaryTitle = soloTitle;
+                            if (d.contentI18n.ar) d.contentI18n.ar.primaryTitle = soloTitle;
+                            if (d.contentI18n.en) d.contentI18n.en.primaryTitle = soloTitle;
                           } else {
                             d.coupleOrHostNames.monogramInitials = p2
                               ? `${p1.charAt(0).toUpperCase()} & ${p2.charAt(0).toUpperCase()}`
                               : p1.charAt(0).toUpperCase();
-                            if (d.contentI18n.fr) {
-                              d.contentI18n.fr.primaryTitle = p2 ? `${p1} & ${p2}` : p1;
-                            }
+                            const ltrTitle = p2 ? `${p1} & ${p2}` : p1;
+                            const rtlTitle = p2 ? `${p1} و ${p2}` : p1;
+                            if (d.contentI18n.fr) d.contentI18n.fr.primaryTitle = ltrTitle;
+                            if (d.contentI18n.ar) d.contentI18n.ar.primaryTitle = rtlTitle;
+                            if (d.contentI18n.en) d.contentI18n.en.primaryTitle = ltrTitle;
                           }
                         })
                       }

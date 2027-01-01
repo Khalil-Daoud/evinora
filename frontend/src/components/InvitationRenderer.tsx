@@ -123,12 +123,31 @@ export const InvitationRenderer: React.FC<InvitationRendererProps> = React.memo(
     } as React.CSSProperties;
   }, [project.designOverrides, template, isRtl]);
 
-  const currentContent =
+  const rawContent =
     project.contentI18n[activeLang] ||
     project.contentI18n.fr || {
       invitationIntroText: '',
-      primaryTitle: `${project.coupleOrHostNames.partner1} & ${project.coupleOrHostNames.partner2 || ''}`,
+      primaryTitle: project.coupleOrHostNames.partner2
+        ? `${project.coupleOrHostNames.partner1} ${activeLang === 'ar' ? 'و' : '&'} ${project.coupleOrHostNames.partner2}`
+        : project.coupleOrHostNames.partner1,
     };
+
+  // Safeguard: never display stale demo "ياسمين و مهدي" / "Yasmine & Mehdi" when the couple renamed their invitation!
+  const p1Clean = (project.coupleOrHostNames.partner1 || '').trim();
+  const p2Clean = (project.coupleOrHostNames.partner2 || '').trim();
+  const isDemoCouple = p1Clean.toLowerCase() === 'yasmine';
+  const isStaleDemoTitle =
+    !isDemoCouple &&
+    /ياسمين|مهدي|yasmine|mehdi/i.test(rawContent.primaryTitle || '');
+
+  const currentContent = isStaleDemoTitle
+    ? {
+        ...rawContent,
+        primaryTitle: p2Clean
+          ? `${p1Clean} ${activeLang === 'ar' ? 'و' : '&'} ${p2Clean}`
+          : p1Clean,
+      }
+    : rawContent;
 
   const orderedSections = useMemo(() => {
     const list =
